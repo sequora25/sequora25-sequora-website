@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cybersecurity Consultant in Trinidad &amp; Tobago | Sequora Security Solutions</title>
+<title>Sequora Security</title>
 <meta name="description" content="Sequora Security Solutions is a Trinidad &amp; Tobago cybersecurity consultancy. Risk assessments, ISO 27001 advisory, Data Protection Act compliance, vulnerability assessments and open source infrastructure implementation for local businesses.">
 <meta name="keywords" content="Cybersecurity Trinidad, Cybersecurity Trinidad and Tobago, Security Consultant Trinidad, Cybersecurity Assessment Trinidad, ISO 27001 Trinidad, Data Protection Act Compliance Trinidad, Vulnerability Assessment Trinidad, Open Source Infrastructure Trinidad, Security Risk Assessment Trinidad">
 <meta name="author" content="Sequora Security Solutions">
@@ -737,7 +737,7 @@
   ];
 
   const INDUSTRY_OPTIONS = ['Healthcare / Medical','Finance / Accounting','Legal / Law Firm','Retail / E-commerce','Startup / Technology','Government / Public Sector','Other'];
-  const EMPLOYEE_OPTIONS = ['1\u201310','11\u201350','51\u2013200','200+'];
+  const EMPLOYEE_OPTIONS = ['1-10','11-50','51-200','200+'];
   const CHALLENGES = ['No documented security policies','Backups are irregular or untested','Limited staff security training','No threat monitoring in place','Outdated or unpatched systems','No incident response plan','We handle sensitive customer data','Remote or hybrid workforce','No multi-factor authentication','Third-party / vendor access risk','No dedicated IT or security staff','Previously experienced a breach or incident','Using outdated or unsupported software','No cyber-insurance coverage','Unclear regulatory / compliance obligations','Cloud services with limited oversight'];
   const SERVICE_OPTIONS = ['Risk & Vulnerability Assessment','Compliance & Regulatory Readiness','Open Source Infrastructure Implementation','Security Awareness Training','Incident Response Planning','Security Strategy & Program Development','Not sure yet, need guidance'];
 
@@ -1076,7 +1076,7 @@
     if(e&&e.preventDefault) e.preventDefault();
     const industry=$('#rf-industry').value, employees=$('#rf-employees').value;
     const ch=state.challenges, has=(c)=>ch.indexOf(c)!==-1;
-    const sizeF={'1\u201310':0,'11\u201350':6,'51\u2013200':12,'200+':18}[employees];
+    const sizeF={'1-10':0,'11-50':6,'51-200':12,'200+':18}[employees];
     const indF={'Healthcare / Medical':14,'Finance / Accounting':13,'Legal / Law Firm':12,'Government / Public Sector':12,'Retail / E-commerce':9,'Startup / Technology':7,'Other':8}[industry];
     const sf=(sizeF!==undefined?sizeF:8), inf=(indF!==undefined?indF:8);
     const base=12+Math.round(sf*0.4+inf*0.5);
