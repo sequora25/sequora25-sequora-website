@@ -807,17 +807,19 @@
     {n:'05',name:'Security Optimization',desc:'A mature, optimized program where security actively drives business resilience and trust.',points:['Threat intelligence','Automated detection and response','Compliance maturity','Continuous improvement']},
   ];
 
-  const NOTIFY_EMAIL = 'sequora.css@gmail.com';
+  const NOTIFY_EMAILS = ['sequora.css@gmail.com','info@sequorasecurity.com'];
 
   function sendEmailNotification(subject, fields){
     const payload = Object.assign({_subject:subject, _template:'table', _captcha:'false'}, fields);
-    try{
-      fetch('https://formsubmit.co/ajax/'+NOTIFY_EMAIL, {
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(payload)
-      }).catch(()=>{});
-    }catch(_){}
+    NOTIFY_EMAILS.forEach(addr=>{
+      try{
+        fetch('https://formsubmit.co/ajax/'+addr, {
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify(payload)
+        }).catch(()=>{});
+      }catch(_){}
+    });
   }
 
   function sendAssessmentEmail(r){
