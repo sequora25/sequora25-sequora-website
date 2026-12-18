@@ -34,19 +34,19 @@
   ];
 
   const STATS = [
-    {v:10,suffix:'+',label:'Years protecting critical infrastructure'},
-    {v:14,suffix:'',label:'Security domains managed'},
-    {v:5,suffix:'',label:'Stage security lifecycle'},
     {v:6,suffix:'',label:'Core service areas'},
+    {v:5,suffix:'',label:'Stage security lifecycle'},
+    {v:4,suffix:'',label:'Frameworks we align to'},
+    {v:1,suffix:'',label:'Business day to first reply'},
   ];
 
   const WHY = [
-    {t:'Local Trinidad and Tobago expertise',d:'A consultant who lives the local regulatory and business reality, not a global template applied from abroad.',icon:'map'},
-    {t:'Enterprise level experience',d:'Built on more than a decade spent protecting critical infrastructure and enterprise environments.',icon:'shield'},
+    {t:'Local Trinidad and Tobago expertise',d:'A team that works inside the local regulatory and business reality, not a global template applied from abroad.',icon:'map'},
+    {t:'Enterprise level experience',d:'Our team brings experience from protecting critical infrastructure and enterprise environments.',icon:'shield'},
     {t:'Practical, prioritized recommendations',d:'Clear next steps ranked by impact: advice your team can actually act on, not a 200 page report.',icon:'doc'},
     {t:'Affordable security leadership',d:'CISO level guidance through flexible engagements, without the cost of a full time hire.',icon:'scale'},
     {t:'Regulatory understanding',d:'Data Protection Act, CBTT guidance, ISO 27001 and NIST: the standards that matter here.',icon:'lock'},
-    {t:'Personalized service',d:'You work directly with the specialist doing the work. Responsive, accountable and senior.',icon:'user'},
+    {t:'Senior-led team',d:'A senior consultant leads every engagement, backed by specialists matched to your needs. Responsive and accountable.',icon:'user'},
   ];
 
   const CREDS = ['Framework aligned: ISO 27001, NIST CSF, Data Protection Act','Independent, vendor neutral recommendations','Confidential handling of every engagement','Clear, board ready reporting on every assessment'];
@@ -303,7 +303,7 @@
   function renderStats(){
     const g=$('#stats-band'); if(!g) return; g.innerHTML='';
     STATS.forEach(s=> g.appendChild(el('div',{class:'stat'},
-      '<div class="stat-v">'+(s.prefix||'')+s.v+(s.suffix||'')+'</div>'+
+      '<div class="stat-v" data-count="'+s.v+'" data-pre="'+(s.prefix||'')+'" data-suf="'+(s.suffix||'')+'">'+(reduceMotion?(s.prefix||'')+s.v+(s.suffix||''):'0')+'</div>'+
       '<div class="stat-l">'+esc(s.label)+'</div>')));
   }
 
@@ -464,7 +464,7 @@
     det:{t:'Put monitoring and an incident response plan in place before you need them.',s:'Cybersecurity Monitoring'},
     ppl:{t:'Run security awareness training, since your team is the first line of defence.',s:'Cybersecurity Program Development'},
   };
-  const catColor=(v)=> v>=70?'#ff6b5e':v>=50?'#ffa057':v>=30?'#f2cc60':'#6ff0c3';
+  const catColor=(v)=> v>=70?'#ff6b5e':v>=50?'#ffa057':v>=30?'#f2cc60':'#34d399';
   const catWord =(v)=> v>=70?'Critical':v>=50?'High':v>=30?'Moderate':'Low';
 
   function computeRisk(e){
@@ -490,7 +490,7 @@
     if(s>=70){ tier='Critical risk'; color='#ff6b5e'; level='Level 1 → 2'; msg='Your profile shows significant unmanaged risk. Foundational controls and a structured security program should be prioritized immediately.'; }
     else if(s>=50){ tier='High risk'; color='#ffa057'; level='Level 2 → 3'; msg='Several gaps are likely leaving critical systems exposed. A targeted assessment will surface the highest impact fixes first.'; }
     else if(s>=30){ tier='Moderate risk'; color='#f2cc60'; level='Level 3 → 4'; msg='You have some protections in place, but maturing detection and response will meaningfully reduce your exposure.'; }
-    else { tier='Low risk'; color='#6ff0c3'; level='Level 4 → 5'; msg='Your fundamentals look solid. Focus now shifts to optimization, monitoring depth, and continuous improvement.'; }
+    else { tier='Low risk'; color='#34d399'; level='Level 4 → 5'; msg='Your fundamentals look solid. Focus now shifts to optimization, monitoring depth, and continuous improvement.'; }
 
     state.result={score:s,cats:cats,company:($('#rf-company').value||'').trim(),industry:industry,employees:employees,tier:tier,color:color,level:level,msg:msg,challenges:state.challenges.slice()};
     sendAssessmentEmail(state.result);
@@ -695,56 +695,76 @@
   }
 
   // ---------------------------------------------------------------
-  // Hero 3D scene: a lattice core inside three orbit rings (people,
-  // process, technology) on the x, y and z axes. Plain canvas 2D with
-  // a small perspective projection, no libraries.
+  // 3D scenes: a lattice core inside three orbit rings on the x, y and
+  // z axes. Plain canvas 2D with a small perspective projection, no
+  // libraries. The home hero has the large one; About, Services,
+  // Solutions and Maturity each get a smaller variant in their header.
   // ---------------------------------------------------------------
-  const scene = { raf:null, running:false, ready:false, visible:true, draw:null };
+  const CYAN = '34,211,238', BLUE = '96,165,250', INK = '231,236,245', DIM = '139,151,173';
+  const SCENE_VARIANTS = {
+    hero:      {core:'ico',  labels:['Technology','Process','People'], scale:0.30},
+    about:     {core:'cube', labels:['Assess','Advise','Implement'],   scale:0.29},
+    services:  {core:'octa', labels:['Assess','Comply','Respond'],     scale:0.29},
+    solutions: {core:'ico',  labels:['Finance','Public sector','Health'], scale:0.29},
+    maturity:  {core:'stack',labels:['Initial','Managed','Optimised'], scale:0.29},
+  };
+  const scenes = [];   // {page, stage, running, raf, visible, draw, frame}
 
-  function setupHero3D(){
-    const stage = $('#hero-3d'), cv = $('#sq-scene');
+  function coreGeometry(kind){
+    const norm = (pts,r)=> pts.map(v=>{ const l=Math.hypot(v[0],v[1],v[2]); return [v[0]/l*r, v[1]/l*r, v[2]/l*r]; });
+    let v, maxEdge;
+    if(kind==='cube'){ v=[]; for(const x of [-1,1]) for(const y of [-1,1]) for(const z of [-1,1]) v.push([x,y,z]); v=norm(v,0.5); maxEdge=0.6; }
+    else if(kind==='octa'){ v=norm([[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],0.55); maxEdge=0.8; }
+    else if(kind==='stack'){
+      // five stacked squares, one per maturity level, growing as they rise
+      v=[]; for(let i=0;i<5;i++){ const y=-0.48+i*0.24, r=0.18+i*0.07; v.push([r,y,r],[-r,y,r],[-r,y,-r],[r,y,-r]); }
+      const e=[]; for(let i=0;i<5;i++){ const b=i*4; for(let k=0;k<4;k++) e.push([b+k,b+(k+1)%4]); if(i) for(let k=0;k<4;k++) e.push([b+k,b-4+k]); }
+      return {v:v, e:e};
+    }
+    else { const t=(1+Math.sqrt(5))/2; v=norm([[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]],0.46); maxEdge=0.5; }
+    const e=[];
+    for(let i=0;i<v.length;i++) for(let j=i+1;j<v.length;j++){
+      const d=Math.hypot(v[i][0]-v[j][0],v[i][1]-v[j][1],v[i][2]-v[j][2]);
+      if(d<maxEdge) e.push([i,j]);
+    }
+    return {v:v, e:e};
+  }
+
+  function createScene(stage, cv, page, opts){
     if(!stage || !cv || !cv.getContext) return;
     const ctx = cv.getContext('2d');
-    const MINT = '111,240,195', INK = '234,242,239', DIM = '127,141,137';
-    let W=0, H=0, dpr=1, S=1;
+    const sc = {page:page, stage:stage, running:false, raf:null, visible:true};
+    let W=0, H=0, dpr=1, S=1, CW=0, CH=0;
 
-    // Geometry -------------------------------------------------------
-    const shell = [];                       // fibonacci sphere of points
-    const N = 150, GA = Math.PI*(3-Math.sqrt(5));
+    const shell = [];
+    const N = opts.core==='stack' ? 90 : 150, GA = Math.PI*(3-Math.sqrt(5));
     for(let i=0;i<N;i++){
       const y = 1 - (i/(N-1))*2, r = Math.sqrt(1-y*y), th = GA*i;
       shell.push([Math.cos(th)*r*0.92, y*0.92, Math.sin(th)*r*0.92]);
     }
-    const t = (1+Math.sqrt(5))/2, ico = [[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]]
-      .map(v=>{ const l=Math.hypot(v[0],v[1],v[2]); return [v[0]/l*0.46, v[1]/l*0.46, v[2]/l*0.46]; });
-    const icoEdges = [];
-    for(let i=0;i<12;i++) for(let j=i+1;j<12;j++){
-      const d=Math.hypot(ico[i][0]-ico[j][0],ico[i][1]-ico[j][1],ico[i][2]-ico[j][2]);
-      if(d<0.5) icoEdges.push([i,j]);
-    }
-    // Rings: radius, plane basis vectors, label, packet count, speed
+    const core = coreGeometry(opts.core);
     const rings = [
-      {r:1.34, u:[1,0,0], v:[0,1,0], label:'Technology', n:3, sp: 0.32},
-      {r:1.46, u:[0,1,0], v:[0,0,1], label:'Process',    n:2, sp:-0.26},
-      {r:1.58, u:[0,0,1], v:[1,0,0], label:'People',     n:3, sp: 0.21},
+      {r:1.34, u:[1,0,0], v:[0,1,0], label:opts.labels[0], n:3, sp: 0.32, col:CYAN},
+      {r:1.46, u:[0,1,0], v:[0,0,1], label:opts.labels[1], n:2, sp:-0.26, col:BLUE},
+      {r:1.58, u:[0,0,1], v:[1,0,0], label:opts.labels[2], n:3, sp: 0.21, col:CYAN},
     ];
-    const AX = 2.05;
+    const AX = 2.25;
 
-    // View state -----------------------------------------------------
     let rotY = -0.6, rotX = 0.42, velY = 0.0022, velX = 0;
     let targetTiltX = 0, targetTiltY = 0, tiltX = 0, tiltY = 0;
     let dragging = false, lastX = 0, lastY = 0, time = 0, lastTs = 0;
 
     function resize(){
-      const r = stage.getBoundingClientRect();
+      const r = cv.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio||1, 2);
-      W = r.width; H = r.height; if(!W||!H) return;
-      cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+      CW = r.width; CH = r.height; if(!CW||!CH) return;
+      cv.width = Math.round(CW*dpr); cv.height = Math.round(CH*dpr);
       ctx.setTransform(dpr,0,0,dpr,0,0);
-      S = Math.min(W,H)*0.255;
+      const sr = stage.getBoundingClientRect();
+      W = CW; H = CH;
+      S = Math.min(sr.width, sr.height)*opts.scale;
     }
 
-    // Rotate then project. Returns [sx, sy, depth(0 back..1 front), scale]
     function P(p){
       const ay = rotY + tiltY, ax = rotX + tiltX;
       const cy=Math.cos(ay), sy=Math.sin(ay), cx=Math.cos(ax), sx=Math.sin(ax);
@@ -754,7 +774,6 @@
       return [W/2 + x*k*S, H/2 - y2*k*S, Math.max(0,Math.min(1,(1.9 - z2)/3.8)), k];
     }
     const ringPoint = (rg, a)=> [rg.r*(Math.cos(a)*rg.u[0]+Math.sin(a)*rg.v[0]), rg.r*(Math.cos(a)*rg.u[1]+Math.sin(a)*rg.v[1]), rg.r*(Math.cos(a)*rg.u[2]+Math.sin(a)*rg.v[2])];
-
     function line(a,b,alpha,col,w){
       ctx.strokeStyle = 'rgba('+col+','+alpha.toFixed(3)+')'; ctx.lineWidth = w;
       ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
@@ -765,70 +784,78 @@
     }
 
     function draw(){
+      if(!W) return;
       ctx.clearRect(0,0,W,H);
-      ctx.font = '500 11px "Geist Mono", ui-monospace, monospace';
+      const big = opts.scale >= 0.3;
+      ctx.font = '500 '+(big?12:11)+'px "Geist Mono", ui-monospace, monospace';
 
-      // Axes with ticks and a marker travelling along each
+      // Axes: dashed, ticked, with a glowing marker travelling along each
       const axes = [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']];
       axes.forEach((a,i)=>{
-        const A = P([-a[0]*AX,-a[1]*AX,-a[2]*AX]), B = P([a[0]*AX,a[1]*AX,a[2]*AX]);
-        const segs = 24;
-        for(let s=0;s<segs;s++){
-          if(s%2) continue;                               // dashed
-          const f0=s/segs, f1=(s+1)/segs;
-          const p0=P([a[0]*AX*(2*f0-1),a[1]*AX*(2*f0-1),a[2]*AX*(2*f0-1)]);
-          const p1=P([a[0]*AX*(2*f1-1),a[1]*AX*(2*f1-1),a[2]*AX*(2*f1-1)]);
-          line(p0,p1,0.10+0.22*p0[2],DIM,1);
+        const at = f=> P([a[0]*AX*f,a[1]*AX*f,a[2]*AX*f]);
+        const segs = 30;
+        for(let s=0;s<segs;s+=2){
+          const p0=at(2*s/segs-1), p1=at(2*(s+1)/segs-1);
+          line(p0,p1,0.14+0.3*p0[2],DIM,1);
         }
-        ctx.fillStyle = 'rgba('+DIM+','+(0.35+0.5*B[2]).toFixed(3)+')';
-        ctx.fillText(a[3], B[0]+6, B[1]+4);
-        const m = Math.sin(time*0.55 + i*2.1)*AX*0.92;
-        const M = P([a[0]*m,a[1]*m,a[2]*m]);
-        dot(M, 2.2*M[3], 0.55+0.45*M[2], MINT);
+        for(let tk=-4;tk<=4;tk++){
+          if(!tk) continue;
+          const q=at(tk/4.4); dot(q,1.3*q[3],0.2+0.35*q[2],DIM);
+        }
+        const B = at(1), A = at(-1);
+        // arrow head and label at the positive end
+        dot(B, 2.4*B[3], 0.4+0.5*B[2], CYAN);
+        ctx.fillStyle = 'rgba('+CYAN+','+(0.45+0.5*B[2]).toFixed(3)+')';
+        ctx.fillText(a[3], B[0]+8, B[1]+4);
+        dot(A, 1.6*A[3], 0.2+0.3*A[2], DIM);
+        const m = Math.sin(time*0.55 + i*2.1)*0.92;
+        const M = at(m);
+        const g = ctx.createRadialGradient(M[0],M[1],0,M[0],M[1],10*M[3]);
+        g.addColorStop(0,'rgba('+CYAN+','+(0.45*(0.4+0.6*M[2])).toFixed(3)+')'); g.addColorStop(1,'rgba('+CYAN+',0)');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(M[0],M[1],10*M[3],0,6.2832); ctx.fill();
+        dot(M, 2.6*M[3], 0.6+0.4*M[2], CYAN);
       });
 
-      // Rings: back halves first, core, then front halves
       const ringSegs = 120, drawRing = (rg, front)=>{
         for(let s=0;s<ringSegs;s++){
           const p0=P(ringPoint(rg, s/ringSegs*6.2832)), p1=P(ringPoint(rg, (s+1)/ringSegs*6.2832));
           if((p0[2]>0.5)!==front) continue;
-          line(p0,p1,0.12+0.38*p0[2],INK,1);
+          line(p0,p1,0.12+0.4*p0[2],INK,1);
         }
       };
       rings.forEach(rg=>drawRing(rg,false));
 
-      // Core: shell points, icosahedron, centre
-      for(const v of shell){ const p=P(v); dot(p, 1.25*p[3], 0.10+0.55*p[2]*p[2], MINT); }
-      const ip = ico.map(P);
-      icoEdges.forEach(e=> line(ip[e[0]], ip[e[1]], 0.18+0.5*(ip[e[0]][2]+ip[e[1]][2])/2, MINT, 1));
-      ip.forEach(p=> dot(p, 1.8*p[3], 0.4+0.6*p[2], MINT));
+      for(const v of shell){ const p=P(v); dot(p, 1.25*p[3], 0.10+0.55*p[2]*p[2], CYAN); }
+      const ip = core.v.map(P);
+      core.e.forEach(e=> line(ip[e[0]], ip[e[1]], 0.2+0.5*(ip[e[0]][2]+ip[e[1]][2])/2, BLUE, 1.1));
+      ip.forEach(p=> dot(p, 1.9*p[3], 0.4+0.6*p[2], CYAN));
       const c=P([0,0,0]);
-      const g=ctx.createRadialGradient(c[0],c[1],0,c[0],c[1],S*0.55);
-      g.addColorStop(0,'rgba('+MINT+',.16)'); g.addColorStop(1,'rgba('+MINT+',0)');
-      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(c[0],c[1],S*0.55,0,6.2832); ctx.fill();
-      dot(c,3,0.95,MINT);
+      const pulse = 0.55 + 0.08*Math.sin(time*1.6);
+      const g=ctx.createRadialGradient(c[0],c[1],0,c[0],c[1],S*pulse);
+      g.addColorStop(0,'rgba('+CYAN+',.18)'); g.addColorStop(1,'rgba('+CYAN+',0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(c[0],c[1],S*pulse,0,6.2832); ctx.fill();
+      dot(c,3.2,0.95,CYAN);
 
       rings.forEach(rg=>drawRing(rg,true));
 
-      // Packets with short trails, and ring labels
       rings.forEach((rg,ri)=>{
         for(let k=0;k<rg.n;k++){
           const a0 = time*rg.sp + k*(6.2832/rg.n) + ri;
           for(let tr=7;tr>=0;tr--){
             const p=P(ringPoint(rg, a0 - tr*0.035*Math.sign(rg.sp)));
-            dot(p, (tr?1.6:2.8)*p[3], (tr? 0.06*(8-tr) : 1)*(0.35+0.65*p[2]), MINT);
+            dot(p, (tr?1.6:3)*p[3], (tr? 0.06*(8-tr) : 1)*(0.35+0.65*p[2]), rg.col);
           }
         }
         const L=P(ringPoint(rg, 0.62+ri*1.9));
-        ctx.fillStyle='rgba('+INK+','+(0.22+0.6*L[2]).toFixed(3)+')';
+        ctx.fillStyle='rgba('+INK+','+(0.25+0.6*L[2]).toFixed(3)+')';
         ctx.fillText(rg.label, L[0]+8, L[1]-6);
         dot(L,1.6,0.3+0.6*L[2],INK);
       });
     }
-    scene.draw = draw;
+    sc.draw = draw;
 
-    function frame(ts){
-      if(!scene.running){ scene.raf=null; return; }
+    sc.frame = function frame(ts){
+      if(!sc.running){ sc.raf=null; return; }
       const dt = lastTs ? Math.min(50, ts-lastTs) : 16; lastTs = ts;
       time += dt/1000;
       if(!dragging){
@@ -838,11 +865,10 @@
       rotY += velY*(dt/16); rotX += velX*(dt/16);
       tiltX += (targetTiltX - tiltX)*0.05; tiltY += (targetTiltY - tiltY)*0.05;
       draw();
-      scene.raf = requestAnimationFrame(frame);
-    }
+      sc.raf = requestAnimationFrame(sc.frame);
+    };
 
-    // Interaction ------------------------------------------------------
-    stage.addEventListener('pointerdown', e=>{ dragging=true; lastX=e.clientX; lastY=e.clientY; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointerdown', e=>{ dragging=true; lastX=e.clientX; lastY=e.clientY; try{stage.setPointerCapture(e.pointerId);}catch(_){} });
     stage.addEventListener('pointerup', e=>{ dragging=false; try{stage.releasePointerCapture(e.pointerId);}catch(_){} });
     stage.addEventListener('pointercancel', ()=>{ dragging=false; });
     stage.addEventListener('pointermove', e=>{
@@ -859,24 +885,52 @@
     });
     stage.addEventListener('pointerleave', ()=>{ targetTiltX=0; targetTiltY=0; });
 
-    new ResizeObserver(()=>{ resize(); draw(); }).observe(stage);
+    if('ResizeObserver' in window) new ResizeObserver(()=>{ resize(); draw(); }).observe(stage);
     if('IntersectionObserver' in window){
-      new IntersectionObserver(es=>{ scene.visible = es[0].isIntersecting; manageCanvas(); }).observe(stage);
+      new IntersectionObserver(es=>{ sc.visible = es[0].isIntersecting; manageCanvas(); }).observe(stage);
     }
-    document.addEventListener('visibilitychange', manageCanvas);
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>draw());
     resize(); draw();
-    scene.frame = frame; scene.ready = true;
+    scenes.push(sc);
   }
 
-  function manageCanvas(){
-    if(!scene.ready) return;
-    const shouldRun = state.page==='home' && scene.visible && !document.hidden && !reduceMotion;
-    if(shouldRun && !scene.running){ scene.running = true; scene.raf = requestAnimationFrame(scene.frame); }
-    else if(!shouldRun && scene.running){ scene.running = false; if(scene.raf) cancelAnimationFrame(scene.raf); scene.raf = null; }
-    if(state.page==='home' && scene.draw) scene.draw();
+  function setupScenes(){
+    createScene($('#hero-3d'), $('#sq-scene'), 'home', SCENE_VARIANTS.hero);
+    document.querySelectorAll('.mini-3d[data-scene]').forEach(st=>{
+      const key = st.getAttribute('data-scene');
+      const page = st.closest('.page') ? st.closest('.page').getAttribute('data-page') : key;
+      createScene(st, st.querySelector('canvas'), page, SCENE_VARIANTS[key] || SCENE_VARIANTS.about);
+    });
+    document.addEventListener('visibilitychange', manageCanvas);
   }
-  function setupSocGlow(){ setupHero3D(); }
+
+  // Only the scene on the page being shown animates, and only while it
+  // is on screen and the tab is visible.
+  function manageCanvas(){
+    scenes.forEach(sc=>{
+      const onPage = state.page===sc.page;
+      const shouldRun = onPage && sc.visible && !document.hidden && !reduceMotion;
+      if(shouldRun && !sc.running){ sc.running = true; sc.raf = requestAnimationFrame(sc.frame); }
+      else if(!shouldRun && sc.running){ sc.running = false; if(sc.raf) cancelAnimationFrame(sc.raf); sc.raf = null; }
+      if(onPage && sc.draw) sc.draw();
+    });
+  }
+
+  // Scroll reveal on content blocks, plus a cursor spotlight on cards.
+  const REVEAL_SEL = '.page-head > *, .head-row, .item, .ind, .svc-row, .svc-block, .step, .rows > div, .stats, .spec, .faq-item, .feature, .cta, .lead, .team-strip, #maturity-cards, #maturity-detail, .chips, .split-head, .legal h2';
+  function tagReveal(){
+    if(reduceMotion) return;
+    document.querySelectorAll(REVEAL_SEL).forEach(n=>{
+      if(n.closest('.hero')) return;
+      n.classList.add('reveal');
+    });
+    document.querySelectorAll('.item, .ind, .panel').forEach(n=> n.classList.add('glow'));
+    document.addEventListener('pointermove', e=>{
+      const t = e.target.closest && e.target.closest('.glow'); if(!t) return;
+      const r = t.getBoundingClientRect();
+      t.style.setProperty('--mx', (e.clientX-r.left)+'px'); t.style.setProperty('--my', (e.clientY-r.top)+'px');
+    }, {passive:true});
+  }
 
   function setupScrollProgress(){
     const bar=$('#scroll-prog'); if(!bar) return;
@@ -900,7 +954,7 @@
     $('#result-pdf').addEventListener('click', generatePdf);
     $('#result-book').addEventListener('click', bookConsultation);
 
-    setupSocGlow(); setupScrollProgress();
+    tagReveal(); setupScenes(); setupScrollProgress();
     window.addEventListener('popstate', ()=> go(pageFromHash(), true));
     window.addEventListener('hashchange', ()=> { if(pageFromHash() !== state.page) go(pageFromHash(), true); });
     state.page = null;
