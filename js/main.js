@@ -6,7 +6,7 @@
     {id:'solutions',label:'Solutions'},{id:'maturity',label:'Maturity Model'},
     {id:'contact',label:'Contact'},
   ];
-  const FOOTER_SERVICES = ['Program Development','Security Assessments','Application Security','Security Monitoring','AI Automation','Secure Web Development'];
+  const FOOTER_SERVICES = ['Risk & vulnerability assessments','Compliance readiness','Open source infrastructure','Security awareness training','Incident response planning','Security strategy'];
   const TRUST = ['Critical infrastructure experience','Data Protection Act and ISO 27001','Engagements sized for SMEs','Local, on the ground T&T support'];
 
   const OUTCOMES = [
@@ -143,21 +143,31 @@
     return Array.prototype.some.call(document.querySelectorAll('.hp-input'), i=>i.value.trim()!=='');
   }
 
-  function sendEmailNotification(subject, fields){
-    if(looksLikeBot()) return;
+  // Resolves to 'sent', 'bot', 'throttled' or 'failed'. 'sent' means at least one inbox accepted it.
+  async function sendEmailNotification(subject, fields){
+    if(looksLikeBot()) return 'bot';
     const now = Date.now();
-    if(now - (lastSentAt[subject]||0) < 30000) return;
-    lastSentAt[subject] = now;
+    if(now - (lastSentAt[subject]||0) < 30000) return 'throttled';
     const payload = Object.assign({_subject:subject, _template:'table', _captcha:'false', _honey:''}, fields);
-    NOTIFY_EMAILS.forEach(addr=>{
+    const results = await Promise.all(NOTIFY_EMAILS.map(async addr=>{
       try{
-        fetch('https://formsubmit.co/ajax/'+addr, {
+        const ctrl = ('AbortController' in window) ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(()=>ctrl.abort(), 15000) : null;
+        const res = await fetch('https://formsubmit.co/ajax/'+addr, {
           method:'POST',
           headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body:JSON.stringify(payload)
-        }).catch(()=>{});
-      }catch(_){}
-    });
+          body:JSON.stringify(payload),
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if(timer) clearTimeout(timer);
+        if(!res.ok) return false;
+        const j = await res.json().catch(()=>({}));
+        return String(j.success) === 'true';
+      }catch(_){ return false; }
+    }));
+    const ok = results.some(Boolean);
+    if(ok) lastSentAt[subject] = now;
+    return ok ? 'sent' : 'failed';
   }
 
   function sendAssessmentEmail(r){
@@ -173,7 +183,7 @@
   }
 
   function sendContactEmail(fields){
-    sendEmailNotification('New Sequora contact form submission', fields);
+    return sendEmailNotification('New Sequora contact form submission', fields);
   }
 
   const state = { page:'home', challenges:[], result:null, activeLevel:1, statsRun:false };
@@ -214,7 +224,7 @@
           t.style.transitionDelay=(d*70)+'ms'; d++;
           t.classList.add('in');
           io.unobserve(t);
-          if(t.id==='stats-band') runStats();
+          if(t.id==='stats-band' || t.querySelector('#stats-band')) runStats();
         }
       });
     },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
@@ -236,7 +246,19 @@
     });
   }
 
-  function go(id){
+  const PAGE_IDS = Array.prototype.map.call(document.querySelectorAll('.page'), p=>p.getAttribute('data-page'));
+  const PAGE_TITLES = {home:'Cybersecurity Consultant in Trinidad & Tobago', about:'About', services:'Services', solutions:'Solutions by Industry', maturity:'Security Maturity Model', check:'Free Security Check', contact:'Contact', privacy:'Privacy Policy'};
+  function pageFromHash(){
+    const h = (location.hash||'').replace(/^#\/?/,'');
+    return PAGE_IDS.indexOf(h) >= 0 ? h : 'home';
+  }
+  function go(id, fromHistory){
+    if(PAGE_IDS.indexOf(id) < 0) id = 'home';
+    if(!fromHistory && id !== state.page){
+      const url = id === 'home' ? location.pathname + location.search : '#' + id;
+      try{ history.pushState({page:id}, '', url); }catch(_){}
+    }
+    document.title = (PAGE_TITLES[id] || 'Sequora') + (id === 'home' ? ' | Sequora Security Solutions' : ' | Sequora Security');
     state.page=id;
     document.querySelectorAll('.page').forEach(p=> p.classList.toggle('is-active', p.getAttribute('data-page')===id));
     renderNav();
@@ -263,8 +285,8 @@
       b.addEventListener('click',()=>go(item.id));
       mm.appendChild(b);
     });
-    const cta=el('button',{class:'active',style:'color:var(--accent)!important;'},'Free Security Check →');
-    cta.addEventListener('click',()=>go('check'));
+    const cta=el('button',{class:'menu-cta'},'Book a free consultation');
+    cta.addEventListener('click',()=>go('contact'));
     mm.appendChild(cta);
   }
 
@@ -273,156 +295,109 @@
   function closeMobile(){ mobileOpen=false; $('#mobile-menu').style.display='none'; $('#burger').setAttribute('aria-expanded','false'); $('#burger').setAttribute('aria-label','Open menu'); $('#burger-path').setAttribute('d','M3 6h14M3 10h14M3 14h14'); }
 
   function renderTrust(){
-    const g=$('#trust-grid'); g.innerHTML='';
-    TRUST.forEach(t=> g.appendChild(el('div',{style:'display:flex;align-items:center;gap:10px;'},
-      '<svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="8" fill="rgba(34,211,238,.12)" stroke="var(--accent)" stroke-width="1"/><path d="M5 8.7l2.4 2.3L12 6" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
-      '<span style="font-size:13.5px;color:#c4cde0;font-weight:500;">'+esc(t)+'</span>')));
+    const g=$('#trust-grid'); if(!g) return; g.innerHTML='';
+    TRUST.forEach(t=> g.appendChild(el('span',{},
+      '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.2l3 2.8L11.5 4" stroke="var(--accent)" stroke-width="1.6"/></svg>'+esc(t))));
   }
 
   function renderStats(){
-    const g=$('#stats-band'); g.innerHTML='';
-    STATS.forEach(s=>{
-      g.appendChild(el('div',{},
-        '<div data-count="'+s.v+'" data-pre="'+(s.prefix||'')+'" data-suf="'+(s.suffix||'')+'" style="font-family:\'Sora\',sans-serif;font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1;background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">'+(s.prefix||'')+'0'+(s.suffix||'')+'</div>'+
-        '<div style="margin-top:10px;font-size:13px;color:var(--dim);line-height:1.4;">'+esc(s.label)+'</div>'));
-    });
+    const g=$('#stats-band'); if(!g) return; g.innerHTML='';
+    STATS.forEach(s=> g.appendChild(el('div',{class:'stat'},
+      '<div class="stat-v">'+(s.prefix||'')+s.v+(s.suffix||'')+'</div>'+
+      '<div class="stat-l">'+esc(s.label)+'</div>')));
+  }
+
+  const pad2=(i)=> (i<9?'0':'')+(i+1);
+  function textItem(n,t,d){
+    return el('div',{class:'item'},'<span class="n">'+n+'</span><h3>'+t+'</h3><p>'+esc(d)+'</p>');
   }
 
   function renderWhy(){
-    const g=$('#why-grid'); g.innerHTML='';
-    WHY.forEach(w=>{
-      const card=el('div',{class:'reveal lift-card',style:'border:1px solid var(--line);border-radius:18px;background:var(--card);padding:24px;'});
-      card.innerHTML=
-        '<div style="width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.26);margin-bottom:18px;"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">'+ICONS[w.icon]+'</svg></div>'+
-        '<h3 style="font-weight:600;font-size:18px;margin:0 0 9px;color:#fff;line-height:1.25;">'+esc(w.t)+'</h3>'+
-        '<p style="margin:0;font-size:14px;line-height:1.6;color:#9aa6bd;">'+esc(w.d)+'</p>';
-      g.appendChild(card);
-    });
+    const g=$('#why-grid'); if(!g) return; g.innerHTML='';
+    WHY.forEach(w=> g.appendChild(el('div',{},'<h3>'+esc(w.t)+'</h3><p>'+esc(w.d)+'</p>')));
   }
 
   function renderCreds(){
-    const g=$('#creds-list'); g.innerHTML='';
-    CREDS.forEach(c=> g.appendChild(el('div',{style:'display:flex;align-items:center;gap:13px;border:1px solid rgba(120,150,210,.14);border-radius:12px;background:rgba(7,11,22,.5);padding:13px 16px;'},
-      check()+'<span style="font-size:14.5px;color:#d4dcec;font-weight:500;">'+esc(c)+'</span>')));
+    const g=$('#creds-list'); if(!g) return; g.innerHTML='';
+    CREDS.forEach(c=> g.appendChild(el('li',{},esc(c))));
   }
 
   function renderDifferentiators(){
     const g=$('#differentiators-grid'); if(!g) return; g.innerHTML='';
-    DIFFERENTIATORS.forEach(w=>{
-      const card=el('div',{class:'reveal lift-card',style:'border:1px solid var(--line);border-radius:18px;background:var(--card);padding:24px;'});
-      card.innerHTML=
-        '<div style="width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.26);margin-bottom:18px;"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">'+ICONS[w.icon]+'</svg></div>'+
-        '<h3 style="font-weight:600;font-size:18px;margin:0 0 9px;color:#fff;line-height:1.25;">'+esc(w.t)+'</h3>'+
-        '<p style="margin:0;font-size:14px;line-height:1.6;color:#9aa6bd;">'+esc(w.d)+'</p>';
-      g.appendChild(card);
-    });
+    DIFFERENTIATORS.forEach((w,i)=> g.appendChild(textItem(pad2(i),esc(w.t),w.d)));
   }
 
-  function servicePreviewCard(s){
-    const b=el('button',{class:'lift-card',style:'text-align:left;cursor:pointer;border:1px solid rgba(120,150,210,.14);border-radius:16px;background:var(--card);padding:22px;'});
-    b.innerHTML=
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">'+
-        '<span style="font-family:\'Sora\',monospace;font-size:13px;font-weight:600;color:var(--accent);border:1px solid rgba(34,211,238,.3);border-radius:7px;padding:4px 9px;">'+esc(s.n)+'</span>'+
-        '<span style="font-family:\'JetBrains Mono\',monospace;font-size:9.5px;letter-spacing:1.6px;color:#5d6b88;">'+esc(s.tag)+'</span>'+
-      '</div>'+
-      '<h3 style="font-weight:600;font-size:17.5px;margin:0 0 8px;color:#fff;line-height:1.25;">'+esc(s.title)+'</h3>'+
-      '<p style="margin:0;font-size:13.5px;line-height:1.55;color:#8b97ad;">'+esc(s.solution)+'</p>';
-    b.addEventListener('click',()=>go('services'));
-    return b;
-  }
   function renderServicesPreview(){
-    const g=$('#services-preview'); g.innerHTML='';
-    SERVICES.forEach((s,i)=>{ const c=servicePreviewCard(s); c.classList.add('reveal'); g.appendChild(c); });
+    const g=$('#services-preview'); if(!g) return; g.innerHTML='';
+    SERVICES.forEach(s=>{
+      const b=el('button',{class:'svc-row','aria-label':s.title+', view services'},
+        '<span class="n">'+esc(s.n)+'</span>'+
+        '<span class="t">'+esc(s.title)+'</span>'+
+        '<span class="d">'+esc(s.outcome)+'</span>'+
+        '<span class="arr" aria-hidden="true">&rarr;</span>');
+      b.addEventListener('click',()=>go('services'));
+      g.appendChild(b);
+    });
   }
 
-  function renderApproach(targetId, withNumber){
-    const g=$('#'+targetId); g.innerHTML='';
-    APPROACH.forEach((a,i)=>{
-      if(withNumber){
-        g.appendChild(el('div',{class:'reveal',style:'position:relative;border:1px solid rgba(120,150,210,.14);border-radius:15px;background:var(--card);padding:22px;'},
-          '<div style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);margin-bottom:14px;"><span style="font-family:\'Sora\',sans-serif;font-weight:700;color:var(--accent);font-size:15px;">'+(i+1)+'</span></div>'+
-          '<h3 style="font-weight:600;font-size:17px;margin:0 0 6px;color:#fff;">'+esc(a.k)+'</h3>'+
-          '<p style="margin:0;font-size:13px;line-height:1.5;color:#8b97ad;">'+esc(a.d)+'</p>'));
-      } else {
-        g.appendChild(el('div',{style:'position:relative;border:1px solid rgba(120,150,210,.14);border-radius:13px;background:rgba(7,11,22,.5);padding:16px;'},
-          '<span style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:var(--accent);">'+esc(a.k)+'</span>'+
-          '<p style="margin:8px 0 0;font-size:12.5px;line-height:1.45;color:#8b97ad;">'+esc(a.d)+'</p>'));
-      }
-    });
+  function renderApproach(targetId){
+    const g=$('#'+targetId); if(!g) return; g.innerHTML='';
+    APPROACH.forEach((a,i)=> g.appendChild(el('div',{class:'step'},
+      '<span class="n">'+pad2(i)+'</span><h3>'+esc(a.k)+'</h3><p>'+esc(a.d)+'</p>')));
   }
 
   function renderServicesFull(){
-    const g=$('#services-full'); g.innerHTML='';
+    const g=$('#services-full'); if(!g) return; g.innerHTML='';
     SERVICES.forEach(s=>{
-      const items=s.items.map((it,idx)=>'<span class="svc-chip" style="animation-delay:'+(idx*70)+'ms;font-family:\'JetBrains Mono\',monospace;font-size:10.5px;letter-spacing:.4px;color:#9fb0cc;border:1px solid rgba(120,150,210,.18);border-radius:30px;padding:5px 11px;">'+esc(it)+'</span>').join('');
-      const block=(label,text,col)=>'<div style="margin-bottom:12px;"><div style="font-family:\'JetBrains Mono\',monospace;font-size:9.5px;letter-spacing:1.6px;color:'+col+';margin-bottom:4px;">'+label+'</div><p style="margin:0;font-size:13.5px;line-height:1.5;color:#c4cde0;">'+esc(text)+'</p></div>';
-      g.appendChild(el('div',{class:'reveal lift-card svc-card',style:'position:relative;border:1px solid rgba(120,150,210,.14);border-radius:18px;background:var(--card);padding:clamp(22px,2.4vw,30px);overflow:hidden;'},
-        '<div class="svc-topbar" style="position:absolute;top:0;left:0;right:0;height:3px;opacity:.85;"></div>'+
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">'+
-          '<span class="svc-num" style="font-family:\'Sora\',sans-serif;font-size:30px;font-weight:700;color:rgba(120,150,210,.28);line-height:1;">'+esc(s.n)+'</span>'+
-          '<span class="svc-tag" style="font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:1.8px;color:var(--accent);border:1px solid rgba(34,211,238,.28);border-radius:30px;padding:4px 11px 4px 9px;display:inline-flex;align-items:center;"><span class="svc-dot"></span>'+esc(s.tag)+'</span>'+
-        '</div>'+
-        '<h3 style="font-weight:600;font-size:21px;margin:0 0 14px;color:#fff;line-height:1.2;">'+esc(s.title)+'</h3>'+
-        block('THE CHALLENGE', s.challenge, '#8b97ad')+
-        block('WHAT WE DO', s.solution, 'var(--accent)')+
-        block('THE OUTCOME', s.outcome, '#3ddc97')+
-        '<div style="display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid rgba(120,150,210,.1);padding-top:15px;margin-top:4px;">'+items+'</div>'));
+      g.appendChild(el('article',{class:'svc-block'},
+        '<div><span class="n">'+esc(s.n)+'</span><h3>'+esc(s.title)+'</h3></div>'+
+        '<div class="svc-cols">'+
+          '<div><h4>The challenge</h4><p>'+esc(s.challenge)+'</p></div>'+
+          '<div><h4>What we do</h4><p>'+esc(s.solution)+'</p></div>'+
+          '<div><h4>The outcome</h4><p>'+esc(s.outcome)+'</p></div>'+
+          '<div class="svc-items">'+s.items.map(it=>'<span>'+esc(it)+'</span>').join('')+'</div>'+
+        '</div>'));
     });
-    const vp=$('#featured-service-points'); vp.innerHTML='';
-    FEATURED_SERVICE_POINTS.forEach(p=> vp.appendChild(el('div',{style:'display:flex;align-items:center;gap:11px;'},check()+'<span style="font-size:14.5px;color:#d4dcec;">'+esc(p)+'</span>')));
+    const vp=$('#featured-service-points'); if(!vp) return; vp.innerHTML='';
+    FEATURED_SERVICE_POINTS.forEach(p=> vp.appendChild(el('li',{},esc(p))));
   }
 
-  function iconBox(icon){ return '<div style="width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.26);margin-bottom:18px;"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">'+(ICONS[icon]||ICONS.shield)+'</svg></div>'; }
-
   function renderOutcomes(){
-    const g=$('#outcomes-grid'); g.innerHTML='';
-    OUTCOMES.forEach(o=> g.appendChild(el('div',{class:'reveal lift-card',style:'border:1px solid var(--line);border-radius:18px;background:var(--card);padding:24px;'},
-      iconBox(o.icon)+
-      '<h3 style="font-weight:600;font-size:17.5px;margin:0 0 9px;color:#fff;line-height:1.25;">'+esc(o.t)+'</h3>'+
-      '<p style="margin:0;font-size:14px;line-height:1.6;color:#9aa6bd;">'+esc(o.d)+'</p>')));
+    const g=$('#outcomes-grid'); if(!g) return; g.innerHTML='';
+    OUTCOMES.forEach((o,i)=> g.appendChild(textItem(pad2(i),esc(o.t),o.d)));
   }
 
   function renderTT(){
-    const g=$('#tt-grid'); g.innerHTML='';
-    TT_ADV.forEach(a=> g.appendChild(el('div',{style:'border:1px solid rgba(120,150,210,.14);border-radius:13px;background:rgba(7,11,22,.4);padding:16px 18px;'},
-      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">'+check()+'<span style="font-weight:600;font-size:14.5px;color:#fff;">'+esc(a.t)+'</span></div>'+
-      '<p style="margin:0;font-size:13px;line-height:1.5;color:#8b97ad;padding-left:25px;">'+esc(a.d)+'</p>')));
+    const g=$('#tt-grid'); if(!g) return; g.innerHTML='';
+    TT_ADV.forEach((a,i)=> g.appendChild(textItem(pad2(i),esc(a.t),a.d)));
   }
 
   function renderProof(){
-    const g=$('#proof-grid'); g.innerHTML='';
-    PROOF.forEach(p=> g.appendChild(el('div',{class:'reveal',style:'border:1px solid '+(p.muted?'rgba(120,150,210,.12)':'var(--line)')+';border-radius:18px;background:'+(p.muted?'rgba(13,19,34,.35)':'var(--card)')+';padding:24px;'+(p.muted?'border-style:dashed;':'')},
-      iconBox(p.icon)+
-      '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:2px;color:var(--dim);margin-bottom:8px;">'+p.label+'</div>'+
-      '<h3 style="font-weight:600;font-size:18px;margin:0 0 8px;color:'+(p.muted?'#9aa6bd':'#fff')+';line-height:1.25;">'+p.title+'</h3>'+
-      '<p style="margin:0;font-size:13.5px;line-height:1.55;color:#8b97ad;">'+esc(p.note)+'</p>')));
+    const g=$('#proof-grid'); if(!g) return; g.innerHTML='';
+    PROOF.forEach((p,i)=> g.appendChild(textItem(pad2(i),p.title,p.note)));
   }
 
   function renderHomeFrameworks(){
     const fr=$('#home-frameworks'); if(!fr) return; fr.innerHTML='';
-    FRAMEWORKS.forEach(f=> fr.appendChild(el('span',{style:'font-family:\'JetBrains Mono\',monospace;font-size:11px;letter-spacing:.5px;color:#9fb0cc;border:1px solid rgba(120,150,210,.18);border-radius:30px;padding:7px 13px;background:rgba(7,11,22,.4);'}, esc(f))));
+    FRAMEWORKS.forEach(f=> fr.appendChild(el('span',{},esc(f))));
   }
 
   function renderIndustries(){
-    const g=$('#industries-grid'); g.innerHTML='';
-    INDUSTRIES.forEach(ind=> g.appendChild(el('div',{class:'reveal lift-card',style:'border:1px solid rgba(120,150,210,.14);border-radius:18px;background:var(--card);padding:clamp(22px,2.4vw,30px);'},
-      '<div style="width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.26);margin-bottom:18px;"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><polygon points="11,2 19,5.5 19,11 11,20 3,11 3,5.5" fill="none" stroke="var(--accent)" stroke-width="1.4"/><circle cx="11" cy="10" r="2.4" fill="var(--accent)"/></svg></div>'+
-      '<h3 style="font-weight:600;font-size:21px;margin:0 0 10px;color:#fff;">'+esc(ind.name)+'</h3>'+
-      '<p style="margin:0 0 18px;font-size:14.5px;line-height:1.6;color:#9aa6bd;">'+esc(ind.desc)+'</p>'+
-      '<div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(120,150,210,.1);padding-top:14px;">'+
-        '<span style="font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:1.4px;color:var(--accent);">'+esc(ind.tag)+'</span>'+
-        '<span style="font-size:12px;color:#5d6b88;">'+esc(ind.metric)+'</span></div>')));
-    const fr=$('#frameworks'); fr.innerHTML='';
-    FRAMEWORKS.forEach(f=> fr.appendChild(el('span',{style:'font-family:\'JetBrains Mono\',monospace;font-size:12px;letter-spacing:.5px;color:#c4cde0;border:1px solid rgba(120,150,210,.2);border-radius:30px;padding:9px 16px;background:rgba(7,11,22,.4);'}, esc(f))));
+    const g=$('#industries-grid'); if(!g) return; g.innerHTML='';
+    INDUSTRIES.forEach(ind=> g.appendChild(el('div',{class:'ind'},
+      '<h3>'+esc(ind.name)+'</h3><p>'+esc(ind.desc)+'</p>'+
+      '<div class="meta"><span>'+esc(ind.tag)+'</span><span>'+esc(ind.metric)+'</span></div>')));
+    const fr=$('#frameworks'); if(!fr) return; fr.innerHTML='';
+    FRAMEWORKS.forEach(f=> fr.appendChild(el('span',{},esc(f))));
   }
 
   function renderFaq(){
-    const g=$('#faq-list'); g.innerHTML='';
+    const g=$('#faq-list'); if(!g) return; g.innerHTML='';
     FAQ.forEach((f,i)=>{
       const item=el('div',{class:'faq-item'});
-      const btn=el('button',{class:'faq-q','aria-expanded':'false'});
-      btn.innerHTML='<span>'+esc(f.q)+'</span><span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>';
-      const ans=el('div',{class:'faq-a'}); ans.appendChild(el('div',{},'<p style="margin:0;">'+esc(f.a)+'</p>'));
+      const btn=el('button',{class:'faq-q','aria-expanded':'false','aria-controls':'faq-a-'+i});
+      btn.innerHTML='<span>'+esc(f.q)+'</span><span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.5"/></svg></span>';
+      const ans=el('div',{class:'faq-a',id:'faq-a-'+i}); ans.appendChild(el('div',{},'<p>'+esc(f.a)+'</p>'));
       btn.addEventListener('click',()=>{
         const open=item.classList.toggle('open');
         btn.setAttribute('aria-expanded', open?'true':'false');
@@ -438,34 +413,26 @@
     const cards=$('#maturity-cards'); cards.innerHTML='';
     MATURITY.forEach((m,i)=>{
       const active=al===i+1;
-      const b=el('button',{class:'mat-card'});
-      b.innerHTML=
-        '<div style="position:relative;width:42px;height:42px;margin-bottom:14px;">'+
-          (active
-            ? '<div style="position:absolute;inset:0;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;box-shadow:0 6px 18px rgba(34,211,238,.4);"><span style="font-family:\'Sora\',sans-serif;font-weight:700;font-size:16px;color:#04121b;">'+esc(m.n)+'</span></div>'
-            : '<div style="position:absolute;inset:0;border-radius:12px;border:1px solid rgba(120,150,210,.3);display:grid;place-items:center;"><span style="font-family:\'Sora\',sans-serif;font-weight:700;font-size:16px;color:#7c8aa6;">'+esc(m.n)+'</span></div>')+
-        '</div>'+
-        '<div style="font-family:\'JetBrains Mono\',monospace;font-size:9px;letter-spacing:1.4px;color:#5d6b88;margin-bottom:5px;">LEVEL '+(i+1)+'</div>'+
-        '<h3 style="font-weight:600;font-size:15.5px;margin:0;color:#fff;line-height:1.25;">'+esc(m.name)+'</h3>';
+      const b=el('button',{class:'mat-card'+(active?' active':''),'aria-pressed':active?'true':'false'},
+        '<span class="lvl">Level '+(i+1)+'</span><span class="nm">'+esc(m.name)+'</span>');
       b.addEventListener('click',()=>{ state.activeLevel=i+1; renderMaturity(); });
       cards.appendChild(b);
     });
     const m=MATURITY[al-1];
-    const points=m.points.map(p=>'<div style="display:flex;align-items:center;gap:13px;border:1px solid rgba(120,150,210,.14);border-radius:12px;background:rgba(7,11,22,.5);padding:14px 16px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);flex:none;"></span><span style="font-size:14.5px;color:#d4dcec;font-weight:500;">'+esc(p)+'</span></div>').join('');
     $('#maturity-detail').innerHTML=
       '<div>'+
-        '<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;letter-spacing:2.4px;color:var(--accent);margin-bottom:12px;">LEVEL '+al+'</div>'+
-        '<h2 style="font-weight:700;font-size:clamp(26px,3vw,38px);margin:0 0 14px;color:#fff;letter-spacing:-.6px;">'+esc(m.name)+'</h2>'+
-        '<p style="font-size:16px;line-height:1.65;color:var(--muted);margin:0 0 24px;">'+esc(m.desc)+'</p>'+
-        '<button data-go="check" class="btn-primary" style="font-size:14.5px;padding:13px 24px;box-shadow:0 10px 30px rgba(34,211,238,.26);">Where do I stand? →</button>'+
+        '<p class="label"><span class="num">'+m.n+'</span>Level '+al+' of 5</p>'+
+        '<h2 style="margin-bottom:16px;">'+esc(m.name)+'</h2>'+
+        '<p class="body" style="margin-bottom:28px;">'+esc(m.desc)+'</p>'+
+        '<button data-go="check" class="btn">Find out where you stand</button>'+
       '</div>'+
-      '<div style="display:flex;flex-direction:column;gap:12px;">'+points+'</div>';
+      '<div><p class="sublabel">What it typically looks like</p><ul class="ticks" style="border-bottom:1px solid var(--rule);">'+m.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div>';
   }
 
   function populateSelect(sel, options, placeholder, suffix){
     sel.innerHTML='';
-    const o0=el('option',{value:''}); o0.textContent=placeholder; o0.style.background='#0a0e1a'; sel.appendChild(o0);
-    options.forEach(opt=>{ const o=el('option',{value:opt}); o.textContent=opt+(suffix||''); o.style.background='#0a0e1a'; sel.appendChild(o); });
+    const o0=el('option',{value:''}); o0.textContent=placeholder; sel.appendChild(o0);
+    options.forEach(opt=>{ const o=el('option',{value:opt}); o.textContent=opt+(suffix||''); sel.appendChild(o); });
   }
   function renderRiskForm(){
     populateSelect($('#rf-industry'), INDUSTRY_OPTIONS, 'Select industry\u2026','');
@@ -473,10 +440,10 @@
     const wrap=$('#rf-challenges'); wrap.innerHTML='';
     CHALLENGES.forEach(c=>{
       const lab=el('label',{class:'check-box'});
-      const cb=el('input',{type:'checkbox'}); cb.style.cssText='width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex:none;';
+      const cb=el('input',{type:'checkbox'}); cb.style.cssText='width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex:none;';
       cb.checked=state.challenges.includes(c);
       cb.addEventListener('change',()=>{ if(cb.checked){ if(!state.challenges.includes(c)) state.challenges.push(c); } else { state.challenges=state.challenges.filter(x=>x!==c); } });
-      lab.appendChild(cb); lab.appendChild(el('span',{style:'font-size:13.5px;color:#c4cde0;line-height:1.35;'}, esc(c)));
+      lab.appendChild(cb); lab.appendChild(el('span',{style:'font-size:14.5px;color:var(--ink);line-height:1.4;'}, esc(c)));
       wrap.appendChild(lab);
     });
   }
@@ -497,7 +464,7 @@
     det:{t:'Put monitoring and an incident response plan in place before you need them.',s:'Cybersecurity Monitoring'},
     ppl:{t:'Run security awareness training, since your team is the first line of defence.',s:'Cybersecurity Program Development'},
   };
-  const catColor=(v)=> v>=70?'#fb5d6b':v>=50?'#ff9f4a':v>=30?'#ffd166':'#3ddc97';
+  const catColor=(v)=> v>=70?'#b42318':v>=50?'#c2560c':v>=30?'#9a7400':'#1f7a4d';
   const catWord =(v)=> v>=70?'Critical':v>=50?'High':v>=30?'Moderate':'Low';
 
   function computeRisk(e){
@@ -520,10 +487,10 @@
     s=Math.max(8,Math.min(97,Math.round(s)));
 
     let tier,color,level,msg;
-    if(s>=70){ tier='Critical risk'; color='#fb5d6b'; level='Level 1 → 2'; msg='Your profile shows significant unmanaged risk. Foundational controls and a structured security program should be prioritized immediately.'; }
-    else if(s>=50){ tier='High risk'; color='#ff9f4a'; level='Level 2 → 3'; msg='Several gaps are likely leaving critical systems exposed. A targeted assessment will surface the highest impact fixes first.'; }
-    else if(s>=30){ tier='Moderate risk'; color='#ffd166'; level='Level 3 → 4'; msg='You have some protections in place, but maturing detection and response will meaningfully reduce your exposure.'; }
-    else { tier='Low risk'; color='#3ddc97'; level='Level 4 → 5'; msg='Your fundamentals look solid. Focus now shifts to optimization, monitoring depth, and continuous improvement.'; }
+    if(s>=70){ tier='Critical risk'; color='#b42318'; level='Level 1 → 2'; msg='Your profile shows significant unmanaged risk. Foundational controls and a structured security program should be prioritized immediately.'; }
+    else if(s>=50){ tier='High risk'; color='#c2560c'; level='Level 2 → 3'; msg='Several gaps are likely leaving critical systems exposed. A targeted assessment will surface the highest impact fixes first.'; }
+    else if(s>=30){ tier='Moderate risk'; color='#9a7400'; level='Level 3 → 4'; msg='You have some protections in place, but maturing detection and response will meaningfully reduce your exposure.'; }
+    else { tier='Low risk'; color='#1f7a4d'; level='Level 4 → 5'; msg='Your fundamentals look solid. Focus now shifts to optimization, monitoring depth, and continuous improvement.'; }
 
     state.result={score:s,cats:cats,company:($('#rf-company').value||'').trim(),industry:industry,employees:employees,tier:tier,color:color,level:level,msg:msg,challenges:state.challenges.slice()};
     sendAssessmentEmail(state.result);
@@ -536,11 +503,11 @@
       const v=cats[c.key], col=catColor(v);
       const row=el('div',{style:'margin-bottom:13px;'},
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">'+
-          '<span style="font-size:13.5px;color:#d4dcec;font-weight:500;">'+esc(c.label)+'</span>'+
-          '<span style="font-family:\'JetBrains Mono\',monospace;font-size:11px;letter-spacing:.5px;color:'+col+';">'+catWord(v)+'</span>'+
+          '<span style="font-size:14.5px;color:var(--ink);">'+esc(c.label)+'</span>'+
+          '<span style="font-size:13.5px;font-weight:600;color:'+col+';">'+catWord(v)+'</span>'+
         '</div>'+
-        '<div style="height:8px;border-radius:6px;background:rgba(120,150,210,.12);overflow:hidden;">'+
-          '<div class="bd-fill" style="height:100%;width:0;border-radius:6px;background:'+col+';transition:width .9s cubic-bezier(.16,1,.3,1);"></div>'+
+        '<div style="height:6px;background:#ebe7de;overflow:hidden;">'+
+          '<div class="bd-fill" style="height:100%;width:0;background:'+col+';transition:width .9s cubic-bezier(.16,1,.3,1);"></div>'+
         '</div>');
       bd.appendChild(row);
       const fill=row.querySelector('.bd-fill');
@@ -552,16 +519,18 @@
     const top=ranked.filter(c=>cats[c.key]>=45).slice(0,3);
     const recs=$('#result-recs'); recs.innerHTML='';
     if(top.length){
-      recs.appendChild(el('div',{style:'font-family:\'JetBrains Mono\',monospace;font-size:11px;letter-spacing:2px;color:var(--dim);margin-bottom:14px;'},'RECOMMENDED FIRST MOVES'));
+      recs.appendChild(el('p',{class:'sublabel'},'Recommended first moves'));
       top.forEach(c=>{
         const r=REC_MAP[c.key];
-        recs.appendChild(el('div',{style:'display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(120,150,210,.14);border-radius:12px;background:rgba(7,11,22,.5);padding:13px 15px;margin-bottom:10px;'},
-          '<span style="flex:none;margin-top:1px;"><svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true"><path d="M3 8.5h9M8.5 5l3.5 3.5L8.5 12" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+
-          '<span style="font-size:13.5px;line-height:1.5;color:#c4cde0;">'+esc(r.t)+' <span style="color:var(--accent);">'+esc(r.s)+'</span></span>'));
+        recs.appendChild(el('div',{style:'padding:14px 0;border-top:1px solid var(--rule);'},
+          '<p style="font-size:15px;line-height:1.55;color:var(--ink);">'+esc(r.t)+'</p>'+
+          '<p style="font-size:13.5px;color:var(--accent);margin-top:4px;font-weight:500;">'+esc(r.s)+'</p>'));
       });
     } else {
-      recs.appendChild(el('div',{style:'border:1px solid rgba(61,220,151,.25);border-radius:12px;background:rgba(61,220,151,.06);padding:14px 16px;font-size:13.5px;line-height:1.55;color:#c4cde0;'},
-        'No single domain stands out as high risk, which is a strong sign. The next step is keeping it that way with continuous monitoring and periodic review. <span style="color:var(--accent);">Security Strategy and Program Development</span>'));
+      recs.appendChild(el('p',{class:'sublabel'},'Recommended next step'));
+      recs.appendChild(el('div',{style:'padding:14px 0;border-top:1px solid var(--rule);'},
+        '<p style="font-size:15px;line-height:1.55;color:var(--ink);">No single area stands out as high risk, which is a strong sign. The next step is keeping it that way with continuous monitoring and periodic review.</p>'+
+        '<p style="font-size:13.5px;color:var(--accent);margin-top:4px;font-weight:500;">Security Strategy and Program Development</p>'));
     }
 
     $('#check-form-wrap').style.display='none'; $('#check-result-wrap').style.display='block';
@@ -586,9 +555,17 @@
   }
 
   function renderContact(){ populateSelect($('#cf-service'), SERVICE_OPTIONS, 'Select a service\u2026',''); }
-  function sendContact(e){
+  let contactSending = false;
+  async function sendContact(e){
     if(e&&e.preventDefault) e.preventDefault();
-    sendContactEmail({
+    if(contactSending) return;
+    const form = $('#contact-form');
+    const btn = form.querySelector('button[type="submit"]');
+    const btnLabel = btn.textContent;
+    const errBox = $('#contact-error');
+    errBox.style.display = 'none';
+    contactSending = true; btn.disabled = true; btn.style.opacity = '.7'; btn.textContent = 'Sending\u2026';
+    const status = await sendContactEmail({
       'Name': ($('#cf-name')&&$('#cf-name').value)||'Not provided',
       'Company': ($('#cf-company')&&$('#cf-company').value)||'Not provided',
       'Email': ($('#cf-email')&&$('#cf-email').value)||'Not provided',
@@ -596,6 +573,16 @@
       'Service interested in': ($('#cf-service')&&$('#cf-service').value)||'Not specified',
       'Message': ($('#cf-message')&&$('#cf-message').value)||'',
     });
+    contactSending = false; btn.disabled = false; btn.style.opacity = ''; btn.textContent = btnLabel;
+    if(status === 'failed' || status === 'throttled'){
+      $('#contact-error-msg').textContent = status === 'throttled'
+        ? 'You just sent a message. Please wait 30 seconds before sending another, or reach us directly:'
+        : 'Your message could not be sent. Nothing was lost on your side. Please try again, or reach us directly:';
+      errBox.style.display = 'block';
+      errBox.focus();
+      return;
+    }
+    form.reset();
     $('#contact-form-wrap').style.display='none'; $('#contact-sent-wrap').style.display='block';
     try{ window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'}); }catch(_){}
   }
@@ -617,18 +604,37 @@
     go('contact');
   }
 
-  function generatePdf(){
+  let jspdfLoading = null;
+  function loadJsPdf(){
+    if(window.jspdf || window.jsPDF) return Promise.resolve();
+    if(!jspdfLoading){
+      jspdfLoading = new Promise((resolve, reject)=>{
+        const s = document.createElement('script');
+        s.src = 'js/vendor/jspdf-4.2.1.umd.min.js';
+        s.onload = resolve;
+        s.onerror = ()=>{ jspdfLoading = null; reject(); };
+        document.head.appendChild(s);
+      });
+    }
+    return jspdfLoading;
+  }
+
+  async function generatePdf(){
     const r=state.result;
     if(!r){ return; }
+    const pdfBtn = $('#result-pdf'); const pdfLabel = pdfBtn.textContent;
+    pdfBtn.disabled = true; pdfBtn.textContent = 'Preparing PDF\u2026';
+    try{ await loadJsPdf(); }catch(_){}
+    pdfBtn.disabled = false; pdfBtn.textContent = pdfLabel;
     const lib=(window.jspdf&&window.jspdf.jsPDF)?window.jspdf.jsPDF:(window.jsPDF||null);
     if(!lib){ alert('The PDF generator could not load (it needs an internet connection). Please try again, or book a consultation and we\u2019ll email your report.'); return; }
     const doc=new lib({unit:'pt',format:'a4'});
     const W=595.28, M=48; let y=64;
-    const ink=[20,28,46], muted=[95,107,136], accent=[34,150,200];
+    const ink=[19,32,31], muted=[92,103,100], accent=[14,90,79];
     const colFor=(v)=> v>=70?[220,70,90]:v>=50?[230,140,40]:v>=30?[210,160,40]:[40,170,120];
 
-    doc.setFillColor(5,9,18); doc.rect(0,0,W,92,'F');
-    doc.setFillColor(34,211,238); doc.circle(M+8,46,5,'F');
+    doc.setFillColor(15,28,27); doc.rect(0,0,W,92,'F');
+    doc.setFillColor(127,198,180); doc.circle(M+8,46,5,'F');
     doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(20); doc.text('SEQUORA',M+24,42);
     doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(150,170,200); doc.text('SECURITY SOLUTIONS',M+24,56);
     doc.setFontSize(9); doc.setTextColor(180,200,225); doc.text('Cyber Risk Snapshot',W-M,42,{align:'right'});
@@ -688,36 +694,11 @@
     FOOTER_SERVICES.forEach(s=>{ const b=el('button',{class:'footer-link'}, esc(s)); b.addEventListener('click',()=>go('services')); fs.appendChild(b); });
   }
 
-  let raf=null, ro=null;
-  function manageCanvas(){
-    const cv=document.getElementById('sq-net');
-    const visible = state.page==='home' && cv && !reduceMotion;
-    if(!visible){ if(raf){ cancelAnimationFrame(raf); raf=null; } if(ro){ ro.disconnect(); ro=null; } return; }
-    if(raf) return;
-    const ctx=cv.getContext('2d');
-    let W=0,H=0,nodes=[]; const dpr=Math.min(window.devicePixelRatio||1,2); const accent='34,211,238';
-    const resize=()=>{ const r=cv.getBoundingClientRect(); W=r.width; H=r.height; if(!W||!H) return; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); const count=Math.max(26,Math.min(64,Math.round(W*H/16000))); nodes=Array.from({length:count},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.6+.8})); };
-    resize(); ro=new ResizeObserver(resize); ro.observe(cv);
-    const tick=()=>{
-      if(state.page!=='home'||!document.getElementById('sq-net')){ raf=null; if(ro){ro.disconnect();ro=null;} return; }
-      ctx.clearRect(0,0,W,H);
-      for(const n of nodes){ n.x+=n.vx; n.y+=n.vy; if(n.x<0||n.x>W) n.vx*=-1; if(n.y<0||n.y>H) n.vy*=-1; }
-      for(let i=0;i<nodes.length;i++){ for(let j=i+1;j<nodes.length;j++){ const a=nodes[i],b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy); if(d<128){ const o=(1-d/128)*.5; ctx.strokeStyle='rgba('+accent+','+o.toFixed(3)+')'; ctx.lineWidth=.7; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); } } }
-      for(const n of nodes){ ctx.fillStyle='rgba('+accent+',.85)'; ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,7); ctx.fill(); }
-      raf=requestAnimationFrame(tick);
-    };
-    raf=requestAnimationFrame(tick);
-  }
-
-  function setupSocGlow(){
-    if(reduceMotion) return;
-    const card=$('#soc-card'), glow=$('#soc-glow'); if(!card||!glow) return;
-    card.addEventListener('pointermove',(e)=>{ const r=card.getBoundingClientRect(); glow.style.opacity='1'; glow.style.transform='translate('+(e.clientX-r.left)+'px,'+(e.clientY-r.top)+'px)'; });
-    card.addEventListener('pointerleave',()=>{ glow.style.opacity='0'; });
-  }
+  function manageCanvas(){}
+  function setupSocGlow(){}
 
   function setupScrollProgress(){
-    const bar=$('#scroll-prog');
+    const bar=$('#scroll-prog'); if(!bar) return;
     const onScroll=()=>{ const h=document.documentElement.scrollHeight-window.innerHeight; const p=h>0?(window.scrollY/h)*100:0; bar.style.width=Math.min(100,Math.max(0,p))+'%'; };
     window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
   }
@@ -726,11 +707,11 @@
     setupReveal();
     renderNav(); renderTrust(); renderStats(); renderWhy(); renderCreds(); renderDifferentiators();
     renderOutcomes(); renderTT(); renderProof(); renderHomeFrameworks();
-    renderServicesPreview(); renderApproach('approach-strip',false); renderApproach('approach-about',true);
+    renderServicesPreview(); renderApproach('approach-strip'); renderApproach('approach-about');
     renderServicesFull(); renderIndustries(); renderFaq();
     renderRiskForm(); renderContact(); renderFooter(); renderMaturity();
 
-    document.body.addEventListener('click',(e)=>{ const t=e.target.closest('[data-go]'); if(t) go(t.getAttribute('data-go')); });
+    document.body.addEventListener('click',(e)=>{ const t=e.target.closest('[data-go]'); if(t){ if(t.tagName==='A') e.preventDefault(); go(t.getAttribute('data-go')); } });
     $('#burger').addEventListener('click',()=> mobileOpen?closeMobile():openMobile());
     $('#risk-form').addEventListener('submit', computeRisk);
     $('#risk-reset').addEventListener('click', resetRisk);
@@ -739,7 +720,10 @@
     $('#result-book').addEventListener('click', bookConsultation);
 
     setupSocGlow(); setupScrollProgress();
-    go('home');
+    window.addEventListener('popstate', ()=> go(pageFromHash(), true));
+    window.addEventListener('hashchange', ()=> { if(pageFromHash() !== state.page) go(pageFromHash(), true); });
+    state.page = null;
+    go(pageFromHash(), true);
   }
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();

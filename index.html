@@ -9,7 +9,7 @@
 <meta name="description" content="Sequora Security Solutions is a Trinidad &amp; Tobago cybersecurity consultancy. Risk assessments, ISO 27001 advisory, Data Protection Act compliance, vulnerability assessments and open source security infrastructure implementation for local businesses.">
 <meta name="keywords" content="Cybersecurity Trinidad, Cybersecurity Trinidad and Tobago, Security Consultant Trinidad, Cybersecurity Assessment Trinidad, ISO 27001 Trinidad, Data Protection Act Compliance Trinidad, Vulnerability Assessment Trinidad, Open Source Security Infrastructure Trinidad, Security Risk Assessment Trinidad">
 <meta name="author" content="Sequora Security Solutions">
-<meta name="theme-color" content="#05070f">
+<meta name="theme-color" content="#f6f4ef">
 <link rel="canonical" href="https://www.sequorasecurity.com/">
 
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 <meta name="twitter:title" content="Cybersecurity Consultant in Trinidad &amp; Tobago | Sequora">
 <meta name="twitter:description" content="Reduce cyber risk, meet compliance, and stay resilient with cybersecurity consulting built for Trinidad and Tobago businesses.">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpolygon points='17,2 31,8 31,17 17,32 3,17 3,8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3Ccircle cx='17' cy='16' r='3.4' fill='%2322d3ee'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M17 3l12 5v8.5c0 7.4-5.2 12.6-12 14.5C10.2 29.1 5 23.9 5 16.5V8l12-5z' fill='%230e5a4f'/%3E%3Cpath d='M12 17.2l3.4 3.3 6.8-7' stroke='%23fff' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -47,7 +47,8 @@
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Incident Response Planning Trinidad"}},
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Security Strategy & Program Development Trinidad"}}
   ]},
-  "slogan":"Cybersecurity for Trinidad & Tobago businesses."
+  "slogan":"Cybersecurity for Trinidad & Tobago businesses.",
+  "founder":{"@type":"Person","name":"Dwight Williams","jobTitle":"Founder & Principal Consultant","image":"https://www.sequorasecurity.com/images/founder.jpg","alumniOf":"Anglia Ruskin University","knowsAbout":["Cybersecurity","Critical infrastructure security","ISO 27001","NIST Cybersecurity Framework"]}
 }
 </script>
 <script type="application/ld+json">
@@ -66,379 +67,516 @@
 
 <style>
   :root{
-    --accent:#22d3ee;
-    --accent2:#3b82f6;
-    --gold:#ffd166;
-    --bg:#05070f;
-    --ink:#e7ecf5;
-    --muted:#a9b4cc;
-    --dim:#8b97ad;
-    --line:rgba(120,150,210,.16);
-    --card:rgba(13,19,34,.6);
-    --maxw:1240px;
+    --paper:#f6f4ef;
+    --surface:#ffffff;
+    --ink:#13201f;
+    --ink-2:#36423f;
+    --muted:#5c6764;
+    --rule:#dcd7cc;
+    --rule-2:#c3bcae;
+    --accent:#0e5a4f;
+    --accent-ink:#0a453c;
+    --accent-soft:#e4eee9;
+    --night:#0f1c1b;
+    --night-2:#1a2a28;
+    --signal:#b8461b;
+    --serif:'Newsreader',Georgia,'Times New Roman',serif;
+    --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+    --maxw:1200px;
+    --pad:clamp(20px,4vw,48px);
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
   a{color:inherit;}
   button{font-family:inherit;}
-  h1,h2,h3{font-family:'Sora',sans-serif;}
-  ::selection{background:rgba(34,211,238,.3);color:#fff;}
-  ::-webkit-scrollbar{width:11px;height:11px;}
-  ::-webkit-scrollbar-track{background:#070a14;}
-  ::-webkit-scrollbar-thumb{background:#1b2540;border-radius:6px;border:2px solid #070a14;}
-  ::-webkit-scrollbar-thumb:hover{background:#26345a;}
+  img{max-width:100%;display:block;}
+  h1,h2,h3,h4{margin:0;font-weight:500;color:var(--ink);}
+  h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;}
+  h1{font-size:clamp(40px,5.4vw,68px);line-height:1.04;}
+  h2{font-size:clamp(30px,3.4vw,44px);line-height:1.1;}
+  h3{font-family:var(--sans);font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.005em;}
+  p{margin:0;}
+  ::selection{background:#cfe3dc;color:var(--ink);}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;}
-
-  .skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--accent);color:#04121b;padding:10px 16px;border-radius:9px;font-weight:700;font-size:14px;}
+  .skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;font-weight:600;font-size:14px;}
   .skip:focus{left:12px;}
+  .scroll-prog{display:none;}
 
-  @keyframes sq-pulse{0%,100%{opacity:.35;}50%{opacity:1;}}
-  @keyframes sq-radar{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-  @keyframes sq-ticker{0%{transform:translateY(0);}100%{transform:translateY(-50%);}}
-  @keyframes sq-bar{0%,100%{height:22%;}50%{height:88%;}}
-  @keyframes sq-rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
-  @keyframes sq-scan{0%{background-position:0% 0;}100%{background-position:200% 0;}}
-  @keyframes sq-blink{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
+  .section{padding:clamp(64px,8vw,112px) 0;border-top:1px solid var(--rule);}
+  .section.tight{padding-top:clamp(48px,6vw,72px);}
+  .label{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin:0 0 22px;}
+  .label .num{font-family:var(--mono);font-size:12.5px;color:var(--accent);}
+  .label::after{content:'';flex:0 0 40px;height:1px;background:var(--rule-2);}
+  .lede{font-size:clamp(17px,1.5vw,19.5px);line-height:1.6;color:var(--ink-2);max-width:620px;}
+  .body{font-size:16px;line-height:1.7;color:var(--ink-2);}
+  .muted{color:var(--muted);}
+  .head-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,5vw,56px);}
+  .head-row p{color:var(--ink-2);font-size:16.5px;line-height:1.65;max-width:480px;}
 
-  .svc-card{position:relative;overflow:hidden;}
-  .svc-card::after{content:'';position:absolute;top:0;left:-45%;width:35%;height:100%;background:linear-gradient(105deg,transparent,rgba(34,211,238,.10),transparent);transform:skewX(-15deg);transition:left .65s cubic-bezier(.16,1,.3,1);pointer-events:none;z-index:1;}
-  .svc-card:hover::after{left:130%;}
-  .svc-topbar{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200% 100%;animation:sq-scan 3.2s linear infinite;}
-  .svc-num{transition:color .25s,transform .25s;}
-  .svc-card:hover .svc-num{color:rgba(34,211,238,.55);transform:scale(1.06);}
-  .svc-tag{transition:box-shadow .25s,transform .25s;}
-  .svc-card:hover .svc-tag{box-shadow:0 0 0 1px rgba(34,211,238,.5),0 0 14px rgba(34,211,238,.28);transform:translateY(-1px);}
-  .svc-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px;animation:sq-blink 1.8s ease-in-out infinite;box-shadow:0 0 6px rgba(34,211,238,.7);}
-  .svc-chip{opacity:0;transform:translateY(6px);transition:border-color .18s,transform .18s;}
-  .reveal.in .svc-chip{animation:sq-rise .45s cubic-bezier(.16,1,.3,1) both;}
-  .svc-chip:hover{border-color:rgba(34,211,238,.5)!important;transform:translateY(-2px);}
-  .sq-rise{animation:sq-rise .6s cubic-bezier(.16,1,.3,1) both;}
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:2px;padding:14px 22px;font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s;}
+  .btn:hover{background:var(--accent-ink);border-color:var(--accent-ink);}
+  .btn.light{background:#fff;color:var(--ink);border-color:#fff;}
+  .btn.light:hover{background:var(--paper);}
+  .btn.outline{background:transparent;color:var(--ink);border-color:var(--ink);}
+  .btn.outline:hover{background:var(--ink);color:#fff;}
+  .btn[disabled]{opacity:.6;cursor:progress;}
+  .link{display:inline-flex;align-items:center;gap:8px;background:none;border:none;padding:4px 0;cursor:pointer;font-size:15px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:5px;transition:text-decoration-color .15s,color .15s;}
+  .link:hover{text-decoration-color:var(--accent);color:var(--accent);}
+  .link .arr{transition:transform .15s;}
+  .link:hover .arr{transform:translateX(3px);}
+  /* legacy class names still used in generated markup */
+  .btn-text{background:none;border:none;cursor:pointer;color:var(--accent);font-weight:500;}
 
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
-  .reveal.in{opacity:1;transform:none;}
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(246,244,239,.94);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--rule);}
+  .nav{display:flex;align-items:center;gap:28px;height:72px;}
+  .brand{display:flex;align-items:center;gap:11px;background:none;border:none;padding:0;cursor:pointer;margin-right:auto;color:var(--ink);text-align:left;}
+  .brand-name{font-family:var(--serif);font-size:23px;font-weight:500;letter-spacing:-.01em;line-height:1;}
+  .brand-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;letter-spacing:.01em;}
+  #nav-links{display:flex;align-items:center;gap:26px;}
+  .nav-link{position:relative;background:none;border:none;cursor:pointer;font-size:14.5px;color:var(--ink-2);padding:6px 0;transition:color .15s;}
+  .nav-link:hover{color:var(--ink);}
+  .nav-link.active{color:var(--ink);}
+  .nav-link .underline{position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:var(--accent);}
+  .nav-cta{padding:10px 16px;font-size:14px;}
+  .burger{display:none;background:none;border:1px solid var(--rule-2);border-radius:2px;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;}
+  #mobile-menu{display:none;flex-direction:column;padding:6px var(--pad) 18px;border-top:1px solid var(--rule);background:var(--paper);}
+  #mobile-menu button{background:none;border:none;border-bottom:1px solid var(--rule);text-align:left;color:var(--ink);font-size:17px;padding:15px 0;cursor:pointer;}
+  #mobile-menu button.active{color:var(--accent);}
+  #mobile-menu button.menu-cta{border:none;margin-top:14px;background:var(--accent);color:#fff;padding:14px 18px;text-align:center;font-weight:500;font-size:15.5px;}
+  @media (max-width:920px){ .desktop-nav{display:none!important;} .burger{display:flex;} }
 
-  .scroll-prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 10px rgba(34,211,238,.6);transition:width .1s linear;}
+  /* Pages */
+  .page{display:none;}
+  .page.is-active{display:block;}
+  .reveal{opacity:1;}
 
-  .btn-primary{display:inline-block;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#04121b;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:700;border-radius:11px;box-shadow:0 6px 20px rgba(34,211,238,.16);transition:transform .18s,box-shadow .18s;text-decoration:none;}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(34,211,238,.26);}
-  .btn-ghost{display:inline-block;background:rgba(120,150,210,.07);color:var(--ink);border:1px solid rgba(120,150,210,.22);cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;border-radius:11px;transition:border-color .18s,background .18s;text-decoration:none;}
-  .btn-ghost:hover{border-color:var(--accent);background:rgba(34,211,238,.08);}
-  .btn-text{background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;color:var(--accent);transition:color .18s;}
-  .btn-text:hover{color:#fff;}
+  /* Hero */
+  .hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:end;padding:clamp(56px,8vw,112px) 0 clamp(56px,7vw,88px);}
+  .kicker{font-size:14.5px;color:var(--muted);margin-bottom:26px;display:flex;align-items:center;gap:10px;}
+  .kicker::before{content:'';width:8px;height:8px;background:var(--accent);display:inline-block;}
+  .hero h1{margin-bottom:28px;max-width:13.5em;}
+  .hero h1 em{font-style:italic;color:var(--accent);}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px;}
+  #trust-grid{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:34px;padding-top:22px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-2);}
+  #trust-grid span{display:inline-flex;align-items:center;gap:8px;}
+  #trust-grid svg{flex:none;}
 
-  .nav-link{position:relative;background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:var(--muted);padding:7px 3px;transition:color .18s;}
-  .nav-link:hover,.nav-link.active{color:#fff;}
-  .nav-link .underline{position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
-  .nav-cta{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#04121b;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:700;font-size:13px;padding:10px 18px;border-radius:9px;box-shadow:0 4px 14px rgba(34,211,238,.14);transition:transform .18s,box-shadow .18s;}
-  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(34,211,238,.24);}
+  .factsheet{background:var(--surface);border:1px solid var(--rule);padding:clamp(22px,2.6vw,32px);}
+  .factsheet-title{font-family:var(--serif);font-size:22px;line-height:1.25;margin-bottom:16px;color:var(--ink);}
+  .factsheet dl{margin:0;}
+  .factsheet dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--rule);}
+  .factsheet dt{font-size:13px;color:var(--muted);padding-top:1px;}
+  .factsheet dd{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink);}
 
-  .burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;}
-  .burger svg{display:block;}
-  #mobile-menu{display:none;flex-direction:column;gap:2px;padding:8px clamp(18px,4vw,40px) 16px;border-top:1px solid var(--line);background:rgba(6,9,18,.96);}
-  #mobile-menu button{background:none;border:none;text-align:left;color:var(--muted);font-family:'Inter',sans-serif;font-weight:600;font-size:15px;padding:13px 4px;cursor:pointer;border-bottom:1px solid rgba(120,150,210,.07);}
-  #mobile-menu button:hover,#mobile-menu button.active{color:#fff;}
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);}
+  .stat{padding:26px 24px 24px 0;}
+  .stat + .stat{padding-left:24px;border-left:1px solid var(--rule);}
+  .stat-v{font-family:var(--serif);font-size:clamp(40px,4.4vw,58px);line-height:1;color:var(--ink);letter-spacing:-.02em;}
+  .stat-l{margin-top:10px;font-size:14px;line-height:1.45;color:var(--muted);max-width:220px;}
+  .frameworks-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 0;margin-top:22px;font-size:14px;color:var(--muted);}
+  .frameworks-line strong{font-weight:500;color:var(--ink);margin-right:14px;}
+  #home-frameworks span:not(:last-child)::after{content:'·';margin:0 10px;color:var(--rule-2);}
 
-  .lift-card{transition:transform .2s,border-color .2s,background .2s;}
-  .lift-card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.4);}
+  /* Generic text grids */
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,44px);}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3vw,44px);}
+  .item{padding:24px 0 30px;border-top:1px solid var(--rule-2);}
+  .item .n{display:block;font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-bottom:14px;}
+  .item h3{margin-bottom:8px;}
+  .item p{font-size:15px;line-height:1.6;color:var(--muted);}
 
-  .field{width:100%;background:rgba(7,11,22,.8);border:1px solid rgba(120,150,210,.18);border-radius:11px;padding:14px;color:var(--ink);font-family:'Inter',sans-serif;font-size:14.5px;outline:none;transition:border-color .18s;}
-  .field:focus{border-color:var(--accent);}
-  select.field{appearance:none;cursor:pointer;}
-  textarea.field{resize:vertical;}
+  /* Services list */
+  .svc-list{border-top:1px solid var(--ink);}
+  .svc-row{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.4fr) 28px;gap:24px;align-items:baseline;width:100%;padding:26px 0;background:none;border:none;border-bottom:1px solid var(--rule);text-align:left;cursor:pointer;color:var(--ink);transition:background .15s,padding .2s;}
+  .svc-row:hover{background:var(--surface);padding-left:14px;padding-right:14px;}
+  .svc-row .n{font-family:var(--mono);font-size:13px;color:var(--accent);}
+  .svc-row .t{font-family:var(--serif);font-size:clamp(21px,2vw,26px);line-height:1.2;}
+  .svc-row .d{font-size:15px;line-height:1.55;color:var(--muted);}
+  .svc-row .arr{font-size:18px;color:var(--ink-2);justify-self:end;}
 
-  .check-box{display:flex;align-items:center;gap:11px;border:1px solid rgba(120,150,210,.16);border-radius:11px;background:rgba(7,11,22,.5);padding:12px 13px;cursor:pointer;transition:border-color .18s;}
-  .check-box:hover{border-color:rgba(34,211,238,.35);}
+  /* Split layout */
+  .split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(36px,6vw,96px);align-items:start;}
+  .split-head{position:sticky;top:110px;}
+  .split-head p{margin-top:20px;}
+  .rows > div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;padding:22px 0;border-top:1px solid var(--rule);}
+  .rows > div:last-child{border-bottom:1px solid var(--rule);}
+  .rows h3{font-size:16.5px;}
+  .rows p{font-size:15px;line-height:1.6;color:var(--muted);}
 
-  .footer-link{display:block;background:none;border:none;cursor:pointer;color:var(--muted);font-family:'Inter',sans-serif;font-size:13.5px;padding:5px 0;text-align:left;text-decoration:none;transition:color .18s;}
-  .footer-link:hover{color:var(--accent);}
+  /* Founder */
+  .founder-strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;margin-top:48px;padding:26px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);}
+  .founder-thumb{width:72px;height:90px;object-fit:cover;border:1px solid var(--rule);}
+  .founder-strip h3{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:4px;}
+  .founder-strip p{font-size:15px;color:var(--muted);line-height:1.55;}
+  .founder-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start;}
+  .founder-id{display:flex;flex-direction:column;align-items:flex-start;gap:16px;}
+  .founder-photo{width:100%;max-width:260px;height:auto;aspect-ratio:4/5;background:#e9e5dc;border:1px solid var(--rule);display:grid;place-items:center;object-fit:cover;}
+  .founder-name{font-family:var(--serif);font-size:22px;line-height:1.2;}
+  .founder-role{font-size:14px;color:var(--muted);margin-top:4px;}
+  .founder-quote{margin:0 0 26px;font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.3;color:var(--ink);font-style:italic;}
+  .founder-creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:30px;}
+  .founder-cred{padding:16px 0;border-top:1px solid var(--rule);}
+  .founder-cred-t{display:block;font-weight:600;font-size:15px;color:var(--ink);}
+  .founder-cred-d{display:block;font-size:14px;color:var(--muted);margin-top:2px;line-height:1.45;}
+  .mono-mark{display:grid;place-items:center;background:var(--accent);color:#fff;font-family:var(--serif);font-size:28px;}
 
-  .mat-card{position:relative;cursor:pointer;text-align:left;border:1px solid var(--line);border-radius:15px;background:rgba(13,19,34,.55);padding:18px;transition:transform .2s,border-color .2s,background .2s;width:100%;}
-  .mat-card:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.4);}
+  /* Dark band */
+  .band-dark{background:var(--night);color:#e9eeec;border-top:none;}
+  .band-dark h2,.band-dark h3{color:#fff;}
+  .band-dark .label{color:#9fb1ac;}
+  .band-dark .label .num{color:#7fc6b4;}
+  .band-dark .label::after{background:#3b4d4a;}
+  .band-dark .head-row p{color:#b9c6c2;}
+  .band-dark .item{border-top-color:#33443f;}
+  .band-dark .item p{color:#a9b8b3;}
+  .band-dark .item .n{color:#7fc6b4;}
 
-  .faq-item{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;}
-  .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:none;cursor:pointer;text-align:left;color:#fff;font-family:'Sora',sans-serif;font-weight:600;font-size:16.5px;padding:20px 22px;}
-  .faq-icon{flex:none;width:24px;height:24px;display:grid;place-items:center;color:var(--accent);transition:transform .25s;}
+  /* Lifecycle */
+  .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:s;}
+  .step{position:relative;padding:28px 22px 6px 0;border-top:1px solid var(--ink);}
+  .step::before{content:'';position:absolute;top:-5px;left:0;width:9px;height:9px;background:var(--paper);border:1px solid var(--ink);border-radius:50%;}
+  .step .n{display:block;font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-bottom:10px;}
+  .step h3{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:6px;}
+  .step p{font-size:14.5px;line-height:1.5;color:var(--muted);}
+
+  /* FAQ */
+  .faq-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(36px,6vw,96px);}
+  #faq-list{border-top:1px solid var(--ink);}
+  .faq-item{border-bottom:1px solid var(--rule);}
+  .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:none;cursor:pointer;text-align:left;color:var(--ink);font-size:17.5px;font-weight:500;padding:22px 0;}
+  .faq-icon{flex:none;width:22px;height:22px;display:grid;place-items:center;color:var(--ink-2);transition:transform .2s;}
   .faq-item.open .faq-icon{transform:rotate(45deg);}
   .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
-  .faq-a > div{padding:0 22px 20px;color:var(--muted);font-size:14.5px;line-height:1.65;}
+  .faq-a > div{padding:0 40px 24px 0;color:var(--ink-2);font-size:15.5px;line-height:1.7;}
 
-  .pill{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--accent);}
-  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--accent);margin-bottom:14px;}
+  /* CTA */
+  .cta{background:var(--accent);color:#fff;padding:clamp(40px,6vw,72px) clamp(24px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:28px 48px;align-items:end;}
+  .cta h2{color:#fff;margin-bottom:14px;}
+  .cta p{color:#d3e6df;font-size:17px;line-height:1.6;max-width:560px;}
 
-  .legal p,.legal li{font-size:15.5px;line-height:1.7;color:var(--muted);}
+  /* Page headers */
+  .page-head{padding:clamp(56px,8vw,104px) 0 clamp(40px,5vw,64px);}
+  .page-head h1{max-width:14em;margin-bottom:24px;}
+
+  /* Services full */
+  .svc-full{border-top:1px solid var(--ink);}
+  .svc-block{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);padding:clamp(32px,4vw,48px) 0;border-bottom:1px solid var(--rule);}
+  .svc-block .n{display:block;font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:12px;}
+  .svc-block h3{font-family:var(--serif);font-weight:400;font-size:clamp(25px,2.4vw,32px);line-height:1.15;}
+  .svc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+  .svc-cols h4{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:8px;}
+  .svc-cols p{font-size:15px;line-height:1.6;color:var(--ink);}
+  .svc-items{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:18px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-2);}
+  .svc-items span::before{content:'—';color:var(--accent);margin-right:8px;}
+  .feature{background:var(--accent-soft);border:1px solid #c9dcd4;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start;}
+  .feature .tag{display:inline-block;font-size:13px;color:var(--accent);font-weight:500;margin-bottom:14px;}
+  .ticks{list-style:none;margin:0;padding:0;}
+  .ticks li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid #c9dcd4;font-size:15px;color:var(--ink);}
+  .ticks li::before{content:'';flex:none;width:7px;height:7px;background:var(--accent);transform:translateY(-2px);}
+
+  /* Industries */
+  .ind{padding:26px 0 30px;border-top:1px solid var(--rule-2);}
+  .ind h3{font-family:var(--serif);font-weight:400;font-size:25px;margin-bottom:8px;}
+  .ind p{font-size:15px;line-height:1.6;color:var(--muted);max-width:460px;}
+  .ind .meta{display:flex;gap:18px;margin-top:14px;font-size:13.5px;color:var(--ink-2);}
+  .ind .meta span:first-child{color:var(--accent);font-weight:500;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;}
+  .chips span{border:1px solid var(--rule-2);padding:8px 14px;font-size:14px;color:var(--ink);background:var(--surface);}
+
+  /* Maturity */
+  .mat-track{position:relative;height:2px;background:var(--rule);margin:0 0 0;}
+  #maturity-progress{position:absolute;left:0;top:0;bottom:0;background:var(--accent);transition:width .4s ease;}
+  #maturity-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));}
+  .mat-card{text-align:left;background:none;border:none;border-right:1px solid var(--rule);padding:20px 18px 22px 0;cursor:pointer;color:var(--ink);}
+  .mat-card + .mat-card{padding-left:18px;}
+  .mat-card:last-child{border-right:none;}
+  .mat-card .lvl{display:block;font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-bottom:6px;}
+  .mat-card .nm{font-family:var(--serif);font-size:20px;line-height:1.2;}
+  .mat-card.active .lvl{color:var(--accent);}
+  .mat-card.active .nm{color:var(--accent);}
+  .mat-card:hover .nm{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule-2);}
+  #maturity-detail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);background:var(--surface);border:1px solid var(--rule);padding:clamp(28px,4vw,52px);margin-top:36px;}
+
+  /* Forms */
+  .panel{background:var(--surface);border:1px solid var(--rule);padding:clamp(24px,3.4vw,44px);}
+  .fl{display:block;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:8px;}
+  .fl small{font-weight:400;color:var(--muted);font-size:13.5px;}
+  .field{width:100%;background:#fff;border:1px solid var(--rule-2);border-radius:2px;padding:13px 14px;color:var(--ink);font-family:var(--sans);font-size:15.5px;outline:none;transition:border-color .15s,box-shadow .15s;}
+  .field:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,90,79,.14);}
+  select.field{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2336423f' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;}
+  textarea.field{resize:vertical;}
+  .row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+  .check-box{display:flex;align-items:flex-start;gap:11px;border:1px solid var(--rule);background:#fff;padding:12px 13px;cursor:pointer;transition:border-color .15s,background .15s;}
+  .check-box:hover{border-color:var(--rule-2);}
+  .check-box:has(input:checked){border-color:var(--accent);background:var(--accent-soft);}
+  .check-box input{margin-top:3px;}
+  .form-note{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted);}
+  .form-note button{background:none;border:none;padding:0;cursor:pointer;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;}
+  .contact-list{margin-top:36px;border-top:1px solid var(--ink);}
+  .contact-list > *{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:15.5px;color:var(--ink);}
+  .contact-list .k{font-size:13.5px;color:var(--muted);padding-top:2px;}
+  .contact-list a:hover .v{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+
+  /* Risk result */
+  .result-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;padding-bottom:30px;border-bottom:1px solid var(--rule);margin-bottom:28px;}
+  .sublabel{font-size:13.5px;color:var(--muted);margin-bottom:14px;font-weight:500;}
+
+  /* Legal */
+  .legal p,.legal li{font-size:16px;line-height:1.75;color:var(--ink-2);}
   .legal p{margin:0 0 16px;}
   .legal ul{margin:0 0 18px;padding-left:22px;}
   .legal li{margin-bottom:6px;}
-  .legal h2{font-weight:700;font-size:clamp(20px,2.2vw,24px);color:#fff;margin:38px 0 12px;letter-spacing:-.3px;}
-  .legal h3{font-weight:600;font-size:16.5px;color:#fff;margin:22px 0 8px;}
+  .legal h2{font-size:clamp(24px,2.4vw,30px);margin:44px 0 14px;}
+  .legal h3{font-size:16.5px;margin:24px 0 8px;}
   .legal a{color:var(--accent);}
-  .legal strong{color:var(--ink);}
-  .legal-meta{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1px;color:var(--dim)!important;margin:0 0 30px!important;}
-  .form-note{margin:0;font-size:12.5px;line-height:1.5;color:var(--dim);text-align:center;}
-  .form-note button{background:none;border:none;padding:0;cursor:pointer;color:var(--accent);font:inherit;text-decoration:underline;}
+  .legal strong{color:var(--ink);font-weight:600;}
+  .legal-meta{font-size:14px;color:var(--muted)!important;margin:0 0 34px!important;}
 
-  .founder-photo{width:100%;max-width:240px;aspect-ratio:11/13;border-radius:18px;border:1px solid rgba(34,211,238,.3);background:radial-gradient(circle at 50% 35%,rgba(34,211,238,.16),transparent 70%),linear-gradient(160deg,rgba(13,19,34,.95),rgba(8,12,22,.95));display:grid;place-items:center;object-fit:cover;box-shadow:0 20px 50px rgba(0,0,0,.45);}
-  .founder-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:start;}
-  .founder-id{display:flex;flex-direction:column;align-items:flex-start;gap:16px;}
-  .founder-creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-  @media (max-width:760px){
-    .founder-grid{grid-template-columns:1fr;gap:22px;}
+  /* Footer */
+  .site-footer{background:var(--night);color:#b9c6c2;margin-top:0;}
+  .site-footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:36px;padding:64px 0 48px;}
+  .site-footer h4{font-size:13.5px;font-weight:500;color:#fff;margin-bottom:14px;}
+  .footer-link{display:block;background:none;border:none;cursor:pointer;color:#b9c6c2;font-family:var(--sans);font-size:14.5px;padding:5px 0;text-align:left;text-decoration:none;}
+  .footer-link:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+  .site-footer .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 0 28px;border-top:1px solid #2b3b38;font-size:13.5px;color:#8a9a96;}
+  .site-footer .base a{color:#b9c6c2;}
+
+  @media (max-width:960px){
+    .hero,.split,.faq-wrap,.head-row,.feature,#maturity-detail,.cta{grid-template-columns:minmax(0,1fr);}
+    .hero{align-items:start;}
+    .split-head{position:static;}
+    .grid-3{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .stat:nth-child(3){padding-left:0;border-left:none;}
+    .stat:nth-child(n+3){border-top:1px solid var(--rule);}
+    .svc-block{grid-template-columns:minmax(0,1fr);}
+    .site-footer .cols{grid-template-columns:repeat(2,minmax(0,1fr));}
+    #maturity-cards{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .mat-card{border-right:none;border-bottom:1px solid var(--rule);padding-left:0!important;}
+  }
+  @media (max-width:640px){
+    .grid-3,.grid-2,.svc-cols,.row-2,.founder-creds,.rows > div{grid-template-columns:minmax(0,1fr);}
+    .rows > div{gap:6px;}
+    .steps{grid-template-columns:minmax(0,1fr);}
+    .svc-row{grid-template-columns:44px minmax(0,1fr) 20px;gap:12px;}
+    .svc-row .d{grid-column:2/3;}
+    .svc-row .arr{grid-row:1;grid-column:3;}
+    .founder-grid{grid-template-columns:minmax(0,1fr);}
     .founder-id{flex-direction:row;align-items:center;}
-    .founder-id .founder-photo{width:88px;max-width:88px;border-radius:14px;flex:none;}
-    .founder-id .founder-photo svg{width:34px;height:34px;}
-    .founder-creds{grid-template-columns:1fr;}
+    .founder-id .founder-photo{width:88px;max-width:88px;flex:none;}
+    .founder-strip{grid-template-columns:minmax(0,1fr);}
+    .founder-strip .founder-thumb{display:none;}
+    .factsheet dl div{grid-template-columns:minmax(0,1fr);gap:2px;}
+    .result-top{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;}
+    #maturity-cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .site-footer .cols{grid-template-columns:minmax(0,1fr);}
+    .contact-list > *{grid-template-columns:minmax(0,1fr);gap:2px;}
+    .stat{padding-right:12px;}
+    .stat + .stat{padding-left:12px;}
   }
-  .founder-cred{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:12px;background:rgba(7,11,22,.5);padding:12px 14px;}
-  .founder-cred-t{font-family:'Sora',sans-serif;font-weight:600;font-size:14.5px;color:#fff;}
-  .founder-cred-d{font-size:12.5px;line-height:1.45;color:var(--dim);}
-  .founder-quote{margin:0 0 22px;padding:0 0 0 18px;border-left:2px solid var(--accent);font-family:'Sora',sans-serif;font-weight:500;font-size:clamp(17px,1.8vw,20px);line-height:1.5;color:#e7ecf5;}
-
-  .page{display:none;}
-  .page.is-active{display:block;}
-
-  @media (max-width:860px){
-    .desktop-nav{display:none!important;}
-    .burger{display:flex;}
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:.001s!important;animation-iteration-count:1!important;}
-    .reveal{opacity:1!important;transform:none!important;transition:none!important;}
-  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important;} }
 </style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
 <div class="scroll-prog" id="scroll-prog" aria-hidden="true"></div>
 
-<div id="app" style="min-height:100vh;background:radial-gradient(1200px 700px at 78% -8%, rgba(34,211,238,.10), transparent 60%),radial-gradient(900px 600px at 5% 12%, rgba(59,130,246,.10), transparent 55%),var(--bg);position:relative;overflow-x:hidden;">
+<div id="app">
 
-  <div style="position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(120,150,210,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,210,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 85%);-webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 85%);"></div>
-
-  <!-- NAV -->
-  <header style="position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(6,9,18,.72);border-bottom:1px solid rgba(120,150,210,.12);">
-    <nav style="max-width:var(--maxw);margin:0 auto;padding:14px clamp(18px,4vw,40px);display:flex;align-items:center;gap:18px;" aria-label="Primary">
-      <button data-go="home" aria-label="Sequora home" style="display:flex;align-items:center;gap:11px;background:none;border:none;cursor:pointer;padding:0;margin-right:auto;">
-        <span style="position:relative;width:34px;height:34px;display:grid;place-items:center;">
-          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><polygon points="17,2 31,8 31,17 17,32 3,17 3,8" fill="none" stroke="var(--accent)" stroke-width="1.6"/><polygon points="17,9 24,12 24,18 17,25 10,18 10,12" fill="var(--accent)" opacity="0.16"/><circle cx="17" cy="16" r="3" fill="var(--accent)"/></svg>
-        </span>
-        <span style="display:flex;flex-direction:column;line-height:1;text-align:left;">
-          <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px;letter-spacing:.3px;color:#fff;">SEQUORA</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:2.4px;color:#7c8aa6;margin-top:3px;">SECURITY&nbsp;SOLUTIONS</span>
-        </span>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Primary">
+      <button class="brand" data-go="home" aria-label="Sequora Security Solutions, home">
+        <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M17 3l12 5v8.5c0 7.4-5.2 12.6-12 14.5C10.2 29.1 5 23.9 5 16.5V8l12-5z" fill="var(--accent)"/><path d="M12 17.2l3.4 3.3 6.8-7" stroke="#fff" stroke-width="2" stroke-linecap="square"/></svg>
+        <span><span class="brand-name">Sequora</span><span class="brand-sub">Security Solutions</span></span>
       </button>
-      <div id="nav-links" class="desktop-nav" style="display:flex;align-items:center;gap:18px;"></div>
-      <button data-go="check" class="nav-cta desktop-nav" style="margin-left:6px;">Free Security Check</button>
+      <div id="nav-links" class="desktop-nav"></div>
+      <button data-go="contact" class="btn nav-cta desktop-nav">Book a consultation</button>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path id="burger-path" d="M3 6h14M3 10h14M3 14h14" stroke="#e7ecf5" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path id="burger-path" d="M3 6h14M3 10h14M3 14h14" stroke="var(--ink)" stroke-width="1.6"/></svg>
       </button>
     </nav>
     <div id="mobile-menu"></div>
   </header>
 
-  <main id="main" style="position:relative;z-index:1;">
+  <main id="main">
 
   <!-- ============================ HOME ============================ -->
   <div class="page" data-page="home">
 
-    <!-- HERO -->
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(40px,6vw,76px) clamp(18px,4vw,40px) clamp(36px,5vw,60px);display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:clamp(36px,5vw,64px);align-items:center;">
-      <div class="sq-rise">
-        <div style="display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(34,211,238,.32);border-radius:30px;background:rgba(34,211,238,.06);margin-bottom:24px;">
-          <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:sq-pulse 2s infinite;"></span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.6px;color:#bfe9f3;">CYBERSECURITY CONSULTANCY FOR TRINIDAD &amp; TOBAGO</span>
-        </div>
-        <h1 style="font-weight:700;font-size:clamp(33px,4.6vw,56px);line-height:1.04;letter-spacing:-1.2px;margin:0 0 20px;color:#fff;">Keep your business running, compliant, and <span style="background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">trusted</span></h1>
-        <p style="font-size:clamp(15px,1.4vw,18px);line-height:1.65;color:var(--muted);max-width:560px;margin:0 0 30px;">Sequora Security Solutions is the cybersecurity consultancy Trinidad and Tobago businesses call first. We help SMEs, financial institutions, government bodies, healthcare providers and critical infrastructure operators lower their cyber risk, meet Data Protection Act and ISO 27001 expectations, and stay resilient. Our approach is built on more than ten years spent protecting enterprise and critical infrastructure environments.</p>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px;">
-          <button data-go="check" class="btn-primary" style="font-size:15px;padding:15px 26px;">Get your free risk score</button>
-          <button data-go="contact" class="btn-ghost" style="font-size:15px;padding:15px 26px;">Book a free consultation</button>
-        </div>
-        <div id="trust-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 18px;max-width:520px;"></div>
-      </div>
-
-      <!-- SOC dashboard mock -->
-      <div class="sq-rise" id="soc-card" style="position:relative;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,rgba(13,19,34,.95),rgba(8,12,22,.95));padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden;">
-        <div id="soc-glow" style="position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.16),transparent 70%);pointer-events:none;left:-200px;top:-200px;transition:transform .2s;opacity:0;z-index:1;"></div>
-        <canvas id="sq-net" style="position:absolute;inset:0;width:100%;height:100%;opacity:.5;"></canvas>
-        <div style="position:relative;z-index:2;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-            <div style="display:flex;align-items:center;gap:9px;"><span style="width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 9px #3ddc97;animation:sq-pulse 1.8s infinite;"></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.6px;color:#9fb0cc;">SECURITY OPERATIONS</span></div>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#5d6b88;">LIVE &middot; 24/7</span>
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <p class="kicker">Cybersecurity consultancy &middot; Port of Spain, Trinidad &amp; Tobago</p>
+          <h1>Security advice built for how Trinidad &amp; Tobago businesses <em>actually</em> work.</h1>
+          <p class="lede">We help SMEs, financial institutions, public bodies and healthcare providers lower their cyber risk and meet the Data Protection Act and ISO 27001, with clear, practical advice from a specialist with more than ten years protecting critical infrastructure.</p>
+          <div class="actions">
+            <button data-go="contact" class="btn">Book a free consultation</button>
+            <button data-go="check" class="link">Get your free risk score <span class="arr">&rarr;</span></button>
           </div>
-          <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:12px;">
-            <div style="grid-row:span 2;border:1px solid rgba(120,150,210,.14);border-radius:14px;background:rgba(7,11,22,.5);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:1.6px;color:#7c8aa6;margin-bottom:10px;">RISK SCORE</span>
-              <div style="position:relative;width:128px;height:128px;">
-                <svg width="128" height="128" viewBox="0 0 128 128" style="transform:rotate(-90deg);" aria-hidden="true">
-                  <circle cx="64" cy="64" r="54" fill="none" stroke="rgba(120,150,210,.12)" stroke-width="9"/>
-                  <circle cx="64" cy="64" r="54" fill="none" stroke="url(#sqg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="105" style="filter:drop-shadow(0 0 6px rgba(34,211,238,.7));"/>
-                  <defs><linearGradient id="sqg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent2)"/></linearGradient></defs>
-                </svg>
-                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-                  <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:34px;color:#fff;line-height:1;">68</span>
-                  <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.4px;color:var(--accent);margin-top:4px;">ELEVATED</span>
-                </div>
-              </div>
-            </div>
-            <div style="border:1px solid rgba(120,150,210,.14);border-radius:14px;background:rgba(7,11,22,.5);padding:14px;display:flex;flex-direction:column;align-items:center;">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.4px;color:#7c8aa6;align-self:flex-start;margin-bottom:8px;">THREAT RADAR</span>
-              <div style="position:relative;width:84px;height:84px;border-radius:50%;border:1px solid rgba(34,211,238,.25);overflow:hidden;">
-                <div style="position:absolute;inset:18px;border-radius:50%;border:1px solid rgba(34,211,238,.18);"></div>
-                <div style="position:absolute;inset:34px;border-radius:50%;border:1px solid rgba(34,211,238,.14);"></div>
-                <div style="position:absolute;inset:0;background:conic-gradient(from 0deg, rgba(34,211,238,.4),transparent 30%);animation:sq-radar 3.4s linear infinite;"></div>
-                <span style="position:absolute;top:26%;left:62%;width:5px;height:5px;border-radius:50%;background:#fb5d6b;box-shadow:0 0 7px #fb5d6b;animation:sq-pulse 1.6s infinite;"></span>
-                <span style="position:absolute;top:64%;left:34%;width:4px;height:4px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);animation:sq-pulse 2.2s .4s infinite;"></span>
-              </div>
-            </div>
-            <div style="border:1px solid rgba(120,150,210,.14);border-radius:14px;background:rgba(7,11,22,.5);padding:14px;">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.4px;color:#7c8aa6;">TRAFFIC ANALYSIS</span>
-              <div style="display:flex;align-items:flex-end;gap:5px;height:56px;margin-top:10px;">
-                <span style="flex:1;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:3px 3px 0 0;animation:sq-bar 2.4s ease-in-out infinite;"></span>
-                <span style="flex:1;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:3px 3px 0 0;animation:sq-bar 2.4s .25s ease-in-out infinite;"></span>
-                <span style="flex:1;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:3px 3px 0 0;animation:sq-bar 2.4s .5s ease-in-out infinite;"></span>
-                <span style="flex:1;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:3px 3px 0 0;animation:sq-bar 2.4s .75s ease-in-out infinite;"></span>
-                <span style="flex:1;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:3px 3px 0 0;animation:sq-bar 2.4s 1s ease-in-out infinite;"></span>
-                <span style="flex:1;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:3px 3px 0 0;animation:sq-bar 2.4s 1.25s ease-in-out infinite;"></span>
-                <span style="flex:1;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:3px 3px 0 0;animation:sq-bar 2.4s 1.5s ease-in-out infinite;"></span>
-              </div>
-            </div>
+          <div id="trust-grid"></div>
+        </div>
+
+        <aside class="factsheet" aria-label="A first engagement at a glance">
+          <p class="factsheet-title">A first engagement, at a glance</p>
+          <dl>
+            <div><dt>Starts with</dt><dd>A structured assessment of your people, processes and systems</dd></div>
+            <div><dt>You receive</dt><dd>A prioritised report written for management, not just IT</dd></div>
+            <div><dt>Measured against</dt><dd>ISO 27001, NIST CSF and the T&amp;T Data Protection Act</dd></div>
+            <div><dt>Who does the work</dt><dd>The founder, directly. No hand-off to juniors.</dd></div>
+            <div><dt>First reply</dt><dd>Within one business day</dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <section aria-label="Experience">
+        <div class="stats" id="stats-band"></div>
+        <p class="frameworks-line"><strong>Aligned to</strong><span id="home-frameworks"></span></p>
+      </section>
+    </div>
+
+    <!-- OUTCOMES -->
+    <section class="section" style="margin-top:clamp(56px,7vw,96px);">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <p class="label"><span class="num">01</span>Business outcomes</p>
+            <h2>Security spending only matters if it protects the business</h2>
           </div>
-          <div style="margin-top:12px;border:1px solid rgba(120,150,210,.14);border-radius:14px;background:rgba(7,11,22,.5);padding:14px;height:108px;overflow:hidden;position:relative;">
-            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.4px;color:#7c8aa6;">EVENT FEED</span>
-            <div style="margin-top:8px;height:62px;overflow:hidden;position:relative;">
-              <div style="animation:sq-ticker 9s linear infinite;">
-                <div style="display:flex;align-items:center;gap:9px;padding:5px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#3ddc97;"></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9fb0cc;">Endpoint patched &middot; srv-04</span></div>
-                <div style="display:flex;align-items:center;gap:9px;padding:5px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#ff9f4a;"></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9fb0cc;">Suspicious login blocked</span></div>
-                <div style="display:flex;align-items:center;gap:9px;padding:5px 0;"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);"></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9fb0cc;">Backup verified &middot; 100%</span></div>
-                <div style="display:flex;align-items:center;gap:9px;padding:5px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#3ddc97;"></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9fb0cc;">Endpoint patched &middot; srv-04</span></div>
-                <div style="display:flex;align-items:center;gap:9px;padding:5px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#ff9f4a;"></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9fb0cc;">Suspicious login blocked</span></div>
-                <div style="display:flex;align-items:center;gap:9px;padding:5px 0;"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);"></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9fb0cc;">Backup verified &middot; 100%</span></div>
-              </div>
+          <p>Every engagement is measured against outcomes your board and your customers actually care about.</p>
+        </div>
+        <div id="outcomes-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <p class="label"><span class="num">02</span>Services</p>
+            <h2>From your first policy to a fully managed programme</h2>
+          </div>
+          <p>Start with a single assessment or build the whole programme. Each engagement is sized to your organisation and budget. <button data-go="services" class="link" style="margin-left:4px;">All services <span class="arr">&rarr;</span></button></p>
+        </div>
+        <div id="services-preview" class="svc-list"></div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section">
+      <div class="wrap split">
+        <div class="split-head">
+          <p class="label"><span class="num">03</span>Why Sequora</p>
+          <h2>Local expertise. Enterprise standards. Plain English.</h2>
+          <p class="body">International firms bring global templates. We bring the same standards, applied by someone who works inside the regulatory and business reality of Trinidad and Tobago.</p>
+        </div>
+        <div>
+          <div id="why-grid" class="rows"></div>
+          <div class="founder-strip">
+            <img class="founder-thumb" src="images/founder.jpg" alt="" width="72" height="90" loading="lazy">
+            <div>
+              <h3>Work directly with the founder</h3>
+              <p>Dwight Williams brings more than ten years of securing government critical infrastructure, an MSc in Cybersecurity and ongoing CISM certification to every engagement.</p>
             </div>
+            <button data-go="about" class="link">Meet the founder <span class="arr">&rarr;</span></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STATS / CREDIBILITY BAND -->
-    <section class="reveal" style="max-width:var(--maxw);margin:0 auto;padding:clamp(8px,2vw,20px) clamp(18px,4vw,40px) clamp(30px,4vw,48px);">
-      <div style="border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,rgba(13,19,34,.7),rgba(8,12,22,.5));padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;text-align:center;" id="stats-band"></div>
-      <p style="text-align:center;color:var(--dim);font-size:13.5px;margin:18px auto 16px;max-width:680px;line-height:1.6;">Built on more than a decade of experience protecting critical infrastructure and enterprise environments, with practical knowledge spanning 14 cybersecurity domains and a methodology aligned to ISO 27001, NIST CSF and the T&T Data Protection Act.</p>
-      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:9px 10px;" id="home-frameworks"></div>
-    </section>
-
-    <!-- BUSINESS OUTCOMES -->
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(36px,5vw,64px) clamp(18px,4vw,40px) clamp(20px,3vw,30px);">
-      <div class="reveal eyebrow">BUSINESS OUTCOMES</div>
-      <h2 class="reveal" style="font-weight:700;font-size:clamp(26px,3vw,38px);letter-spacing:-.6px;margin:0 0 12px;color:#fff;max-width:680px;">Security spending only matters if it protects the business</h2>
-      <p class="reveal" style="font-size:16px;line-height:1.6;color:var(--muted);max-width:620px;margin:0 0 30px;">Every engagement is measured against outcomes your board and your customers actually care about.</p>
-      <div id="outcomes-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;"></div>
-    </section>
-
-    <!-- WHY SEQUORA -->
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(36px,5vw,64px) clamp(18px,4vw,40px) clamp(20px,3vw,30px);">
-      <div class="reveal eyebrow">WHY CHOOSE SEQUORA</div>
-      <h2 class="reveal" style="font-weight:700;font-size:clamp(26px,3vw,38px);letter-spacing:-.6px;margin:0 0 30px;color:#fff;max-width:640px;">Local expertise. Enterprise standards. Advice in plain English.</h2>
-      <div id="why-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;"></div>
-
-      <!-- Founder teaser -->
-      <div class="reveal" style="margin-top:18px;border:1px solid rgba(34,211,238,.24);border-radius:18px;background:linear-gradient(120deg,rgba(34,211,238,.07),rgba(13,19,34,.6));padding:clamp(20px,2.6vw,28px);display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px;">
-        <div style="width:58px;height:58px;flex:none;border-radius:16px;border:1px solid rgba(34,211,238,.3);background:rgba(7,11,22,.7);display:grid;place-items:center;"><svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true"><polygon points="17,2 31,8 31,17 17,32 3,17 3,8" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="17" cy="16" r="3" fill="var(--accent)"/></svg></div>
-        <div style="flex:1 1 320px;min-width:0;">
-          <div style="font-family:'Sora',sans-serif;font-weight:600;font-size:16.5px;color:#fff;margin-bottom:4px;">Work directly with the founder</div>
-          <p style="margin:0;font-size:14px;line-height:1.6;color:var(--muted);">[Founder Name] brings more than ten years of securing government critical infrastructure, an MSc in Cybersecurity, and ongoing CISM certification to every engagement.</p>
+    <!-- T&T ADVANTAGE -->
+    <section class="section band-dark">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <p class="label"><span class="num">04</span>The Trinidad &amp; Tobago advantage</p>
+            <h2>A consultant who understands the rules you actually answer to</h2>
+          </div>
+          <p>Based locally, in your time zone, and familiar with the Data Protection Act, CBTT guidance and how Caribbean organisations operate day to day.</p>
         </div>
-        <button data-go="about" class="btn-ghost" style="font-size:14px;padding:12px 20px;white-space:nowrap;">Meet the founder →</button>
-      </div>
-    </section>
-
-    <!-- SERVICES PREVIEW -->
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(36px,5vw,60px) clamp(18px,4vw,40px);">
-      <div class="reveal eyebrow">WHAT WE DO</div>
-      <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:30px;">
-        <h2 style="font-weight:700;font-size:clamp(26px,3vw,38px);letter-spacing:-.6px;margin:0;color:#fff;max-width:620px;">A complete security partner, from your first policy to full optimization</h2>
-        <button data-go="services" class="btn-text" style="font-size:14.5px;white-space:nowrap;">All services →</button>
-      </div>
-      <div id="services-preview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;"></div>
-    </section>
-
-    <!-- TRINIDAD & TOBAGO ADVANTAGE -->
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(30px,4vw,50px) clamp(18px,4vw,40px) clamp(20px,3vw,30px);">
-      <div class="reveal" style="position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:radial-gradient(700px 320px at 12% 0%,rgba(59,130,246,.12),transparent),linear-gradient(120deg,rgba(13,19,34,.8),rgba(8,12,22,.6));padding:clamp(26px,3.4vw,44px);">
-        <div class="eyebrow">THE TRINIDAD &amp; TOBAGO ADVANTAGE</div>
-        <h2 style="font-weight:700;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.5px;margin:0 0 12px;color:#fff;max-width:640px;">A consultant who understands the rules you actually answer to</h2>
-        <p style="font-size:15.5px;line-height:1.6;color:var(--muted);max-width:620px;margin:0 0 28px;">International firms apply global templates. We work inside the regulatory and business reality of Trinidad and Tobago and the wider Caribbean, based locally and in your time zone.</p>
-        <div id="tt-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;"></div>
+        <div id="tt-grid" class="grid-3"></div>
       </div>
     </section>
 
     <!-- LIFECYCLE -->
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(30px,4vw,50px) clamp(18px,4vw,40px) clamp(36px,5vw,56px);">
-      <div class="reveal" style="border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,rgba(13,19,34,.7),rgba(8,12,22,.5));padding:clamp(24px,3vw,40px);">
-        <div class="eyebrow">OUR APPROACH</div>
-        <h2 style="font-weight:700;font-size:clamp(22px,2.4vw,30px);margin:0 0 26px;color:#fff;letter-spacing:-.4px;">A proven security lifecycle</h2>
-        <div id="approach-strip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;"></div>
+    <section class="section" style="border-top:none;">
+      <div class="wrap">
+        <p class="label"><span class="num">05</span>Our approach</p>
+        <h2 style="margin-bottom:clamp(36px,5vw,56px);max-width:16em;">A proven security lifecycle, applied in order</h2>
+        <div id="approach-strip" class="steps"></div>
       </div>
     </section>
 
-    <!-- SOCIAL PROOF / TESTIMONIALS PLACEHOLDER -->
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(20px,3vw,40px) clamp(18px,4vw,40px) clamp(20px,3vw,30px);">
-      <div class="reveal eyebrow">HOW WE OPERATE</div>
-      <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:26px;">
-        <h2 style="font-weight:700;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.5px;margin:0;color:#fff;max-width:560px;">Every engagement is confidential by default</h2>
-        <button data-go="contact" class="btn-text" style="font-size:14.5px;white-space:nowrap;">Schedule a consultation →</button>
+    <!-- HOW WE OPERATE -->
+    <section class="section">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <p class="label"><span class="num">06</span>How we operate</p>
+            <h2>Every engagement is confidential by default</h2>
+          </div>
+          <p>Client identities and findings are never shared without written consent. <button data-go="contact" class="link" style="margin-left:4px;">Schedule a consultation <span class="arr">&rarr;</span></button></p>
+        </div>
+        <div id="proof-grid" class="grid-3"></div>
       </div>
-      <div id="proof-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;"></div>
     </section>
 
     <!-- FAQ -->
-    <section style="max-width:880px;margin:0 auto;padding:clamp(20px,3vw,40px) clamp(18px,4vw,40px) clamp(36px,5vw,56px);">
-      <div class="reveal eyebrow">QUESTIONS, ANSWERED</div>
-      <h2 class="reveal" style="font-weight:700;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.5px;margin:0 0 26px;color:#fff;">Frequently asked questions</h2>
-      <div id="faq-list" class="reveal" style="display:flex;flex-direction:column;gap:12px;"></div>
+    <section class="section">
+      <div class="wrap faq-wrap">
+        <div>
+          <p class="label"><span class="num">07</span>Questions</p>
+          <h2>Frequently asked questions</h2>
+          <p class="body" style="margin-top:18px;">Something else on your mind? <button data-go="contact" class="link">Ask us directly <span class="arr">&rarr;</span></button></p>
+        </div>
+        <div id="faq-list"></div>
+      </div>
     </section>
 
     <!-- CTA -->
-    <section style="max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px) clamp(40px,5vw,70px);">
-      <div class="reveal" style="position:relative;overflow:hidden;border:1px solid rgba(34,211,238,.28);border-radius:22px;background:radial-gradient(700px 300px at 80% 0%,rgba(34,211,238,.16),transparent),linear-gradient(120deg,rgba(13,19,34,.95),rgba(8,12,22,.95));padding:clamp(32px,5vw,56px);text-align:center;">
-        <h2 style="font-weight:700;font-size:clamp(26px,3.4vw,42px);margin:0 0 14px;color:#fff;letter-spacing:-.8px;">Understand where your business stands</h2>
-        <p style="margin:0 auto 26px;max-width:560px;color:var(--muted);font-size:16px;line-height:1.6;">Complete a short assessment to receive a clear, prioritized view of your organization&rsquo;s cybersecurity risk.</p>
-        <button data-go="check" class="btn-primary" style="font-size:16px;padding:16px 34px;border-radius:12px;box-shadow:0 12px 40px rgba(34,211,238,.32);">Start your free assessment</button>
+    <section class="wrap" style="padding-bottom:clamp(64px,8vw,112px);">
+      <div class="cta">
+        <div>
+          <h2>Understand where your business stands</h2>
+          <p>Answer four short questions and get a prioritised view of your organisation&rsquo;s cyber risk, with a PDF you can share with your team or board.</p>
+        </div>
+        <button data-go="check" class="btn light">Start the free risk check &rarr;</button>
       </div>
     </section>
   </div>
 
   <!-- ============================ ABOUT ============================ -->
   <div class="page" data-page="about">
-    <section style="max-width:900px;margin:0 auto;padding:clamp(48px,6vw,84px) clamp(18px,4vw,40px) clamp(30px,4vw,48px);text-align:center;">
-      <div class="reveal eyebrow">ABOUT SEQUORA</div>
-      <h1 class="reveal" style="font-weight:700;font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-1px;margin:0 0 22px;color:#fff;">Bridging the cybersecurity gap for Caribbean businesses</h1>
-      <p class="reveal" style="font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:var(--muted);margin:0 auto;max-width:720px;">Sequora Security Solutions was created to close the cybersecurity gap for businesses that need strong protection but don&rsquo;t have a dedicated security team. We are built on real experience protecting critical infrastructure and enterprise environments, and we bring that same discipline to organizations of every size. The result is practical, affordable security advice, grounded firmly in the Trinidad and Tobago context.</p>
-    </section>
+    <div class="wrap">
+      <section class="page-head">
+        <p class="label">About Sequora</p>
+        <h1>Closing the cybersecurity gap for Caribbean businesses</h1>
+        <p class="lede">Sequora Security Solutions was created for organisations that need strong protection but don&rsquo;t have a dedicated security team. We bring the discipline of protecting critical infrastructure and enterprise environments to organisations of every size, with practical, affordable advice grounded in the Trinidad and Tobago context.</p>
+      </section>
+    </div>
 
     <!-- FOUNDER -->
-    <section id="founder" style="max-width:var(--maxw);margin:0 auto;padding:clamp(20px,3vw,36px) clamp(18px,4vw,40px);">
-      <div style="border:1px solid rgba(34,211,238,.24);border-radius:22px;background:radial-gradient(700px 300px at 0% 0%,rgba(34,211,238,.10),transparent),linear-gradient(120deg,rgba(13,19,34,.92),rgba(8,12,22,.88));padding:clamp(22px,3.6vw,48px);" class="reveal founder-grid">
+    <section id="founder" class="section">
+      <div class="wrap founder-grid">
         <div class="founder-id">
-            <!-- FOUNDER PHOTO: to use a real photo, save it as images/founder.jpg and replace this <div class="founder-photo">...</div> with:
-             <img class="founder-photo" src="images/founder.jpg" alt="[Founder Name], founder of Sequora Security Solutions" width="220" height="260"> -->
-            <div class="founder-photo" role="img" aria-label="Founder photo placeholder">
-              <svg width="64" height="64" viewBox="0 0 34 34" fill="none" aria-hidden="true"><polygon points="17,2 31,8 31,17 17,32 3,17 3,8" fill="none" stroke="var(--accent)" stroke-width="1.4"/><circle cx="17" cy="16" r="3" fill="var(--accent)"/></svg>
-            </div>
+          <img class="founder-photo" src="images/founder.jpg" alt="Dwight Williams, founder of Sequora Security Solutions" width="640" height="800" loading="lazy">
           <div>
-            <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:19px;color:#fff;">[Founder Name]</div>
-            <div style="font-size:13.5px;color:var(--accent);margin-top:3px;font-weight:600;">Founder &amp; Principal Consultant</div>
+            <div class="founder-name">Dwight Williams</div>
+            <div class="founder-role">Founder &amp; Principal Consultant</div>
           </div>
         </div>
-        <div style="min-width:0;">
-          <div class="eyebrow">MEET THE FOUNDER</div>
-          <h2 style="font-weight:700;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.5px;margin:0 0 18px;color:#fff;line-height:1.15;">The person you&rsquo;ll actually work with</h2>
+        <div>
+          <p class="label">Meet the founder</p>
           <blockquote class="founder-quote">&ldquo;I&rsquo;ve spent my career protecting systems the country depends on. Sequora exists so that local businesses can get that same level of protection, explained in plain English and sized to what they can afford.&rdquo;</blockquote>
-          <p style="font-size:15.5px;line-height:1.7;color:var(--muted);margin:0 0 14px;">Sequora was founded by [Founder Name], a Trinidad and Tobago cybersecurity specialist with more than ten years&rsquo; experience. That career has been spent securing environments where downtime is not an option: government critical infrastructure, where the work spans 14 security domains, and before that the IT systems of the hospitality sector.</p>
-          <p style="font-size:15.5px;line-height:1.7;color:var(--muted);margin:0 0 24px;">When you work with Sequora, you deal directly with the founder, not a junior team. Every assessment, recommendation and report is shaped by someone who has had to defend real systems against real attacks.</p>
+          <p class="body" style="margin-bottom:14px;">Sequora was founded by Dwight Williams, a Trinidad and Tobago cybersecurity specialist with more than ten years&rsquo; experience. That career has been spent securing environments where downtime is not an option: government critical infrastructure, where the work spans 14 security domains, and before that the IT systems of the hospitality sector.</p>
+          <p class="body">When you work with Sequora, you deal directly with the founder, not a junior team. Every assessment, recommendation and report is shaped by someone who has had to defend real systems against real attacks.</p>
           <div class="founder-creds">
             <div class="founder-cred"><span class="founder-cred-t">MSc Cybersecurity</span><span class="founder-cred-d">Anglia Ruskin University</span></div>
             <div class="founder-cred"><span class="founder-cred-t">CISM candidate</span><span class="founder-cred-d">ISACA certification in progress</span></div>
@@ -449,197 +587,167 @@
       </div>
     </section>
 
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(20px,3vw,36px) clamp(18px,4vw,40px);">
-      <div class="reveal" style="border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,rgba(34,211,238,.07),rgba(13,19,34,.6));padding:clamp(26px,3.4vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;align-items:center;">
-        <div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2.4px;color:var(--accent);margin-bottom:14px;">HOW WE WORK</div>
-          <h2 style="font-weight:700;font-size:clamp(22px,2.6vw,30px);margin:0 0 14px;color:#fff;letter-spacing:-.4px;line-height:1.15;">A disciplined, framework driven approach to every engagement</h2>
-          <p style="font-size:15.5px;line-height:1.65;color:var(--muted);margin:0;">Every engagement follows the same structured method: understand your business first, map the real risks, then recommend controls that are proportionate to your size and budget. We work against recognized standards rather than opinion, so what you get is defensible, repeatable and easy for your team or board to act on.</p>
+    <section class="section">
+      <div class="wrap split">
+        <div class="split-head">
+          <p class="label">How we work</p>
+          <h2>A disciplined, framework-driven approach</h2>
+          <p class="body">Every engagement follows the same method: understand your business first, map the real risks, then recommend controls proportionate to your size and budget. We work against recognised standards rather than opinion, so the result is defensible, repeatable and easy for your team or board to act on.</p>
         </div>
-        <div id="creds-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+        <div>
+          <ul id="creds-list" class="ticks" style="border-bottom:1px solid var(--rule);"></ul>
+          <div id="differentiators-grid" class="grid-2" style="margin-top:48px;"></div>
+        </div>
       </div>
     </section>
 
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(20px,3vw,36px) clamp(18px,4vw,40px);">
-      <div class="reveal eyebrow">WHAT SETS US APART</div>
-      <h2 class="reveal" style="font-weight:700;font-size:clamp(24px,2.8vw,34px);margin:0 0 26px;color:#fff;letter-spacing:-.5px;">A consultancy built around your business, not our product line</h2>
-      <div id="differentiators-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;"></div>
-    </section>
-
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(28px,4vw,48px) clamp(18px,4vw,40px) clamp(20px,3vw,30px);">
-      <div class="reveal eyebrow">OUR APPROACH</div>
-      <h2 class="reveal" style="font-weight:700;font-size:clamp(24px,2.8vw,34px);margin:0 0 30px;color:#fff;letter-spacing:-.5px;">Identify → Protect → Detect → Respond → Improve</h2>
-      <div id="approach-about" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;"></div>
-    </section>
-
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(36px,4vw,60px) clamp(18px,4vw,40px) clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
-      <div class="reveal" style="border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,rgba(34,211,238,.08),rgba(13,19,34,.6));padding:clamp(26px,3vw,40px);">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2.4px;color:var(--accent);margin-bottom:14px;">MISSION</div>
-        <p style="font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(20px,2.2vw,27px);line-height:1.35;color:#fff;margin:0;">To make cybersecurity accessible, practical, and effective for every organization.</p>
+    <section class="section">
+      <div class="wrap">
+        <p class="label">Our approach</p>
+        <h2 style="margin-bottom:clamp(36px,5vw,56px);">Identify, protect, detect, respond, improve</h2>
+        <div id="approach-about" class="steps"></div>
       </div>
-      <div class="reveal" style="border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,rgba(59,130,246,.1),rgba(13,19,34,.6));padding:clamp(26px,3vw,40px);">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2.4px;color:var(--accent2);margin-bottom:14px;">VISION</div>
-        <p style="font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(20px,2.2vw,27px);line-height:1.35;color:#fff;margin:0;">To become the trusted cybersecurity partner for Caribbean businesses.</p>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid-2" style="row-gap:36px;">
+        <div>
+          <p class="label">Mission</p>
+          <p style="font-family:var(--serif);font-size:clamp(26px,2.8vw,36px);line-height:1.2;">To make cybersecurity accessible, practical and effective for every organisation.</p>
+        </div>
+        <div>
+          <p class="label">Vision</p>
+          <p style="font-family:var(--serif);font-size:clamp(26px,2.8vw,36px);line-height:1.2;">To become the trusted cybersecurity partner for Caribbean businesses.</p>
+        </div>
       </div>
     </section>
   </div>
 
   <!-- ============================ SERVICES ============================ -->
   <div class="page" data-page="services">
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(48px,6vw,80px) clamp(18px,4vw,40px) clamp(30px,4vw,46px);">
-      <div class="reveal eyebrow">SERVICES</div>
-      <h1 class="reveal" style="font-weight:700;font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-1px;margin:0 0 16px;color:#fff;max-width:760px;">Cybersecurity services for Trinidad &amp; Tobago businesses</h1>
-      <p class="reveal" style="font-size:17px;line-height:1.6;color:var(--muted);max-width:660px;margin:0;">From risk assessments and ISO 27001 compliance to open source infrastructure builds, each service is framed around the business challenge, what we do about it, and the outcome you get. Start with one engagement or build the whole program.</p>
-    </section>
-    <section style="max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px) clamp(28px,4vw,40px);">
-      <div id="services-full" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px;"></div>
-    </section>
+    <div class="wrap">
+      <section class="page-head">
+        <p class="label">Services</p>
+        <h1>Cybersecurity services for Trinidad &amp; Tobago businesses</h1>
+        <p class="lede">From risk assessments and ISO 27001 compliance to open source infrastructure builds. Each service is set out by the problem it solves, what we do about it, and what you end up with.</p>
+      </section>
+      <div id="services-full" class="svc-full"></div>
 
-    <!-- Featured service -->
-    <section style="max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px) clamp(48px,6vw,80px);">
-      <div class="reveal" style="position:relative;overflow:hidden;border:2px solid rgba(34,211,238,.35);border-radius:22px;background:radial-gradient(700px 300px at 85% 0%,rgba(34,211,238,.14),transparent),linear-gradient(120deg,rgba(13,19,34,.95),rgba(8,12,22,.95));padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;align-items:center;">
-        <div>
-          <span style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.8px;color:#04121b;background:linear-gradient(120deg,var(--accent),var(--accent2));border-radius:20px;padding:5px 12px;margin-bottom:16px;">COST EFFECTIVE &middot; NO VENDOR LOCK IN</span>
-          <h2 style="font-weight:700;font-size:clamp(24px,2.8vw,34px);margin:0 0 12px;color:#fff;letter-spacing:-.5px;">Open Source Infrastructure Implementation</h2>
-          <p style="font-size:15.5px;line-height:1.65;color:var(--muted);margin:0;">Enterprise grade protection does not require enterprise licensing costs. We design, deploy and harden proven open source security tools, firewalls, intrusion detection, log management and monitoring, so you get real protection sized to your budget.</p>
+      <section style="padding:clamp(56px,7vw,96px) 0;">
+        <div class="feature">
+          <div>
+            <span class="tag">Cost effective &middot; No vendor lock-in</span>
+            <h2 style="margin-bottom:16px;">Open source infrastructure implementation</h2>
+            <p class="body">Enterprise-grade protection does not require enterprise licensing costs. We design, deploy and harden proven open source security tools (firewalls, intrusion detection, log management and monitoring) so you get real protection sized to your budget.</p>
+            <button data-go="contact" class="btn" style="margin-top:26px;">Talk about implementation</button>
+          </div>
+          <ul id="featured-service-points" class="ticks"></ul>
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div id="featured-service-points" style="display:flex;flex-direction:column;gap:10px;"></div>
-          <button data-go="contact" class="btn-primary" style="font-size:15px;padding:14px 24px;margin-top:6px;align-self:flex-start;">Talk about implementation</button>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </div>
 
   <!-- ============================ SOLUTIONS ============================ -->
   <div class="page" data-page="solutions">
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(48px,6vw,80px) clamp(18px,4vw,40px) clamp(30px,4vw,46px);">
-      <div class="reveal eyebrow">SOLUTIONS BY INDUSTRY</div>
-      <h1 class="reveal" style="font-weight:700;font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-1px;margin:0 0 16px;color:#fff;max-width:720px;">Security shaped around your industry&rsquo;s real risks</h1>
-      <p class="reveal" style="font-size:17px;line-height:1.6;color:var(--muted);max-width:640px;margin:0;">Every sector in Trinidad and Tobago carries a different threat and compliance profile. Rather than apply one template to every client, we tailor controls, regulatory alignment and monitoring to what actually matters for your industry.</p>
-    </section>
+    <div class="wrap">
+      <section class="page-head">
+        <p class="label">Solutions by industry</p>
+        <h1>Security shaped around your industry&rsquo;s real risks</h1>
+        <p class="lede">Every sector in Trinidad and Tobago carries a different threat and compliance profile. Rather than apply one template to every client, we tailor controls, regulatory alignment and monitoring to what matters in your industry.</p>
+      </section>
 
-    <!-- how we tailor -->
-    <section style="max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px) clamp(30px,4vw,44px);">
-      <div class="reveal" style="border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,rgba(13,19,34,.7),rgba(8,12,22,.5));padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;">
-        <div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--accent);margin-bottom:8px;">01 &middot; UNDERSTAND</div>
-          <p style="margin:0;font-size:14.5px;line-height:1.6;color:#c4cde0;">We start with how your sector operates and what regulators, customers and partners expect of you specifically.</p>
-        </div>
-        <div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--accent);margin-bottom:8px;">02 &middot; MAP</div>
-          <p style="margin:0;font-size:14.5px;line-height:1.6;color:#c4cde0;">We identify the frameworks and obligations relevant to your industry, from CBTT guidance to the Data Protection Act.</p>
-        </div>
-        <div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--accent);margin-bottom:8px;">03 &middot; APPLY</div>
-          <p style="margin:0;font-size:14.5px;line-height:1.6;color:#c4cde0;">Controls, monitoring and reporting are configured for your risk profile, not a generic checklist.</p>
-        </div>
+      <div class="steps" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:clamp(56px,7vw,88px);">
+        <div class="step"><span class="n">01</span><h3>Understand</h3><p>How your sector operates and what regulators, customers and partners expect of you specifically.</p></div>
+        <div class="step"><span class="n">02</span><h3>Map</h3><p>The frameworks and obligations relevant to your industry, from CBTT guidance to the Data Protection Act.</p></div>
+        <div class="step"><span class="n">03</span><h3>Apply</h3><p>Controls, monitoring and reporting configured for your risk profile, not a generic checklist.</p></div>
       </div>
-    </section>
 
-    <section style="max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px) clamp(28px,4vw,40px);">
-      <div id="industries-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;"></div>
-      <div class="reveal" style="margin-top:26px;text-align:center;">
-        <button data-go="contact" class="btn-ghost" style="font-size:15px;padding:14px 28px;">Don&rsquo;t see your industry? Talk to us →</button>
-      </div>
-    </section>
+      <div id="industries-grid" class="grid-2"></div>
+      <p style="margin:28px 0 0;"><button data-go="contact" class="link">Don&rsquo;t see your industry? Talk to us <span class="arr">&rarr;</span></button></p>
 
-    <!-- frameworks ribbon -->
-    <section style="max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px) clamp(48px,6vw,80px);">
-      <div class="reveal" style="border:1px solid var(--line);border-radius:18px;background:rgba(13,19,34,.5);padding:clamp(22px,3vw,32px);text-align:center;">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2.4px;color:var(--accent);margin-bottom:18px;">ALIGNED TO THE FRAMEWORKS THAT MATTER HERE</div>
-        <div id="frameworks" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;"></div>
-      </div>
-    </section>
+      <section style="padding:clamp(56px,7vw,96px) 0;">
+        <p class="label">Aligned to the frameworks that matter here</p>
+        <div id="frameworks" class="chips"></div>
+      </section>
+    </div>
   </div>
 
   <!-- ============================ MATURITY ============================ -->
   <div class="page" data-page="maturity">
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(48px,6vw,80px) clamp(18px,4vw,40px) clamp(24px,3vw,40px);">
-      <div class="reveal eyebrow">SECURITY MATURITY MODEL</div>
-      <h1 class="reveal" style="font-weight:700;font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-1px;margin:0 0 16px;color:#fff;max-width:720px;">Know where you are. See where you&rsquo;re going.</h1>
-      <p class="reveal" style="font-size:17px;line-height:1.6;color:var(--muted);max-width:640px;margin:0;">Tap a level to explore what it looks like, and the path to get there.</p>
-    </section>
-    <section style="max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px) clamp(20px,3vw,32px);">
-      <div style="position:relative;height:4px;background:rgba(120,150,210,.14);border-radius:4px;margin:14px 0 30px;">
-        <div id="maturity-progress" style="position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:20%;transition:width .5s cubic-bezier(.16,1,.3,1);box-shadow:0 0 12px rgba(34,211,238,.5);"></div>
-      </div>
-      <div id="maturity-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;"></div>
-    </section>
-    <section style="max-width:var(--maxw);margin:0 auto;padding:clamp(16px,2vw,28px) clamp(18px,4vw,40px) clamp(48px,6vw,80px);">
-      <div id="maturity-detail" style="border:1px solid rgba(34,211,238,.24);border-radius:20px;background:radial-gradient(600px 260px at 90% 0%,rgba(34,211,238,.1),transparent),linear-gradient(120deg,rgba(13,19,34,.9),rgba(8,12,22,.85));padding:clamp(28px,3.4vw,46px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px;align-items:center;"></div>
-    </section>
+    <div class="wrap">
+      <section class="page-head">
+        <p class="label">Security maturity model</p>
+        <h1>Know where you are. See where you&rsquo;re going.</h1>
+        <p class="lede">Five levels, from ad hoc to optimised. Select a level to see what it looks like in practice.</p>
+      </section>
+      <div class="mat-track"><div id="maturity-progress" style="width:20%;"></div></div>
+      <div id="maturity-cards"></div>
+      <div id="maturity-detail"></div>
+      <div style="height:clamp(56px,7vw,96px);"></div>
+    </div>
   </div>
 
   <!-- ============================ CHECK ============================ -->
   <div class="page" data-page="check">
-    <section id="check-form-wrap" style="max-width:760px;margin:0 auto;padding:clamp(48px,6vw,76px) clamp(18px,4vw,40px) clamp(48px,6vw,80px);">
-      <div style="text-align:center;margin-bottom:34px;">
-        <div class="eyebrow">FREE SECURITY CHECK</div>
-        <h1 style="font-weight:700;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-1px;margin:0 0 14px;color:#fff;">Find your cyber risk score</h1>
-        <p style="font-size:16.5px;line-height:1.6;color:var(--muted);max-width:520px;margin:0 auto;">Four quick questions. Instant, honest result. No spam, no obligation.</p>
-      </div>
-      <form id="risk-form" style="border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,rgba(13,19,34,.85),rgba(8,12,22,.8));padding:clamp(24px,3.4vw,40px);display:flex;flex-direction:column;gap:22px;">
+    <section id="check-form-wrap" class="wrap" style="max-width:860px;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px);">
+      <p class="label">Free security check</p>
+      <h1 style="margin-bottom:18px;">Find your cyber risk score</h1>
+      <p class="lede" style="margin-bottom:40px;">Four quick questions. An instant, honest result. No spam, no obligation.</p>
+      <form id="risk-form" class="panel" style="display:flex;flex-direction:column;gap:26px;">
         <div class="hp-field" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;"><label>Leave this empty<input type="text" name="_honey" class="hp-input" tabindex="-1" autocomplete="off"/></label></div>
         <div>
-          <label for="rf-company" style="display:block;font-size:12px;letter-spacing:.4px;color:var(--dim);margin-bottom:8px;font-weight:600;">Company name</label>
+          <label for="rf-company" class="fl">Company name</label>
           <input id="rf-company" maxlength="120" class="field" placeholder="Acme Medical Group"/>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
-          <div>
-            <label for="rf-industry" style="display:block;font-size:12px;letter-spacing:.4px;color:var(--dim);margin-bottom:8px;font-weight:600;">Industry</label>
-            <select id="rf-industry" class="field"></select>
-          </div>
-          <div>
-            <label for="rf-employees" style="display:block;font-size:12px;letter-spacing:.4px;color:var(--dim);margin-bottom:8px;font-weight:600;">Number of employees</label>
-            <select id="rf-employees" class="field"></select>
-          </div>
+        <div class="row-2">
+          <div><label for="rf-industry" class="fl">Industry</label><select id="rf-industry" class="field"></select></div>
+          <div><label for="rf-employees" class="fl">Number of employees</label><select id="rf-employees" class="field"></select></div>
         </div>
-        <div>
-          <label style="display:block;font-size:12px;letter-spacing:.4px;color:var(--dim);margin-bottom:10px;font-weight:600;">Current security challenges <span style="color:#5d6b88;font-weight:400;">(select all that apply)</span></label>
-          <div id="rf-challenges" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;"></div>
-        </div>
-        <button type="submit" class="btn-primary" style="margin-top:6px;font-size:16px;padding:16px;border-radius:12px;box-shadow:0 12px 36px rgba(34,211,238,.28);">Calculate my risk score →</button>
+        <fieldset style="border:none;padding:0;margin:0;">
+          <legend class="fl" style="padding:0;margin-bottom:12px;">Current security challenges <small>(select all that apply)</small></legend>
+          <div id="rf-challenges" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;"></div>
+        </fieldset>
+        <button type="submit" class="btn" style="padding:16px;font-size:16px;">Calculate my risk score</button>
         <p class="form-note">Your answers are sent to Sequora so we can follow up if you ask us to. See our <button type="button" data-go="privacy">privacy policy</button>.</p>
       </form>
     </section>
 
-    <section id="check-result-wrap" style="display:none;max-width:760px;margin:0 auto;padding:clamp(48px,6vw,76px) clamp(18px,4vw,40px) clamp(48px,6vw,80px);">
-      <div class="sq-rise" style="border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,rgba(13,19,34,.95),rgba(8,12,22,.92));padding:clamp(28px,4vw,48px);text-align:center;">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--dim);margin-bottom:24px;">YOUR ORGANIZATION&rsquo;S RISK LEVEL</div>
-        <div style="position:relative;width:212px;height:212px;margin:0 auto 8px;">
-          <svg width="212" height="212" viewBox="0 0 212 212" style="transform:rotate(-90deg);" aria-hidden="true">
-            <circle cx="106" cy="106" r="86" fill="none" stroke="rgba(120,150,210,.12)" stroke-width="13"/>
-            <circle id="result-ring" cx="106" cy="106" r="86" fill="none" stroke="var(--accent)" stroke-width="13" stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="540.4" style="transition:stroke-dashoffset .2s linear;filter:drop-shadow(0 0 8px rgba(34,211,238,.4));"/>
-          </svg>
-          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-            <span id="result-score" style="font-family:'Sora',sans-serif;font-weight:700;font-size:66px;line-height:1;color:#fff;">0</span>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.6px;color:#7c8aa6;margin-top:4px;">/ 100 RISK</span>
+    <section id="check-result-wrap" class="wrap" style="display:none;max-width:860px;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px);">
+      <p class="label">Your result</p>
+      <div class="panel">
+        <div class="result-top">
+          <div style="position:relative;width:180px;height:180px;">
+            <svg width="180" height="180" viewBox="0 0 212 212" style="transform:rotate(-90deg);" aria-hidden="true">
+              <circle cx="106" cy="106" r="86" fill="none" stroke="#ebe7de" stroke-width="12"/>
+              <circle id="result-ring" cx="106" cy="106" r="86" fill="none" stroke="var(--accent)" stroke-width="12" stroke-dasharray="540.4" stroke-dashoffset="540.4"/>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+              <span id="result-score" style="font-family:var(--serif);font-size:58px;line-height:1;color:var(--ink);">0</span>
+              <span style="font-size:13px;color:var(--muted);margin-top:4px;">out of 100</span>
+            </div>
+          </div>
+          <div>
+            <div id="result-tier" style="font-family:var(--serif);font-size:34px;line-height:1.1;margin-bottom:10px;"></div>
+            <p id="result-msg" class="body" style="margin-bottom:16px;"></p>
+            <p style="font-size:14.5px;color:var(--ink-2);">Recommended maturity target: <strong id="result-level" style="font-weight:600;color:var(--ink);"></strong></p>
           </div>
         </div>
-        <div id="result-tier" style="display:inline-block;font-family:'Sora',sans-serif;font-weight:700;font-size:22px;color:var(--accent);margin:6px 0 4px;"></div>
-        <p id="result-msg" style="font-size:15.5px;line-height:1.65;color:var(--muted);max-width:480px;margin:10px auto 22px;"></p>
-        <div style="display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(120,150,210,.18);border-radius:30px;padding:9px 18px;margin-bottom:28px;background:rgba(7,11,22,.5);">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#7c8aa6;">RECOMMENDED MATURITY TARGET</span>
-          <span id="result-level" style="font-family:'Sora',sans-serif;font-weight:700;color:var(--accent);font-size:14px;"></span>
+
+        <div class="row-2" style="gap:36px;align-items:start;">
+          <div>
+            <p class="sublabel">Where your risk sits</p>
+            <div id="result-breakdown"></div>
+          </div>
+          <div id="result-recs"></div>
         </div>
 
-        <div style="text-align:left;max-width:520px;margin:0 auto 24px;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--dim);margin-bottom:16px;">WHERE YOUR RISK SITS</div>
-          <div id="result-breakdown"></div>
-        </div>
-
-        <div id="result-recs" style="text-align:left;max-width:520px;margin:0 auto 22px;"></div>
-
-        <div style="max-width:520px;margin:0 auto 20px;border:1px solid rgba(34,211,238,.22);border-radius:14px;background:rgba(34,211,238,.05);padding:16px 18px;text-align:left;">
-          <div style="font-weight:600;font-size:14.5px;color:#fff;margin-bottom:4px;">Want the full picture?</div>
-          <p style="margin:0;font-size:13px;line-height:1.55;color:var(--muted);">Download a shareable PDF for your team or board, then book a free 30-minute consultation to walk through your priorities.</p>
-        </div>
-
-        <div style="display:flex;gap:13px;justify-content:center;flex-wrap:wrap;">
-          <button id="result-book" class="btn-primary" style="font-size:15px;padding:15px 26px;box-shadow:0 10px 30px rgba(34,211,238,.28);">Book your free consultation</button>
-          <button id="result-pdf" class="btn-ghost" style="font-size:15px;padding:15px 24px;">Download PDF report</button>
-          <button id="risk-reset" class="btn-ghost" style="font-size:15px;padding:15px 24px;">Recalculate</button>
+        <div style="margin-top:32px;padding-top:26px;border-top:1px solid var(--rule);">
+          <p class="body" style="margin-bottom:20px;"><strong style="color:var(--ink);font-weight:600;">Want the full picture?</strong> Download a shareable PDF for your team or board, then book a free 30-minute consultation to walk through your priorities.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+            <button id="result-book" class="btn">Book your free consultation</button>
+            <button id="result-pdf" class="btn outline">Download PDF report</button>
+            <button id="risk-reset" class="link" style="margin-left:8px;">Start again</button>
+          </div>
         </div>
       </div>
     </section>
@@ -647,80 +755,63 @@
 
   <!-- ============================ CONTACT ============================ -->
   <div class="page" data-page="contact">
-    <section id="contact-form-wrap" style="max-width:1100px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(18px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,4vw,52px);align-items:start;">
+    <section id="contact-form-wrap" class="wrap split" style="padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px);">
       <div>
-        <div class="eyebrow">CONTACT</div>
-        <h1 style="font-weight:700;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-1px;margin:0 0 18px;color:#fff;">Start securing your business today</h1>
-        <p style="font-size:16.5px;line-height:1.65;color:var(--muted);margin:0 0 30px;">Tell us a little about your organization. We&rsquo;ll get back to you within one business day with clear next steps and a straight answer on where to start.</p>
-        <div style="display:flex;flex-direction:column;gap:16px;">
-          <a href="mailto:info@sequorasecurity.com" style="display:flex;align-items:center;gap:13px;text-decoration:none;">
-            <span style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.26);flex:none;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2" stroke="var(--accent)" stroke-width="1.4"/><path d="M3 5l6 4 6-4" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/></svg></span>
-            <span><span style="display:block;font-size:11px;color:#7c8aa6;font-family:'JetBrains Mono',monospace;letter-spacing:1px;">EMAIL</span><span style="font-size:15px;color:var(--ink);font-weight:600;">info@sequorasecurity.com</span></span>
-          </a>
-          <a href="tel:+18686860404" style="display:flex;align-items:center;gap:13px;text-decoration:none;">
-            <span style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.26);flex:none;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 3h3l1.5 4-2 1.5a9 9 0 004 4l1.5-2 4 1.5v3a1 1 0 01-1 1A12 12 0 013 4a1 1 0 011-1z" stroke="var(--accent)" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
-            <span><span style="display:block;font-size:11px;color:#7c8aa6;font-family:'JetBrains Mono',monospace;letter-spacing:1px;">PHONE</span><span style="font-size:15px;color:var(--ink);font-weight:600;">+1 (868) 686-0404</span></span>
-          </a>
-          <a href="https://wa.me/18686860404" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:13px;text-decoration:none;">
-            <span style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.26);flex:none;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2.5A6.5 6.5 0 003.3 12.4L2.5 15.5l3.2-.8A6.5 6.5 0 109 2.5z" stroke="var(--accent)" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.3 6.8c.2-.5.4-.5.6-.5h.4c.15 0 .3 0 .45.35.15.35.5 1.2.55 1.3.05.1.08.2 0 .35-.08.15-.12.25-.25.4-.12.15-.25.25-.1.5.5.85 1 1.35 1.85 1.85.25.15.35.1.5-.05.15-.15.6-.7.75-.95.15-.25.3-.2.5-.12.2.08 1.25.6 1.45.7.2.1.35.15.4.25.05.1.05.55-.15 1.05-.2.5-1.2 1-1.65 1.05-.4.05-.9.05-1.45-.1-.35-.1-.8-.25-1.35-.5-2.4-1-3.9-3.4-4-3.55-.1-.15-.85-1.1-.85-2.1 0-1 .5-1.5.7-1.7z" fill="var(--accent)"/></svg></span>
-            <span><span style="display:block;font-size:11px;color:#7c8aa6;font-family:'JetBrains Mono',monospace;letter-spacing:1px;">WHATSAPP</span><span style="font-size:15px;color:var(--ink);font-weight:600;">Chat with us directly</span></span>
-          </a>
-          <div style="display:flex;align-items:center;gap:13px;">
-            <span style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.26);flex:none;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 16s5.5-4.5 5.5-9A5.5 5.5 0 003.5 7c0 4.5 5.5 9 5.5 9z" stroke="var(--accent)" stroke-width="1.3" stroke-linejoin="round"/><circle cx="9" cy="7" r="1.8" stroke="var(--accent)" stroke-width="1.3"/></svg></span>
-            <span><span style="display:block;font-size:11px;color:#7c8aa6;font-family:'JetBrains Mono',monospace;letter-spacing:1px;">LOCATION</span><span style="font-size:15px;color:var(--ink);font-weight:600;">Port of Spain, Trinidad &amp; Tobago</span></span>
-          </div>
-          <div style="display:flex;align-items:center;gap:13px;">
-            <span style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.26);flex:none;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.5" stroke="var(--accent)" stroke-width="1.3"/><path d="M9 5.5V9l2.8 1.6" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span><span style="display:block;font-size:11px;color:#7c8aa6;font-family:'JetBrains Mono',monospace;letter-spacing:1px;">HOURS</span><span style="font-size:15px;color:var(--ink);font-weight:600;">Monday to Friday, 8:30am to 5pm AST</span></span>
-          </div>
+        <p class="label">Contact</p>
+        <h1 style="margin-bottom:22px;font-size:clamp(38px,4.6vw,58px);">Start securing your business today</h1>
+        <p class="lede">Tell us a little about your organisation. We&rsquo;ll reply within one business day with clear next steps and a straight answer on where to start.</p>
+        <div class="contact-list">
+          <a href="mailto:info@sequorasecurity.com"><span class="k">Email</span><span class="v">info@sequorasecurity.com</span></a>
+          <a href="tel:+18686860404"><span class="k">Phone</span><span class="v">+1 (868) 686-0404</span></a>
+          <a href="https://wa.me/18686860404" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="v">Chat with us directly</span></a>
+          <div><span class="k">Office</span><span class="v">Port of Spain, Trinidad &amp; Tobago</span></div>
+          <div><span class="k">Hours</span><span class="v">Monday to Friday, 8:30am to 5pm AST</span></div>
         </div>
       </div>
-      <form id="contact-form" style="border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,rgba(13,19,34,.85),rgba(8,12,22,.8));padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:18px;">
+      <form id="contact-form" class="panel" style="display:flex;flex-direction:column;gap:20px;">
         <div class="hp-field" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;"><label>Leave this empty<input type="text" name="_honey" class="hp-input" tabindex="-1" autocomplete="off"/></label></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;">
-          <div><label for="cf-name" style="display:block;font-size:12px;color:var(--dim);margin-bottom:7px;font-weight:600;">Name</label><input id="cf-name" maxlength="100" class="field" required/></div>
-          <div><label for="cf-company" style="display:block;font-size:12px;color:var(--dim);margin-bottom:7px;font-weight:600;">Company</label><input id="cf-company" maxlength="120" class="field"/></div>
+        <div class="row-2">
+          <div><label for="cf-name" class="fl">Name</label><input id="cf-name" maxlength="100" class="field" autocomplete="name" required/></div>
+          <div><label for="cf-company" class="fl">Company</label><input id="cf-company" maxlength="120" class="field" autocomplete="organization"/></div>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;">
-          <div><label for="cf-email" style="display:block;font-size:12px;color:var(--dim);margin-bottom:7px;font-weight:600;">Email</label><input id="cf-email" maxlength="254" type="email" class="field" required/></div>
-          <div><label for="cf-phone" style="display:block;font-size:12px;color:var(--dim);margin-bottom:7px;font-weight:600;">Phone</label><input id="cf-phone" maxlength="30" class="field"/></div>
+        <div class="row-2">
+          <div><label for="cf-email" class="fl">Email</label><input id="cf-email" maxlength="254" type="email" class="field" autocomplete="email" required/></div>
+          <div><label for="cf-phone" class="fl">Phone <small>(optional)</small></label><input id="cf-phone" maxlength="30" type="tel" class="field" autocomplete="tel"/></div>
         </div>
         <div>
-          <label for="cf-service" style="display:block;font-size:12px;color:var(--dim);margin-bottom:7px;font-weight:600;">Service interested in</label>
+          <label for="cf-service" class="fl">Service interested in</label>
           <select id="cf-service" class="field"></select>
         </div>
         <div>
-          <label for="cf-message" style="display:block;font-size:12px;color:var(--dim);margin-bottom:7px;font-weight:600;">Message</label>
-          <textarea id="cf-message" maxlength="4000" class="field" rows="4" placeholder="What would you like to secure?"></textarea>
+          <label for="cf-message" class="fl">Message</label>
+          <textarea id="cf-message" maxlength="4000" class="field" rows="5" placeholder="What would you like to secure?"></textarea>
         </div>
-        <div id="contact-error" role="alert" tabindex="-1" style="display:none;border:1px solid rgba(251,93,107,.45);border-radius:12px;background:rgba(251,93,107,.08);padding:14px 16px;font-size:14px;line-height:1.55;color:#f3c7cc;">
+        <div id="contact-error" role="alert" tabindex="-1" style="display:none;border-left:3px solid var(--signal);background:#fbeee8;padding:14px 16px;font-size:14.5px;line-height:1.55;color:#5a2410;">
           <span id="contact-error-msg">Your message could not be sent.</span>
-          <span style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px;">
-            <a href="mailto:info@sequorasecurity.com" style="color:#fff;font-weight:600;">Email info@sequorasecurity.com</a>
-            <a href="https://wa.me/18686860404" target="_blank" rel="noopener" style="color:#fff;font-weight:600;">WhatsApp us</a>
-            <a href="tel:+18686860404" style="color:#fff;font-weight:600;">Call +1 (868) 686-0404</a>
+          <span style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px;">
+            <a href="mailto:info@sequorasecurity.com" style="font-weight:600;">Email info@sequorasecurity.com</a>
+            <a href="https://wa.me/18686860404" target="_blank" rel="noopener" style="font-weight:600;">WhatsApp us</a>
+            <a href="tel:+18686860404" style="font-weight:600;">Call +1 (868) 686-0404</a>
           </span>
         </div>
-        <button type="submit" class="btn-primary" style="font-size:16px;padding:16px;border-radius:12px;box-shadow:0 12px 36px rgba(34,211,238,.28);">Start securing your business today</button>
+        <button type="submit" class="btn" style="padding:16px;font-size:16px;">Send message</button>
         <p class="form-note">We use your details only to reply to you. See our <button type="button" data-go="privacy">privacy policy</button>.</p>
       </form>
     </section>
 
-    <section id="contact-sent-wrap" style="display:none;max-width:620px;margin:0 auto;padding:clamp(60px,8vw,120px) clamp(18px,4vw,40px);text-align:center;">
-      <div class="sq-rise" style="width:78px;height:78px;border-radius:22px;margin:0 auto 26px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 16px 44px rgba(34,211,238,.35);">
-        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true"><path d="M10 19.5l6 6L28 13" stroke="#04121b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <h1 style="font-weight:700;font-size:clamp(28px,3.6vw,40px);margin:0 0 14px;color:#fff;letter-spacing:-.6px;">Message received</h1>
-      <p style="font-size:17px;line-height:1.65;color:var(--muted);margin:0 0 30px;">Thank you for reaching out to Sequora. A security specialist will respond within one business day to start securing your business.</p>
-      <button data-go="home" class="btn-ghost" style="font-size:15px;padding:14px 28px;">Back to home</button>
+    <section id="contact-sent-wrap" class="wrap" style="display:none;max-width:720px;padding-top:clamp(72px,10vw,140px);padding-bottom:clamp(72px,10vw,140px);">
+      <p class="label">Message sent</p>
+      <h1 style="margin-bottom:20px;">Thank you. We&rsquo;ll be in touch.</h1>
+      <p class="lede" style="margin-bottom:34px;">Your message has reached Sequora. You&rsquo;ll hear back within one business day with next steps.</p>
+      <button data-go="home" class="btn outline">Back to home</button>
     </section>
   </div>
 
   <!-- ============================ PRIVACY ============================ -->
   <div class="page" data-page="privacy">
-    <section class="legal" style="max-width:820px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(18px,4vw,40px) clamp(48px,6vw,80px);">
-      <div class="eyebrow">PRIVACY POLICY</div>
-      <h1 style="font-weight:700;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-1px;margin:0 0 14px;color:#fff;">How we handle your information</h1>
+    <section class="wrap legal" style="max-width:800px;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px);">
+      <p class="label">Privacy policy</p>
+      <h1 style="margin-bottom:16px;font-size:clamp(38px,4.6vw,56px);">How we handle your information</h1>
       <p class="legal-meta">Effective 18 December 2026</p>
 
       <p>Sequora Security Solutions (&ldquo;Sequora&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is a cybersecurity consultancy based in Port of Spain, Trinidad and Tobago. This policy explains what personal information we collect through www.sequorasecurity.com, why we collect it, who we share it with, and the choices you have. We handle personal information in line with the general privacy principles of the Trinidad and Tobago Data Protection Act, 2011.</p>
@@ -795,39 +886,34 @@
 
   </main>
 
-  <!-- FOOTER -->
-  <footer style="position:relative;z-index:1;border-top:1px solid rgba(120,150,210,.12);background:rgba(6,9,18,.6);margin-top:20px;">
-    <div style="max-width:var(--maxw);margin:0 auto;padding:46px clamp(18px,4vw,40px) 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:34px;">
-      <div style="max-width:300px;">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
-          <svg width="26" height="26" viewBox="0 0 34 34" fill="none" aria-hidden="true"><polygon points="17,2 31,8 31,17 17,32 3,17 3,8" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="17" cy="16" r="3" fill="var(--accent)"/></svg>
-          <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:#fff;">SEQUORA</span>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <svg width="26" height="26" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M17 3l12 5v8.5c0 7.4-5.2 12.6-12 14.5C10.2 29.1 5 23.9 5 16.5V8l12-5z" fill="#7fc6b4"/><path d="M12 17.2l3.4 3.3 6.8-7" stroke="var(--night)" stroke-width="2" stroke-linecap="square"/></svg>
+            <span style="font-family:var(--serif);font-size:22px;color:#fff;">Sequora</span>
+          </div>
+          <p style="font-size:14.5px;line-height:1.6;max-width:300px;">Independent cybersecurity consultancy for Trinidad &amp; Tobago and the wider Caribbean.</p>
         </div>
-        <p style="margin:0;color:#7c8aa6;font-size:13.5px;line-height:1.6;">Enterprise security, simplified for growing businesses across Trinidad &amp; the Caribbean.</p>
+        <div><h4>Navigate</h4><div id="footer-nav"></div></div>
+        <div><h4>Services</h4><div id="footer-services"></div></div>
+        <div>
+          <h4>Contact</h4>
+          <a href="mailto:info@sequorasecurity.com" class="footer-link">info@sequorasecurity.com</a>
+          <a href="tel:+18686860404" class="footer-link">+1 (868) 686-0404</a>
+          <a href="https://wa.me/18686860404" target="_blank" rel="noopener" class="footer-link">WhatsApp</a>
+          <span class="footer-link" style="cursor:default;">Port of Spain, Trinidad &amp; Tobago</span>
+        </div>
       </div>
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#5d6b88;margin-bottom:14px;">NAVIGATE</div>
-        <div id="footer-nav"></div>
+      <div class="base">
+        <span>&copy; 2026 Sequora Security Solutions</span>
+        <a href="#privacy" data-go="privacy">Privacy policy</a>
       </div>
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#5d6b88;margin-bottom:14px;">SERVICES</div>
-        <div id="footer-services"></div>
-      </div>
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#5d6b88;margin-bottom:14px;">CONTACT</div>
-        <a href="mailto:info@sequorasecurity.com" class="footer-link">info@sequorasecurity.com</a>
-        <a href="tel:+18686860404" class="footer-link">+1 (868) 686-0404</a>
-        <a href="https://wa.me/18686860404" target="_blank" rel="noopener" class="footer-link">WhatsApp</a>
-        <span style="display:block;color:#7c8aa6;font-size:13.5px;padding:5px 0;">Port of Spain, Trinidad &amp; Tobago</span>
-      </div>
-    </div>
-    <div style="max-width:var(--maxw);margin:0 auto;padding:18px clamp(18px,4vw,40px);border-top:1px solid rgba(120,150,210,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5d6b88;">© 2026 SEQUORA SECURITY SOLUTIONS</span>
-      <span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;"><a href="#privacy" data-go="privacy" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b97ad;">PRIVACY POLICY</a><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5d6b88;">ENTERPRISE SECURITY. SIMPLIFIED.</span></span>
     </div>
   </footer>
 </div>
 
 <script src="js/main.js"></script>
 </body>
-</html
+</html>
