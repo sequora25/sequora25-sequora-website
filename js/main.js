@@ -464,7 +464,7 @@
     det:{t:'Put monitoring and an incident response plan in place before you need them.',s:'Cybersecurity Monitoring'},
     ppl:{t:'Run security awareness training, since your team is the first line of defence.',s:'Cybersecurity Program Development'},
   };
-  const catColor=(v)=> v>=70?'#b42318':v>=50?'#c2560c':v>=30?'#9a7400':'#1f7a4d';
+  const catColor=(v)=> v>=70?'#ff6b5e':v>=50?'#ffa057':v>=30?'#f2cc60':'#6ff0c3';
   const catWord =(v)=> v>=70?'Critical':v>=50?'High':v>=30?'Moderate':'Low';
 
   function computeRisk(e){
@@ -487,10 +487,10 @@
     s=Math.max(8,Math.min(97,Math.round(s)));
 
     let tier,color,level,msg;
-    if(s>=70){ tier='Critical risk'; color='#b42318'; level='Level 1 → 2'; msg='Your profile shows significant unmanaged risk. Foundational controls and a structured security program should be prioritized immediately.'; }
-    else if(s>=50){ tier='High risk'; color='#c2560c'; level='Level 2 → 3'; msg='Several gaps are likely leaving critical systems exposed. A targeted assessment will surface the highest impact fixes first.'; }
-    else if(s>=30){ tier='Moderate risk'; color='#9a7400'; level='Level 3 → 4'; msg='You have some protections in place, but maturing detection and response will meaningfully reduce your exposure.'; }
-    else { tier='Low risk'; color='#1f7a4d'; level='Level 4 → 5'; msg='Your fundamentals look solid. Focus now shifts to optimization, monitoring depth, and continuous improvement.'; }
+    if(s>=70){ tier='Critical risk'; color='#ff6b5e'; level='Level 1 → 2'; msg='Your profile shows significant unmanaged risk. Foundational controls and a structured security program should be prioritized immediately.'; }
+    else if(s>=50){ tier='High risk'; color='#ffa057'; level='Level 2 → 3'; msg='Several gaps are likely leaving critical systems exposed. A targeted assessment will surface the highest impact fixes first.'; }
+    else if(s>=30){ tier='Moderate risk'; color='#f2cc60'; level='Level 3 → 4'; msg='You have some protections in place, but maturing detection and response will meaningfully reduce your exposure.'; }
+    else { tier='Low risk'; color='#6ff0c3'; level='Level 4 → 5'; msg='Your fundamentals look solid. Focus now shifts to optimization, monitoring depth, and continuous improvement.'; }
 
     state.result={score:s,cats:cats,company:($('#rf-company').value||'').trim(),industry:industry,employees:employees,tier:tier,color:color,level:level,msg:msg,challenges:state.challenges.slice()};
     sendAssessmentEmail(state.result);
@@ -694,8 +694,189 @@
     FOOTER_SERVICES.forEach(s=>{ const b=el('button',{class:'footer-link'}, esc(s)); b.addEventListener('click',()=>go('services')); fs.appendChild(b); });
   }
 
-  function manageCanvas(){}
-  function setupSocGlow(){}
+  // ---------------------------------------------------------------
+  // Hero 3D scene: a lattice core inside three orbit rings (people,
+  // process, technology) on the x, y and z axes. Plain canvas 2D with
+  // a small perspective projection, no libraries.
+  // ---------------------------------------------------------------
+  const scene = { raf:null, running:false, ready:false, visible:true, draw:null };
+
+  function setupHero3D(){
+    const stage = $('#hero-3d'), cv = $('#sq-scene');
+    if(!stage || !cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    const MINT = '111,240,195', INK = '234,242,239', DIM = '127,141,137';
+    let W=0, H=0, dpr=1, S=1;
+
+    // Geometry -------------------------------------------------------
+    const shell = [];                       // fibonacci sphere of points
+    const N = 150, GA = Math.PI*(3-Math.sqrt(5));
+    for(let i=0;i<N;i++){
+      const y = 1 - (i/(N-1))*2, r = Math.sqrt(1-y*y), th = GA*i;
+      shell.push([Math.cos(th)*r*0.92, y*0.92, Math.sin(th)*r*0.92]);
+    }
+    const t = (1+Math.sqrt(5))/2, ico = [[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]]
+      .map(v=>{ const l=Math.hypot(v[0],v[1],v[2]); return [v[0]/l*0.46, v[1]/l*0.46, v[2]/l*0.46]; });
+    const icoEdges = [];
+    for(let i=0;i<12;i++) for(let j=i+1;j<12;j++){
+      const d=Math.hypot(ico[i][0]-ico[j][0],ico[i][1]-ico[j][1],ico[i][2]-ico[j][2]);
+      if(d<0.5) icoEdges.push([i,j]);
+    }
+    // Rings: radius, plane basis vectors, label, packet count, speed
+    const rings = [
+      {r:1.34, u:[1,0,0], v:[0,1,0], label:'Technology', n:3, sp: 0.32},
+      {r:1.46, u:[0,1,0], v:[0,0,1], label:'Process',    n:2, sp:-0.26},
+      {r:1.58, u:[0,0,1], v:[1,0,0], label:'People',     n:3, sp: 0.21},
+    ];
+    const AX = 2.05;
+
+    // View state -----------------------------------------------------
+    let rotY = -0.6, rotX = 0.42, velY = 0.0022, velX = 0;
+    let targetTiltX = 0, targetTiltY = 0, tiltX = 0, tiltY = 0;
+    let dragging = false, lastX = 0, lastY = 0, time = 0, lastTs = 0;
+
+    function resize(){
+      const r = stage.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio||1, 2);
+      W = r.width; H = r.height; if(!W||!H) return;
+      cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      S = Math.min(W,H)*0.255;
+    }
+
+    // Rotate then project. Returns [sx, sy, depth(0 back..1 front), scale]
+    function P(p){
+      const ay = rotY + tiltY, ax = rotX + tiltX;
+      const cy=Math.cos(ay), sy=Math.sin(ay), cx=Math.cos(ax), sx=Math.sin(ax);
+      let x = p[0]*cy - p[2]*sy, z = p[0]*sy + p[2]*cy, y = p[1];
+      const y2 = y*cx - z*sx, z2 = y*sx + z*cx;
+      const cam = 5.2, k = cam/(cam + z2);
+      return [W/2 + x*k*S, H/2 - y2*k*S, Math.max(0,Math.min(1,(1.9 - z2)/3.8)), k];
+    }
+    const ringPoint = (rg, a)=> [rg.r*(Math.cos(a)*rg.u[0]+Math.sin(a)*rg.v[0]), rg.r*(Math.cos(a)*rg.u[1]+Math.sin(a)*rg.v[1]), rg.r*(Math.cos(a)*rg.u[2]+Math.sin(a)*rg.v[2])];
+
+    function line(a,b,alpha,col,w){
+      ctx.strokeStyle = 'rgba('+col+','+alpha.toFixed(3)+')'; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+    }
+    function dot(p,r,alpha,col){
+      ctx.fillStyle = 'rgba('+col+','+alpha.toFixed(3)+')';
+      ctx.beginPath(); ctx.arc(p[0],p[1],r,0,6.2832); ctx.fill();
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      ctx.font = '500 11px "Geist Mono", ui-monospace, monospace';
+
+      // Axes with ticks and a marker travelling along each
+      const axes = [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']];
+      axes.forEach((a,i)=>{
+        const A = P([-a[0]*AX,-a[1]*AX,-a[2]*AX]), B = P([a[0]*AX,a[1]*AX,a[2]*AX]);
+        const segs = 24;
+        for(let s=0;s<segs;s++){
+          if(s%2) continue;                               // dashed
+          const f0=s/segs, f1=(s+1)/segs;
+          const p0=P([a[0]*AX*(2*f0-1),a[1]*AX*(2*f0-1),a[2]*AX*(2*f0-1)]);
+          const p1=P([a[0]*AX*(2*f1-1),a[1]*AX*(2*f1-1),a[2]*AX*(2*f1-1)]);
+          line(p0,p1,0.10+0.22*p0[2],DIM,1);
+        }
+        ctx.fillStyle = 'rgba('+DIM+','+(0.35+0.5*B[2]).toFixed(3)+')';
+        ctx.fillText(a[3], B[0]+6, B[1]+4);
+        const m = Math.sin(time*0.55 + i*2.1)*AX*0.92;
+        const M = P([a[0]*m,a[1]*m,a[2]*m]);
+        dot(M, 2.2*M[3], 0.55+0.45*M[2], MINT);
+      });
+
+      // Rings: back halves first, core, then front halves
+      const ringSegs = 120, drawRing = (rg, front)=>{
+        for(let s=0;s<ringSegs;s++){
+          const p0=P(ringPoint(rg, s/ringSegs*6.2832)), p1=P(ringPoint(rg, (s+1)/ringSegs*6.2832));
+          if((p0[2]>0.5)!==front) continue;
+          line(p0,p1,0.12+0.38*p0[2],INK,1);
+        }
+      };
+      rings.forEach(rg=>drawRing(rg,false));
+
+      // Core: shell points, icosahedron, centre
+      for(const v of shell){ const p=P(v); dot(p, 1.25*p[3], 0.10+0.55*p[2]*p[2], MINT); }
+      const ip = ico.map(P);
+      icoEdges.forEach(e=> line(ip[e[0]], ip[e[1]], 0.18+0.5*(ip[e[0]][2]+ip[e[1]][2])/2, MINT, 1));
+      ip.forEach(p=> dot(p, 1.8*p[3], 0.4+0.6*p[2], MINT));
+      const c=P([0,0,0]);
+      const g=ctx.createRadialGradient(c[0],c[1],0,c[0],c[1],S*0.55);
+      g.addColorStop(0,'rgba('+MINT+',.16)'); g.addColorStop(1,'rgba('+MINT+',0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(c[0],c[1],S*0.55,0,6.2832); ctx.fill();
+      dot(c,3,0.95,MINT);
+
+      rings.forEach(rg=>drawRing(rg,true));
+
+      // Packets with short trails, and ring labels
+      rings.forEach((rg,ri)=>{
+        for(let k=0;k<rg.n;k++){
+          const a0 = time*rg.sp + k*(6.2832/rg.n) + ri;
+          for(let tr=7;tr>=0;tr--){
+            const p=P(ringPoint(rg, a0 - tr*0.035*Math.sign(rg.sp)));
+            dot(p, (tr?1.6:2.8)*p[3], (tr? 0.06*(8-tr) : 1)*(0.35+0.65*p[2]), MINT);
+          }
+        }
+        const L=P(ringPoint(rg, 0.62+ri*1.9));
+        ctx.fillStyle='rgba('+INK+','+(0.22+0.6*L[2]).toFixed(3)+')';
+        ctx.fillText(rg.label, L[0]+8, L[1]-6);
+        dot(L,1.6,0.3+0.6*L[2],INK);
+      });
+    }
+    scene.draw = draw;
+
+    function frame(ts){
+      if(!scene.running){ scene.raf=null; return; }
+      const dt = lastTs ? Math.min(50, ts-lastTs) : 16; lastTs = ts;
+      time += dt/1000;
+      if(!dragging){
+        velY += (0.0022 - velY)*0.02; velX *= 0.95;
+        rotX += (0.42 - rotX)*0.01;
+      }
+      rotY += velY*(dt/16); rotX += velX*(dt/16);
+      tiltX += (targetTiltX - tiltX)*0.05; tiltY += (targetTiltY - tiltY)*0.05;
+      draw();
+      scene.raf = requestAnimationFrame(frame);
+    }
+
+    // Interaction ------------------------------------------------------
+    stage.addEventListener('pointerdown', e=>{ dragging=true; lastX=e.clientX; lastY=e.clientY; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointerup', e=>{ dragging=false; try{stage.releasePointerCapture(e.pointerId);}catch(_){} });
+    stage.addEventListener('pointercancel', ()=>{ dragging=false; });
+    stage.addEventListener('pointermove', e=>{
+      const r = stage.getBoundingClientRect();
+      if(dragging){
+        velY = (e.clientX-lastX)*0.006; velX = (e.clientY-lastY)*0.004;
+        rotY += velY; rotX = Math.max(-1.2, Math.min(1.2, rotX + velX));
+        lastX=e.clientX; lastY=e.clientY;
+        if(reduceMotion) draw();
+      } else {
+        targetTiltY = ((e.clientX-r.left)/r.width - 0.5)*0.35;
+        targetTiltX = ((e.clientY-r.top)/r.height - 0.5)*0.25;
+      }
+    });
+    stage.addEventListener('pointerleave', ()=>{ targetTiltX=0; targetTiltY=0; });
+
+    new ResizeObserver(()=>{ resize(); draw(); }).observe(stage);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(es=>{ scene.visible = es[0].isIntersecting; manageCanvas(); }).observe(stage);
+    }
+    document.addEventListener('visibilitychange', manageCanvas);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>draw());
+    resize(); draw();
+    scene.frame = frame; scene.ready = true;
+  }
+
+  function manageCanvas(){
+    if(!scene.ready) return;
+    const shouldRun = state.page==='home' && scene.visible && !document.hidden && !reduceMotion;
+    if(shouldRun && !scene.running){ scene.running = true; scene.raf = requestAnimationFrame(scene.frame); }
+    else if(!shouldRun && scene.running){ scene.running = false; if(scene.raf) cancelAnimationFrame(scene.raf); scene.raf = null; }
+    if(state.page==='home' && scene.draw) scene.draw();
+  }
+  function setupSocGlow(){ setupHero3D(); }
 
   function setupScrollProgress(){
     const bar=$('#scroll-prog'); if(!bar) return;
