@@ -441,6 +441,67 @@
     .stat{padding-right:12px;}
     .stat + .stat{padding-left:12px;}
   }
+  /* ---------- Motion polish ----------
+     Short, purposeful motion: strong ease-out curves, transform/opacity only,
+     press feedback on everything clickable, hover effects only on real pointers. */
+  :root{
+    --ease-out:cubic-bezier(.23,1,.32,1);
+    --ease-in-out:cubic-bezier(.77,0,.175,1);
+  }
+
+  /* Hero entrance: one staggered fade-up on first load */
+  .hero > div:first-child > *{animation:sq-rise-in 700ms var(--ease-out) both;}
+  .hero > div:first-child > :nth-child(1){animation-delay:40ms;}
+  .hero > div:first-child > :nth-child(2){animation-delay:100ms;}
+  .hero > div:first-child > :nth-child(3){animation-delay:160ms;}
+  .hero > div:first-child > :nth-child(4){animation-delay:220ms;}
+  .hero > div:first-child > :nth-child(5){animation-delay:280ms;}
+  .hero-3d{animation:sq-fade-in 1000ms var(--ease-out) 200ms both;}
+  @keyframes sq-rise-in{from{opacity:0;transform:translateY(10px);filter:blur(4px);}to{opacity:1;transform:none;filter:blur(0);}}
+  @keyframes sq-fade-in{from{opacity:0;transform:scale(.97);}to{opacity:1;transform:none;}}
+
+  /* Page switches fade in instead of popping */
+  .page.is-active{animation:sq-page-in 260ms var(--ease-out);}
+  @keyframes sq-page-in{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  /* Scroll reveal: shorter distance and duration */
+  .reveal{transform:translateY(12px);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out);}
+
+  /* Buttons: quick transitions and a tactile press */
+  .btn{transition:transform 160ms var(--ease-out),box-shadow 200ms var(--ease-out),background-color 200ms var(--ease-out),border-color 200ms var(--ease-out);}
+  .btn:active{transform:scale(.97);box-shadow:none;}
+  .link{transition:color 160ms var(--ease-out),text-decoration-color 160ms var(--ease-out);}
+  .link .arr{transition:transform 200ms var(--ease-out);}
+  .link:active .arr{transform:translateX(5px);}
+  .faq-q,.check-box,.mat-card,#mobile-menu button,.nav-link{transition:transform 140ms var(--ease-out),color 160ms var(--ease-out),border-color 160ms var(--ease-out),background-color 160ms var(--ease-out);}
+  .faq-q:active,.check-box:active,.mat-card:active,#mobile-menu button:active{transform:scale(.985);}
+
+  /* Nav: active underline slides in */
+  .nav-link .underline{animation:sq-underline 300ms var(--ease-out);transform-origin:left;}
+  @keyframes sq-underline{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+  /* Cards: smaller lift, quicker response; no padding animation */
+  .item,.ind{transition:transform 200ms var(--ease-out),border-color 200ms var(--ease-out),box-shadow 200ms var(--ease-out);}
+  .item:hover,.ind:hover{transform:translateY(-2px);}
+  .svc-row:hover{padding-left:0;padding-right:0;}
+  .svc-row > *{transition:transform 220ms var(--ease-out);}
+  .svc-row:hover > *{transform:translateX(8px);}
+  .steps .step,.chips span{transition:transform 200ms var(--ease-out),border-color 200ms var(--ease-out);}
+
+  /* FAQ: answer slides with an in-out curve, icon turns quickly */
+  .faq-a{transition:max-height 320ms var(--ease-in-out);}
+  .faq-icon{transition:transform 200ms var(--ease-out);}
+
+  /* Mobile menu slides down instead of appearing */
+  #mobile-menu{animation:sq-menu-in 220ms var(--ease-out);transform-origin:top;}
+  @keyframes sq-menu-in{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+
+  /* Touch screens: no hover lifts that stick after a tap */
+  @media (hover:none){
+    .btn:hover,.item:hover,.ind:hover,.steps .step:hover,.chips span:hover{transform:none;}
+    .svc-row:hover > *{transform:none;}
+  }
+
   @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important;} .reveal{opacity:1;transform:none;} }
 </style>
 </head>

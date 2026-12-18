@@ -221,8 +221,11 @@
       entries.forEach(en=>{
         if(en.isIntersecting){
           const t=en.target;
-          t.style.transitionDelay=(d*70)+'ms'; d++;
+          // Stagger items revealed together, capped so long lists don't lag,
+          // then clear the delay so later hover effects respond instantly.
+          t.style.transitionDelay=(Math.min(d,6)*50)+'ms'; d++;
           t.classList.add('in');
+          t.addEventListener('transitionend', ()=>{ t.style.transitionDelay=''; }, {once:true});
           io.unobserve(t);
           if(t.id==='stats-band' || t.querySelector('#stats-band')) runStats();
         }
