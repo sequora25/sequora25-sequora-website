@@ -115,6 +115,7 @@ def layout(meta: dict, body: str, slug: str) -> str:
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/theme.css">
 <script src="assets/js/main.js" defer></script>
 {jsonld}
 </head>

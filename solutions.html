@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/theme.css">
 <script src="assets/js/main.js" defer></script>
 
 </head>
@@ -57,63 +58,48 @@
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Packages</p><h2>Pick the starting point that fits.</h2><p class="lead">Each package is a baseline. We adjust it after an assessment of your environment.</p></div>
+    <div class="section-head"><p class="eyebrow">Packages</p><h2>Pick the starting point <span class="hl">that fits.</span></h2><p class="lead">Each package is a baseline. We adjust it after assessing your environment.</p></div>
     <div class="grid g2">
-      <div class="card package reveal" id="healthcare-secure">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 6c-2.2 4.6-9.2 9-9.2 9Z"/><path d="M9 12h6M12 9v6"/></svg></span><h3>Sequora Healthcare Secure</h3>
-        <p class="for">Doctors' offices, clinics and dental practices</p>
-        <ul class="list-check"><li>Next-generation firewall with segmented clinical, admin and guest networks</li><li>Endpoint monitoring on every workstation</li><li>Encrypted, offline-capable backups of patient systems</li><li>Access control and MFA for email and practice software</li><li>Patient-data handling policy and staff training</li></ul>
-        <div class="arch"><b>Sample stack:</b> OPNsense · Wazuh agents · Suricata · encrypted backup appliance · Microsoft 365 / Google hardening</div>
+      <div class="card package reveal" id="clinic-secure">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 6c-2.2 4.6-9.2 9-9.2 9Z"/><path d="M9 12h6M12 9v6"/></svg></span><h3>Sequora Clinic Secure</h3>
+        <p class="for">Doctors, dentists and small medical practices</p>
+        <ul class="list-check"><li>Business firewall with separate clinical, admin and guest networks</li><li>Endpoint monitoring on every workstation</li><li>Encrypted backups of patient systems, with an offline copy</li><li>Access control and MFA for email and practice software</li><li>Patient-data handling policy and staff training</li></ul>
+        <div class="pkg-stack"><b>Sample stack:</b> OPNsense · Wazuh agents · Suricata · encrypted backup appliance · Microsoft 365 / Google hardening</div>
       </div>
-      <div class="card package reveal" id="sme-secure">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 11h-13L4 9Z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg></span><h3>Sequora SME Secure</h3>
-        <p class="for">Small and medium-sized businesses</p>
-        <ul class="list-check"><li>Firewall, VPN for remote staff and guest Wi-Fi separation</li><li>Quarterly vulnerability scanning with plain-language reports</li><li>Centralised security monitoring and alerting</li><li>Backup review and restore test</li><li>Phishing and payment-fraud awareness session</li></ul>
-        <div class="arch"><b>Sample stack:</b> OPNsense · WireGuard VPN · Greenbone · Wazuh · Zabbix</div>
+      <div class="card package reveal" id="professional-secure">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7ZM17 7l-3 7a3 3 0 0 0 6 0l-3-7Z"/></svg></span><h3>Sequora Professional Secure</h3>
+        <p class="for">Law firms, accountants and professional businesses</p>
+        <ul class="list-check"><li>Document protection: encryption, sharing controls and retention</li><li>Secure remote access with VPN and MFA</li><li>Email security and invoice-fraud protection (SPF, DKIM, DMARC)</li><li>Confidentiality policy and client-data handling procedures</li><li>Staff training on phishing and payment fraud</li></ul>
+        <div class="pkg-stack"><b>Sample stack:</b> OPNsense · WireGuard VPN · Wazuh · Microsoft 365 / Google hardening · email authentication</div>
       </div>
       <div class="card package reveal" id="finance-secure">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5M5 9v9M19 9v9M9.5 9v9M14.5 9v9M3 20h18"/></svg></span><h3>Sequora Finance Secure</h3>
-        <p class="for">Financial services, credit unions and accounting firms</p>
-        <ul class="list-check"><li>Risk assessment and regulatory alignment review</li><li>Audit logging with tamper-evident retention</li><li>Privileged access controls and MFA everywhere</li><li>Incident response plan aligned to Central Bank reporting timelines</li><li>Data protection controls and encryption</li></ul>
-        <div class="arch"><b>Sample stack:</b> Wazuh (SIEM + FIM) · OPNsense · Suricata · Greenbone · documented IR playbooks</div>
+        <p class="for">Credit unions and financial institutions</p>
+        <ul class="list-check"><li>Centralised security monitoring with tamper-evident audit logs</li><li>Governance: risk register, policies and security programme</li><li>Privileged access management and MFA everywhere</li><li>Incident response plan aligned to Central Bank reporting timelines</li><li>Audit readiness and regular vulnerability management</li></ul>
+        <div class="pkg-stack"><b>Sample stack:</b> Wazuh (SIEM + FIM) · OPNsense · Suricata · Greenbone · governance suite</div>
       </div>
-      <div class="card package reveal" id="enterprise-secure">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5M9 10h.01M15 10h.01"/></svg></span><h3>Sequora Enterprise Secure</h3>
-        <p class="for">Larger organisations and multi-site operations</p>
-        <ul class="list-check"><li>Security architecture review and segmentation design</li><li>Centralised monitoring across sites</li><li>Governance: policies, risk register, security programme</li><li>Vulnerability management lifecycle</li><li>Roadmap aligned to ISO 27001 / NIST CSF 2.0</li></ul>
-        <div class="arch"><b>Sample stack:</b> Wazuh cluster · Suricata sensors per site · Greenbone · Zabbix · governance suite</div>
+      <div class="card package reveal" id="business-secure">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 11h-13L4 9Z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg></span><h3>Sequora Business Secure</h3>
+        <p class="for">Retailers and small businesses</p>
+        <ul class="list-check"><li>Firewall and network separation for POS, office and guest Wi-Fi</li><li>Payment-system protection and secure remote access</li><li>Backups and business continuity for key systems</li><li>Quarterly vulnerability scanning with plain-language reports</li><li>Fraud and phishing awareness session</li></ul>
+        <div class="pkg-stack"><b>Sample stack:</b> OPNsense · Suricata · Greenbone · Wazuh · Zabbix</div>
       </div>
     </div>
+    <div class="card mt-2" id="enterprise-secure"><h3>Larger or multi-site organisation?</h3><p><strong>Sequora Enterprise Secure</strong> is a custom programme: architecture review, centralised monitoring across sites, governance and a roadmap aligned to ISO 27001 and NIST CSF 2.0. <a href="contact.html">Talk to us →</a></p></div>
   </div>
 </section>
 
-<section class="section alt">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Sample architecture</p>
-      <h2>What a typical small-office deployment looks like.</h2>
-      <p class="lead">Traffic passes through a firewall with intrusion detection. Networks are separated so a compromised guest device can't reach patient or finance systems. Every device reports to a central monitoring platform.</p>
-      <ul class="list-check"><li>Segmented networks: staff, servers, guest, IoT/CCTV</li><li>Intrusion detection on all inbound and outbound traffic</li><li>Central alerts to Sequora or your IT provider</li><li>Offline backup that ransomware can't reach</li></ul>
-    </div>
-    <div class="arch-diagram reveal" role="img" aria-label="Diagram: Internet connects to an OPNsense firewall with Suricata, which separates staff, server, guest and CCTV networks. All networks report to a Wazuh monitoring server, with an offline backup.">
-      <svg viewBox="0 0 440 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <g font-family="Geist Mono, monospace" font-size="11" text-anchor="middle">
-          <rect x="160" y="10" width="120" height="40" rx="9" fill="#0b1424" stroke="#26395a"/><text x="220" y="35" fill="#a3b2c8">INTERNET</text>
-          <path d="M220 50v34" stroke="#22d3ee" stroke-width="1.5"/>
-          <rect x="130" y="84" width="180" height="56" rx="11" fill="#0b1424" stroke="#22d3ee" stroke-width="1.5"/>
-          <text x="220" y="108" fill="#e8eef8">OPNsense firewall</text><text x="220" y="126" fill="#22d3ee">+ Suricata IDS/IPS</text>
-          <path d="M220 140v30M60 170h320M60 170v24M165 170v24M275 170v24M380 170v24" stroke="#26395a" stroke-width="1.5"/>
-          <rect x="15" y="194" width="90" height="44" rx="9" fill="#0d1729" stroke="#26395a"/><text x="60" y="220" fill="#e8eef8">STAFF</text>
-          <rect x="120" y="194" width="90" height="44" rx="9" fill="#0d1729" stroke="#26395a"/><text x="165" y="220" fill="#e8eef8">SERVERS</text>
-          <rect x="230" y="194" width="90" height="44" rx="9" fill="#0d1729" stroke="#26395a"/><text x="275" y="220" fill="#e8eef8">GUEST</text>
-          <rect x="335" y="194" width="90" height="44" rx="9" fill="#0d1729" stroke="#26395a"/><text x="380" y="220" fill="#e8eef8">CCTV / IoT</text>
-          <path d="M60 238v40h105M165 238v40M275 238v40H165M380 238v40H275" stroke="#22d3ee" stroke-opacity=".5" stroke-dasharray="3 5"/>
-          <rect x="95" y="290" width="140" height="50" rx="10" fill="#0b1424" stroke="#22d3ee" stroke-width="1.5"/>
-          <text x="165" y="312" fill="#e8eef8">Wazuh monitoring</text><text x="165" y="329" fill="#a3b2c8">alerts · logs · FIM</text>
-          <rect x="265" y="290" width="140" height="50" rx="10" fill="#0b1424" stroke="#34d399"/>
-          <text x="335" y="312" fill="#e8eef8">Offline backup</text><text x="335" y="329" fill="#a3b2c8">air-gapped copy</text>
-        </g>
-      </svg>
+<section class="section alt" id="architecture">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Interactive architecture</p><h2>How the layers <span class="hl">protect your business.</span></h2><p class="lead">Each tool does one job well, and together they form layered defence. Select a layer to see what it does and why it matters.</p></div>
+    <div class="arch">
+      <ul class="arch-list" role="tablist" aria-label="Security layers">
+        <li><button class="arch-btn" type="button" role="tab" id="tab-internet" aria-controls="panel-internet" aria-selected="false" data-layer="internet"><span class="n">01</span><span><b>Internet edge</b><small>Your connection to the outside world</small></span><span aria-hidden="true">→</span></button></li><li><button class="arch-btn" type="button" role="tab" id="tab-firewall" aria-controls="panel-firewall" aria-selected="true" data-layer="firewall"><span class="n">02</span><span><b>OPNsense firewall</b><small>Firewall · VPN · segmentation</small></span><span aria-hidden="true">→</span></button></li><li><button class="arch-btn" type="button" role="tab" id="tab-ids" aria-controls="panel-ids" aria-selected="false" data-layer="ids"><span class="n">03</span><span><b>Suricata IDS / IPS</b><small>Intrusion detection and prevention</small></span><span aria-hidden="true">→</span></button></li><li><button class="arch-btn" type="button" role="tab" id="tab-network" aria-controls="panel-network" aria-selected="false" data-layer="network"><span class="n">04</span><span><b>Segmented networks</b><small>Staff · servers · guests · CCTV / IoT</small></span><span aria-hidden="true">→</span></button></li><li><button class="arch-btn" type="button" role="tab" id="tab-endpoints" aria-controls="panel-endpoints" aria-selected="false" data-layer="endpoints"><span class="n">05</span><span><b>Wazuh endpoint agents</b><small>Workstations and servers</small></span><span aria-hidden="true">→</span></button></li><li><button class="arch-btn" type="button" role="tab" id="tab-siem" aria-controls="panel-siem" aria-selected="false" data-layer="siem"><span class="n">06</span><span><b>Wazuh SIEM + Zabbix</b><small>Central monitoring and alerting</small></span><span aria-hidden="true">→</span></button></li><li><button class="arch-btn" type="button" role="tab" id="tab-vuln" aria-controls="panel-vuln" aria-selected="false" data-layer="vuln"><span class="n">07</span><span><b>Greenbone scanning</b><small>Vulnerability management</small></span><span aria-hidden="true">→</span></button></li><li><button class="arch-btn" type="button" role="tab" id="tab-backup" aria-controls="panel-backup" aria-selected="false" data-layer="backup"><span class="n">08</span><span><b>Offline backups</b><small>Recovery and continuity</small></span><span aria-hidden="true">→</span></button></li>
+      </ul>
+      <div class="arch-view">
+        <div class="stack3d" aria-hidden="true"><div class="iso"><div class="slab s7" data-layer="internet">INTERNET</div><div class="slab s6 on" data-layer="firewall">OPNSENSE</div><div class="slab s5" data-layer="ids">IDS / IPS</div><div class="slab s4" data-layer="network">SEGMENTS</div><div class="slab s3" data-layer="endpoints">ENDPOINTS</div><div class="slab s2" data-layer="siem">SIEM</div><div class="slab s1" data-layer="vuln">SCANNING</div><div class="slab s0" data-layer="backup">BACKUPS</div></div></div>
+        <div class="card arch-panel" role="tabpanel" id="panel-internet" aria-labelledby="tab-internet" hidden><h3><span class="badge">Layer 01</span>Internet edge</h3><h4>What it does</h4><p>Everything arrives here: email, web traffic, remote staff, and attackers scanning for open doors.</p><h4>Why your business needs it</h4><p>Knowing exactly what is exposed is the first step. We document every way in and close the ones you don't need.</p></div><div class="card arch-panel" role="tabpanel" id="panel-firewall" aria-labelledby="tab-firewall"><h3><span class="badge">Layer 02</span>OPNsense firewall</h3><h4>What it does</h4><p>Controls which traffic may enter and leave, provides secure VPN access for remote staff, and separates your networks.</p><h4>Why your business needs it</h4><p>A consumer ISP router isn't built to protect a business. A properly configured firewall blocks most opportunistic attacks outright.</p></div><div class="card arch-panel" role="tabpanel" id="panel-ids" aria-labelledby="tab-ids" hidden><h3><span class="badge">Layer 03</span>Suricata IDS / IPS</h3><h4>What it does</h4><p>Inspects traffic for known attack patterns, malware callbacks and suspicious behaviour, and can block it in real time.</p><h4>Why your business needs it</h4><p>Attackers who get past the front door still have to communicate. Suricata spots and stops that traffic.</p></div><div class="card arch-panel" role="tabpanel" id="panel-network" aria-labelledby="tab-network" hidden><h3><span class="badge">Layer 04</span>Segmented networks</h3><h4>What it does</h4><p>Splits your network into zones so a compromised guest phone or camera can't reach patient, client or finance systems.</p><h4>Why your business needs it</h4><p>Segmentation limits the damage of any single breach. It's one of the most effective, lowest-cost controls there is.</p></div><div class="card arch-panel" role="tabpanel" id="panel-endpoints" aria-labelledby="tab-endpoints" hidden><h3><span class="badge">Layer 05</span>Wazuh endpoint agents</h3><h4>What it does</h4><p>Watches every computer for malware, unauthorised changes, risky configurations and missing patches.</p><h4>Why your business needs it</h4><p>Most attacks begin on a single laptop. Visibility on every device means problems are caught early.</p></div><div class="card arch-panel" role="tabpanel" id="panel-siem" aria-labelledby="tab-siem" hidden><h3><span class="badge">Layer 06</span>Wazuh SIEM + Zabbix</h3><h4>What it does</h4><p>Collects logs and alerts in one place, correlates events, and alerts us or your IT provider. Zabbix watches uptime and health.</p><h4>Why your business needs it</h4><p>You can't respond to what you can't see. Central monitoring turns months-long breaches into same-day alerts.</p></div><div class="card arch-panel" role="tabpanel" id="panel-vuln" aria-labelledby="tab-vuln" hidden><h3><span class="badge">Layer 07</span>Greenbone scanning</h3><h4>What it does</h4><p>Regularly scans your systems for known vulnerabilities and produces risk-ranked, plain-language reports.</p><h4>Why your business needs it</h4><p>Unpatched software is a leading cause of breaches. Scheduled scanning tells you what to fix first.</p></div><div class="card arch-panel" role="tabpanel" id="panel-backup" aria-labelledby="tab-backup" hidden><h3><span class="badge">Layer 08</span>Offline backups</h3><h4>What it does</h4><p>Encrypted, versioned backups, with at least one copy out of reach of ransomware, tested by real restores.</p><h4>Why your business needs it</h4><p>When everything else fails, backups decide whether you're back in hours or out of business.</p></div>
+      </div>
     </div>
   </div>
 </section>
