@@ -63,6 +63,8 @@
     initNav();
     initReveal();
     initHeroPause();
+    initEmblemTilt();
+    initArchitecture();
     initAssessment();
     initContact();
   });
@@ -100,11 +102,57 @@
 
   /* ---- Pause hero animation when off-screen ---------------------------- */
   function initHeroPause() {
-    var art = document.getElementById('hero-art');
+    var art = document.getElementById('emblem');
     if (!art || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (entries) {
       art.classList.toggle('paused', !entries[0].isIntersecting);
     }).observe(art);
+  }
+
+  /* ---- Hero emblem: subtle mouse-responsive depth (desktop, motion allowed) */
+  function initEmblemTilt() {
+    var em = document.getElementById('emblem');
+    if (!em || reduceMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var stage = em.querySelector('.emblem-stage'), raf = null, tx = 0, ty = 0;
+    document.addEventListener('mousemove', function (e) {
+      var r = em.getBoundingClientRect();
+      tx = ((e.clientX - (r.left + r.width / 2)) / window.innerWidth) * 24;   // degrees
+      ty = -((e.clientY - (r.top + r.height / 2)) / window.innerHeight) * 18;
+      if (!raf) raf = requestAnimationFrame(function () {
+        stage.style.setProperty('--rx', tx.toFixed(2) + 'deg');
+        stage.style.setProperty('--ry', ty.toFixed(2) + 'deg');
+        raf = null;
+      });
+    }, { passive: true });
+  }
+
+  /* ---- Interactive security architecture (tabs + 3D slab highlight) ----- */
+  function initArchitecture() {
+    var list = document.querySelector('.arch-list');
+    if (!list) return;
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var slabs = document.querySelectorAll('.slab');
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      slabs.forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-layer') === tab.getAttribute('data-layer')); });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('mouseenter', function () { if (window.matchMedia('(hover: hover)').matches) select(t); });
+      t.addEventListener('keydown', function (e) {
+        var k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
+        if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
+        if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+      });
+    });
   }
 
   /* ---- Preliminary self-assessment (runs entirely in the browser) ------ */
@@ -174,6 +222,11 @@
       document.getElementById('score-num').textContent = score;
       var sb = document.getElementById('score-bar');
       sb.className = 'bg-' + cls; sb.style.width = score + '%';
+      var needle = document.getElementById('needle');
+      if (needle) {
+        needle.style.transform = 'rotate(-90deg)';
+        requestAnimationFrame(function () { requestAnimationFrame(function () { needle.style.transform = 'rotate(' + (score * 1.8 - 90) + 'deg)'; }); });
+      }
       var lv = document.getElementById('score-level');
       lv.className = 'mb-0 lvl-' + cls; lv.textContent = level;
 

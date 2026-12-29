@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/theme.css">
 <script src="assets/js/main.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Sequora Security Solutions", "url": "https://www.sequorasecurity.com", "email": "info@sequorasecurity.com", "slogan": "Securing Tomorrow, Today!", "logo": "https://www.sequorasecurity.com/assets/img/logo-mark.svg", "image": "https://www.sequorasecurity.com/assets/img/og-image.png", "areaServed": ["Trinidad and Tobago", "Caribbean"], "telephone": "+18686860404", "address": {"@type": "PostalAddress", "addressLocality": "Port of Spain", "addressCountry": "TT"}, "founder": {"@type": "Person", "name": "Dwight Williams", "jobTitle": "Founder & Principal Consultant", "image": "https://www.sequorasecurity.com/assets/img/founder.jpg"}, "sameAs": ["https://www.instagram.com/sequora_security/"], "knowsAbout": ["Cybersecurity", "Risk management", "ISO 27001", "NIST CSF", "Open-source security", "Incident response"]}</script>
 </head>
@@ -52,10 +53,11 @@
     <div>
       <p class="eyebrow">Trinidad &amp; Tobago · Caribbean</p>
       <h1>Enterprise-grade security. <span class="accent">Without enterprise-grade costs.</span></h1>
+      <p class="tagline">Advanced cybersecurity <span>·</span> Intelligent infrastructure <span>·</span> Sustainable protection</p>
       <p class="lead">Protect your business, secure your infrastructure and meet compliance expectations with practical cybersecurity, built on proven open-source technology and professionally implemented.</p>
       <div class="actions">
         <a class="btn btn-primary" href="contact.html">Book a consultation</a>
-        <a class="btn btn-ghost" href="services.html">Explore services</a>
+        <a class="btn btn-ghost" href="assessment.html">Get your free risk score</a>
       </div>
       <div class="trust">
         <p>Work aligned to</p>
@@ -67,36 +69,28 @@
         </div>
       </div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg viewBox="0 0 480 420" fill="none" xmlns="http://www.w3.org/2000/svg" id="hero-art">
-        <defs>
-          <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
-          <radialGradient id="core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
-        </defs>
-        <circle cx="240" cy="210" r="190" stroke="#1b2b46"/>
-        <circle cx="240" cy="210" r="135" stroke="#1b2b46"/>
-        <circle cx="240" cy="210" r="80" stroke="#26395a"/>
-        <circle cx="240" cy="210" r="120" fill="url(#core)"/>
-        <g stroke="url(#hg)" stroke-width="1.4" class="flow">
-          <path d="M240 210 120 90M240 210 380 110M240 210 400 290M240 210 110 320M240 210 250 30M240 210 240 390"/>
-        </g>
-        <path d="M240 160 282 184v48l-42 24-42-24v-48Z" fill="#0b1424" stroke="url(#hg)" stroke-width="2.5"/>
-        <path d="M253 192c-3-3-7-4.5-12-4.5-6.5 0-11 3.6-11 8.6 0 5.3 5 7.3 11 8.6 6 1.3 11 3.3 11 8.6 0 5-4.6 9-11.2 9-4.8 0-8.8-1.7-11.6-5" stroke="url(#hg)" stroke-width="4" stroke-linecap="round"/>
-        <g fill="#0d1729" stroke="#26395a">
-          <rect x="74" y="64" width="92" height="52" rx="10"/><rect x="334" y="84" width="92" height="52" rx="10"/>
-          <rect x="354" y="264" width="92" height="52" rx="10"/><rect x="64" y="294" width="92" height="52" rx="10"/>
-          <rect x="204" y="8" width="92" height="44" rx="10"/><rect x="194" y="368" width="92" height="44" rx="10"/>
-        </g>
-        <g font-family="Geist Mono, monospace" font-size="11" fill="#a3b2c8" text-anchor="middle">
-          <text x="120" y="94">FIREWALL</text><text x="380" y="114">SIEM / XDR</text>
-          <text x="400" y="294">BACKUPS</text><text x="110" y="324">IDENTITY</text>
-          <text x="250" y="35">IDS / IPS</text><text x="240" y="395">VULN MGMT</text>
-        </g>
-        <g fill="#22d3ee">
-          <circle cx="156" cy="74" r="3.5" class="pulse"/><circle cx="416" cy="94" r="3.5" class="pulse"/>
-          <circle cx="436" cy="274" r="3.5" class="pulse"/><circle cx="146" cy="304" r="3.5" class="pulse"/>
-        </g>
-      </svg>
+
+    <div class="emblem" id="emblem" aria-hidden="true">
+      <div class="emblem-stage">
+        <div class="emblem-float">
+          <div class="ring ring-1"><div class="spin"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="2 6"/><circle cx="100" cy="100" r="92" fill="none" stroke="#3b82f6" stroke-opacity=".45" stroke-width="1"/><circle cx="100" cy="2" r="2.6" fill="#22d3ee"/><circle cx="198" cy="100" r="1.8" fill="#67e8f9"/><circle cx="31" cy="169" r="2" fill="#3b82f6"/></svg></div></div>
+          <div class="ring ring-2"><div class="spin"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="none" stroke="#22d3ee" stroke-opacity=".8" stroke-width="2.2" stroke-dasharray="40 14 4 14"/><circle cx="2" cy="100" r="3" fill="#22d3ee"/></svg></div></div>
+          <div class="ring ring-3"><div class="spin"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="none" stroke="#67e8f9" stroke-opacity=".9" stroke-width="2.4" stroke-dasharray="6 6"/></svg></div></div>
+          <div class="core-shadow"></div>
+          <div class="links"><svg viewBox="0 0 100 100" fill="none"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><g stroke="url(#lg)" stroke-width=".45"><path d="M50 50 17 22"/><path d="M50 50 50 5"/><path d="M50 50 85 24"/><path d="M50 50 86 73"/><path d="M50 50 50 94"/><path d="M50 50 13 72"/></g></svg></div>
+          <div class="core">
+            <div class="plate plate-back"><svg viewBox="0 0 100 100"><path d="M50 3 91 26.5v47L50 97 9 73.5v-47Z" fill="#0a1528" stroke="#22d3ee" stroke-opacity=".4" stroke-width="1.5"/></svg></div>
+            <div class="plate plate-mid"><svg viewBox="0 0 100 100"><defs><linearGradient id="ti" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f9"/><stop offset=".35" stop-color="#9fb0c6"/><stop offset=".55" stop-color="#5d6f88"/><stop offset=".75" stop-color="#b9c6d8"/><stop offset="1" stop-color="#46566e"/></linearGradient></defs><path d="M50 3 91 26.5v47L50 97 9 73.5v-47Z" fill="url(#ti)" stroke="#e2e8f0" stroke-opacity=".6" stroke-width="1"/><path d="M50 12 83 31v38L50 88 17 69V31Z" fill="#0b1424"/></svg></div>
+            <div class="plate plate-front"><svg viewBox="0 0 100 100"><defs><linearGradient id="cy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#3b82f6"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".18"/><stop offset="1" stop-color="#0b1424" stop-opacity=".1"/></linearGradient></defs><path d="M50 12 83 31v38L50 88 17 69V31Z" fill="url(#gl)" stroke="url(#cy)" stroke-width="2"/><path d="M62.5 35.5c-3-3.3-7.4-5.2-12.4-5.2-7.3 0-12.4 4.1-12.4 9.6 0 6 5.5 8.2 12.3 9.6 6.9 1.4 12.5 3.6 12.5 9.8 0 5.7-5.2 10-12.6 10-5.4 0-9.9-2-13-5.6" fill="none" stroke="url(#cy)" stroke-width="5.4" stroke-linecap="round"/><circle cx="66" cy="27" r="2.6" fill="#22d3ee"/><circle cx="72" cy="32.5" r="2.6" fill="#67e8f9" opacity=".8"/><circle cx="72" cy="24.5" r="2.6" fill="#22d3ee" opacity=".55"/></svg></div>
+          </div>
+          <div class="node n1"><i></i>FIREWALL</div>
+          <div class="node n2"><i></i>IDS / IPS</div>
+          <div class="node n3"><i></i>SIEM / XDR</div>
+          <div class="node n4"><i></i>BACKUPS</div>
+          <div class="node n5"><i></i>VULN MGMT</div>
+          <div class="node n6"><i></i>IDENTITY</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -105,13 +99,13 @@
   <div class="wrap">
     <div class="section-head center narrow">
       <p class="eyebrow">How we work</p>
-      <h2>Assess. Secure. Maintain.</h2>
+      <h2>Assess. Secure. <span class="hl">Maintain.</span></h2>
       <p class="lead">A straightforward path from "we're not sure how exposed we are" to a business that is measurably better protected.</p>
     </div>
-    <div class="grid g3">
-      <div class="card pillar reveal"><h3><span class="num">01</span> Assess</h3><p>We identify your security weaknesses: risk assessments, vulnerability scans and a clear, prioritised report written for decision-makers.</p></div>
-      <div class="card pillar reveal"><h3><span class="num">02</span> Secure</h3><p>We implement the controls you need: firewalls, monitoring, backups, access control and policies, using open-source tools where they fit.</p></div>
-      <div class="card pillar reveal"><h3><span class="num">03</span> Maintain</h3><p>We help keep you protected: monitoring, patching guidance, staff training and an expert on call when something goes wrong.</p></div>
+    <div class="flow">
+      <div class="card reveal"><div class="step-orb">01</div><h3>Assess</h3><p>We find your security weaknesses: risk assessments, vulnerability scans and a clear, prioritised report written for decision-makers.</p></div>
+      <div class="card reveal"><div class="step-orb">02</div><h3>Secure</h3><p>We put the right controls in place: firewalls, monitoring, backups, access control and policies, using open-source tools where they fit.</p></div>
+      <div class="card reveal"><div class="step-orb">03</div><h3>Maintain</h3><p>We keep you protected: monitoring, patching guidance, staff training and an expert on call when something goes wrong.</p></div>
     </div>
   </div>
 </section>
@@ -119,8 +113,8 @@
 <section class="section alt">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">01 / Our expertise</p>
-      <h2>Security built around your business.</h2>
+      <p class="eyebrow">Our expertise</p>
+      <h2>Security built around <span class="hl">your business.</span></h2>
       <p class="lead">From assessment to implementation and ongoing protection.</p>
     </div>
     <div class="grid g3">
@@ -135,10 +129,26 @@
 </section>
 
 <section class="section">
+  <div class="wrap">
+    <div class="section-head center narrow">
+      <p class="eyebrow">Security packages</p>
+      <h2>Protection designed for <span class="hl">your industry.</span></h2>
+      <p class="lead">Complete, pre-designed security packages built on proven open-source technology, sized and priced for Caribbean businesses.</p>
+    </div>
+    <div class="pkg-grid">
+      <a class="card pkg reveal" href="solutions.html#clinic-secure"><div class="pkg-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 6c-2.2 4.6-9.2 9-9.2 9Z"/><path d="M9 12h6M12 9v6"/></svg></span></div><div class="pkg-body"><h3>Sequora Clinic Secure</h3><p class="pkg-for">Doctors, dentists and small medical practices</p><p>Patient data protection, endpoint monitoring, firewalls and encrypted backups.</p><div class="pkg-tags"><span>Patient data</span><span>Backups</span><span>Endpoints</span></div></div></a>
+      <a class="card pkg reveal" href="solutions.html#professional-secure"><div class="pkg-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7ZM17 7l-3 7a3 3 0 0 0 6 0l-3-7Z"/></svg></span></div><div class="pkg-body"><h3>Sequora Professional Secure</h3><p class="pkg-for">Law firms, accountants and professional businesses</p><p>Document protection, secure access and client confidentiality.</p><div class="pkg-tags"><span>Documents</span><span>MFA</span><span>Email security</span></div></div></a>
+      <a class="card pkg reveal" href="solutions.html#finance-secure"><div class="pkg-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5M5 9v9M19 9v9M9.5 9v9M14.5 9v9M3 20h18"/></svg></span></div><div class="pkg-body"><h3>Sequora Finance Secure</h3><p class="pkg-for">Credit unions and financial institutions</p><p>Security monitoring, governance, access management and audit readiness.</p><div class="pkg-tags"><span>SIEM</span><span>Governance</span><span>Audit</span></div></div></a>
+      <a class="card pkg reveal" href="solutions.html#business-secure"><div class="pkg-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 11h-13L4 9Z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg></span></div><div class="pkg-body"><h3>Sequora Business Secure</h3><p class="pkg-for">Retailers and small businesses</p><p>Network protection, payment security, backups and business continuity.</p><div class="pkg-tags"><span>Firewall</span><span>POS</span><span>Continuity</span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
   <div class="wrap split">
     <div>
       <p class="eyebrow">The Sequora advantage</p>
-      <h2>Powerful security. Sustainable costs.</h2>
+      <h2>Powerful security. <span class="hl">Sustainable costs.</span></h2>
       <p class="lead">Enterprise security capabilities using carefully selected open-source technologies, professionally implemented, documented and maintained, so your budget goes to protection, not licences.</p>
       <ul class="list-check">
         <li>No per-seat licensing lock-in for core tools</li>
@@ -146,7 +156,7 @@
         <li>Documented configurations your team can understand</li>
         <li>Honest advice on where a commercial product is the better choice</li>
       </ul>
-      <div class="actions"><a class="btn btn-ghost" href="solutions.html">See security packages</a></div>
+      <div class="actions"><a class="btn btn-primary" href="solutions.html#architecture">See how the layers work together</a></div>
     </div>
     <div class="stack reveal" aria-label="Open-source technologies we implement">
       <div><strong>Wazuh</strong><span>SIEM · XDR</span></div>
@@ -154,21 +164,6 @@
       <div><strong>Suricata</strong><span>IDS · IPS</span></div>
       <div><strong>Greenbone</strong><span>Vuln scanning</span></div>
       <div><strong>Zabbix</strong><span>Monitoring</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section alt">
-  <div class="wrap">
-    <div class="section-head center narrow">
-      <p class="eyebrow">Who we help</p>
-      <h2>Built for businesses without a security team.</h2>
-    </div>
-    <div class="grid g4">
-      <a class="card reveal" href="industries.html#healthcare"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 6c-2.2 4.6-9.2 9-9.2 9Z"/><path d="M9 12h6M12 9v6"/></svg></span><h3>Healthcare</h3><p>Clinics, doctors' and dental offices protecting patient records.</p></a>
-      <a class="card reveal" href="industries.html#professional"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7ZM17 7l-3 7a3 3 0 0 0 6 0l-3-7Z"/></svg></span><h3>Professional services</h3><p>Law and accounting firms protecting client confidentiality.</p></a>
-      <a class="card reveal" href="industries.html#finance"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5M5 9v9M19 9v9M9.5 9v9M14.5 9v9M3 20h18"/></svg></span><h3>Finance</h3><p>Credit unions and financial services meeting regulator expectations.</p></a>
-      <a class="card reveal" href="industries.html#retail"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 11h-13L4 9Z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg></span><h3>Retail &amp; SMEs</h3><p>Stores and growing businesses protecting payments and operations.</p></a>
     </div>
   </div>
 </section>
