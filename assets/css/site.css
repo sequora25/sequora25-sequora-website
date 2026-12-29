@@ -311,3 +311,4 @@ textarea { min-height: 140px; resize: vertical; }
   .quiz .details { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) { .facts li { grid-template-columns: 1fr; gap: 2px; } }
+.card code { font: 400 .85em var(--mono); color: var(--text); }
