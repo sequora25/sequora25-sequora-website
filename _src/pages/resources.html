@@ -12,7 +12,46 @@
     <div class="section-head"><p class="eyebrow">Tools</p><h2>Start here.</h2></div>
     <div class="grid g2">
       <a class="card reveal" href="assessment.html">{{icon:check}}<h3>Free security assessment</h3><p>12 questions, a preliminary risk score and your top priorities, in about 3 minutes.</p><span class="more">Take the assessment →</span></a>
-      <a class="card reveal" href="https://github.com/" rel="noopener" target="_blank" data-edit="Replace with the Sequora Responder GitHub repo URL">{{icon:first}}<h3>Sequora Responder (open source)</h3><p>A cyber first aid agent that walks you through the first critical hour of account takeover, ransomware, payment fraud or a data leak.</p><span class="more">View on GitHub →</span></a>
+      <a class="card reveal" href="#responder">{{icon:first}}<h3>Sequora Responder (open source)</h3><p>A cyber first aid agent that walks you through the first critical hour of account takeover, ransomware, payment fraud or a data leak.</p><span class="more">Get the Responder →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="templates">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Template library</p><h2>Free GRC templates.</h2><p class="lead">Sample policy and plan templates for small and medium-sized businesses. Replace the highlighted placeholders, delete the guidance notes, and adapt them to how your business works.</p></div>
+    <div class="grid g3">
+      <a class="card reveal" href="downloads/templates/Information-Security-Policy-Template.docx" download>{{icon:risk}}<span class="badge">Policy · Word</span><h3 class="mt-1">Information Security Policy</h3><p>Your top-level policy: roles, risk management, access control, devices, data protection, backups, suppliers, training and incidents.</p><span class="more">Download .docx ↓</span></a>
+      <a class="card reveal" href="downloads/templates/Acceptable-Use-Policy-Template.docx" download>{{icon:doc}}<span class="badge">Policy · Word</span><h3 class="mt-1">Acceptable Use Policy</h3><p>Clear rules for staff on passwords, email, payment-fraud checks, devices, data handling, AI tools and social media, with an acknowledgement form.</p><span class="more">Download .docx ↓</span></a>
+      <a class="card reveal" href="downloads/templates/Incident-Response-Plan-Template.docx" download>{{icon:ir}}<span class="badge">Plan · Word</span><h3 class="mt-1">Incident Response Plan</h3><p>Contacts, severity levels, response phases, quick-reference playbooks for common incidents, and an incident log.</p><span class="more">Download .docx ↓</span></a>
+    </div>
+    <p class="muted small mt-2">These are sample templates, not legal advice. Want them tailored to your business? <a href="contact.html?topic=consultation">Talk to us</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="responder">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Open source</p>
+      <h2>Sequora Responder: cyber first aid.</h2>
+      <p class="lead">Describe an incident in plain language. The Responder helps you contain it, assess the impact, check privacy and reporting obligations in Trinidad and Tobago, and document what happened.</p>
+      <ul class="list-check">
+        <li>Playbooks for account takeover, ransomware, payment fraud and lost devices or data leaks</li>
+        <li>Grounded in NIST CSF 2.0, NIST SP 800-61r3 and the T&amp;T context</li>
+        <li>Recommends the right template from the library above once the incident is under control</li>
+        <li>Run it as a Claude Project (no code) or as a web app</li>
+      </ul>
+      <div class="actions"><a class="btn btn-primary" href="downloads/sequora-responder-v1.1.zip" download>Download Responder v1.1 (.zip)</a></div>
+      <p class="muted small mt-1">MIT licence. Setup instructions are in the README inside the download. General guidance only; for serious incidents, <a href="contact.html?topic=incident">contact us</a>.</p>
+    </div>
+    <div class="card">
+      <h3>Quick start (no code)</h3>
+      <ol class="muted">
+        <li>Create a Claude Project called "Sequora Responder".</li>
+        <li>Paste <code>agent/system-prompt.md</code> into the Project instructions.</li>
+        <li>Upload the <code>agent/knowledge/</code> files and the templates.</li>
+        <li>Start a chat: "Our receptionist entered her email password on a fake page."</li>
+      </ol>
     </div>
   </div>
 </section>

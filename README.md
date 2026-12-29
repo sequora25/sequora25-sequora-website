@@ -45,7 +45,6 @@ CSS is in `assets/css/site.css` (organised: tokens → base → layout → nav �
 - `CNAME` (www.sequorasecurity.com) and the Cloudflare Web Analytics allowance in the CSP
 
 ## Before going live: please check
-- [ ] `resources.html`: replace the GitHub link with the Sequora Responder repo URL (search for `data-edit`)
 - [ ] `about.html`: check the founder facts are how you want them presented
 - [ ] `privacy.html`: review the policy (it now mentions FormSubmit and Cloudflare Web Analytics)
 - [ ] FormSubmit: the new FormSubmit address list is the same as before, so no re-activation should be needed. Send one test enquiry after deploying.

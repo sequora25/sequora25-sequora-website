@@ -27,9 +27,14 @@
       return fetch('https://formsubmit.co/ajax/' + addr, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined
-      }).then(function (r) { if (t) clearTimeout(t); return r.ok ? r.json() : {}; })
-        .then(function (j) { return String(j.success) === 'true'; })
-        .catch(function () { return false; });
+      }).then(function (r) { if (t) clearTimeout(t); return r.json().catch(function () { return { message: 'HTTP ' + r.status }; }); })
+        .then(function (j) {
+          var ok = String(j.success) === 'true';
+          // Shows e.g. "This form needs Activation…" in the browser console for the failing inbox.
+          if (!ok && window.console) console.warn('FormSubmit [' + addr + ']: ' + (j.message || 'not accepted'));
+          return ok;
+        })
+        .catch(function (e) { if (window.console) console.warn('FormSubmit [' + addr + ']: ' + e); return false; });
     })).then(function (res) {
       var ok = res.some(Boolean);
       if (ok) lastSent[subject] = now;
@@ -280,7 +285,7 @@
     var status = document.getElementById('form-status');
     var msg = document.getElementById('message');
     var count = document.getElementById('count');
-    var EMAIL = (document.querySelector('a[href^="mailto:"]') || {}).textContent || '';
+    var EMAIL = 'info@sequorasecurity.com';
     document.getElementById('ts').value = String(Date.now());
 
     var topic = new URLSearchParams(location.search).get('topic');
@@ -331,7 +336,6 @@
     });
 
     function mailtoFallback(d) {
-      if (!EMAIL) { setStatus('Please email us directly.', 'err'); return; }
       var body = 'Name: ' + d.name + '\nCompany: ' + d.company + '\nTopic: ' + d.topic + '\n\n' + d.message;
       location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Website enquiry: ' + d.topic) + '&body=' + encodeURIComponent(body);
       setStatus('Your email app should open with your message ready to send.', 'ok');
