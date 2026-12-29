@@ -13,33 +13,49 @@
   var oldRoute = (location.hash || '').replace(/^#\/?/, '');
   if (isHome && OLD_ROUTES[oldRoute]) { location.replace(OLD_ROUTES[oldRoute]); return; }
 
-  // Form emails are delivered by FormSubmit (works on GitHub Pages; no server needed).
+  // Forms are sent to our own Cloudflare Worker (/api/contact, see /worker), which emails them
+  // via Cloudflare Email Service. If the Worker isn't reachable, FormSubmit is tried as a backup.
   var NOTIFY_EMAILS = ['info@sequorasecurity.com', 'sequora.css@gmail.com'];
   var lastSent = {};
-  // Resolves true if at least one inbox accepted the message.
-  function sendEmail(subject, fields) {
+  function timeout(ms) {
+    var c = 'AbortController' in window ? new AbortController() : null;
+    if (c) setTimeout(function () { c.abort(); }, ms);
+    return c ? c.signal : undefined;
+  }
+  // d = { kind: 'contact'|'assessment', subject, name, email, fields: {...}, ts, website }
+  // Resolves { ok: true } or { ok: false, error: '...' } (error only when the visitor must fix something).
+  function sendForm(d) {
     var now = Date.now();
-    if (now - (lastSent[subject] || 0) < 30000) return Promise.resolve(false);
-    var payload = Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields);
+    if (now - (lastSent[d.kind] || 0) < 30000) return Promise.resolve({ ok: false, error: 'Please wait 30 seconds before sending again.' });
+    return fetch('/api/contact', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: timeout(15000),
+      body: JSON.stringify({ kind: d.kind, name: d.name, email: d.email, fields: d.fields, ts: d.ts, website: d.website || '' })
+    }).then(function (r) {
+      if (!(r.headers.get('Content-Type') || '').includes('application/json')) throw new Error('no worker');
+      return r.json().then(function (j) {
+        if (r.ok && j.ok) return { ok: true };
+        if (r.status === 422 || r.status === 413) return { ok: false, error: j.error };
+        throw new Error(j.error || 'worker error ' + r.status);
+      });
+    }).catch(function (e) {
+      if (window.console) console.warn('Form worker unavailable (' + e.message + '); trying FormSubmit.');
+      return formSubmitBackup(d);
+    }).then(function (res) { if (res.ok) lastSent[d.kind] = now; return res; });
+  }
+  function formSubmitBackup(d) {
+    var payload = Object.assign({ _subject: d.subject, _template: 'table', _captcha: 'false', Name: d.name, Email: d.email, _replyto: d.email }, d.fields);
     return Promise.all(NOTIFY_EMAILS.map(function (addr) {
-      var ctrl = 'AbortController' in window ? new AbortController() : null;
-      var t = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
       return fetch('https://formsubmit.co/ajax/' + addr, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined
-      }).then(function (r) { if (t) clearTimeout(t); return r.json().catch(function () { return { message: 'HTTP ' + r.status }; }); })
+        body: JSON.stringify(payload), signal: timeout(10000)
+      }).then(function (r) { return r.json(); })
         .then(function (j) {
           var ok = String(j.success) === 'true';
-          // Shows e.g. "This form needs Activation…" in the browser console for the failing inbox.
           if (!ok && window.console) console.warn('FormSubmit [' + addr + ']: ' + (j.message || 'not accepted'));
           return ok;
         })
         .catch(function (e) { if (window.console) console.warn('FormSubmit [' + addr + ']: ' + e); return false; });
-    })).then(function (res) {
-      var ok = res.some(Boolean);
-      if (ok) lastSent[subject] = now;
-      return ok;
-    });
+    })).then(function (res) { return { ok: res.some(Boolean) }; });
   }
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -192,6 +208,7 @@
   }
 
   /* ---- Share assessment results (opt-in) ------------------------------ */
+  var shareTs = Date.now();
   function shareResults(r, btn) {
     var st = document.getElementById('share-status');
     var name = val('s-name'), email = val('s-email');
@@ -199,14 +216,14 @@
     if (val('s-website')) { say('Thank you. Your results were sent.', 'ok'); return; }
     if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Please enter your name and a valid email so we can reply.', 'err'); return; }
     btn.disabled = true; say('Sending…');
-    sendEmail('New Sequora security check submission', {
-      Name: name, Email: email, _replyto: email,
-      Company: r.company || 'Not provided', Industry: r.industry || 'Not provided', Employees: r.size || 'Not provided',
-      'Risk score': r.score + ' / 100', 'Risk level': r.level, Priorities: r.priorities.join(' | ')
-    }).then(function (ok) {
+    sendForm({
+      kind: 'assessment', subject: 'New Sequora security check submission', name: name, email: email, ts: shareTs,
+      fields: { Company: r.company || 'Not provided', Industry: r.industry || 'Not provided', Employees: r.size || 'Not provided',
+        'Risk score': r.score + ' / 100', 'Risk level': r.level, Priorities: r.priorities.join(' | ') }
+    }).then(function (res) {
       btn.disabled = false;
-      say(ok ? 'Thank you. We have your results and will reply within one business day.'
-             : 'We could not send your results. Please email info@sequorasecurity.com instead.', ok ? 'ok' : 'err');
+      say(res.ok ? 'Thank you. We have your results and will reply within one business day.'
+                 : (res.error || 'We could not send your results. Please email info@sequorasecurity.com instead.'), res.ok ? 'ok' : 'err');
     });
   }
 
@@ -277,7 +294,7 @@
   }
 
   /* ---- Contact form ----------------------------------------------------
-     Sends through FormSubmit (sendEmail above). If no inbox accepts it,
+     Sends through sendForm (Worker, then FormSubmit backup). If both fail,
      falls back to the visitor's email app with the message prefilled. */
   function initContact() {
     var form = document.getElementById('contact-form');
@@ -323,10 +340,13 @@
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true; setStatus('Sending…');
 
-      sendEmail('New Sequora contact form submission', {
-        Name: data.name, Email: data.email, Company: data.company || 'Not provided', Topic: data.topic, Message: data.message, _replyto: data.email
-      }).then(function (ok) {
-        if (ok) {
+      sendForm({
+        kind: 'contact', subject: 'New Sequora contact form submission', name: data.name, email: data.email,
+        ts: form.elements.ts.value, website: form.elements.website.value,
+        fields: { Company: data.company || 'Not provided', Topic: data.topic, Message: data.message }
+      }).then(function (res) {
+        if (res.error) { setStatus(res.error, 'err'); btn.disabled = false; return; }
+        if (res.ok) {
           form.reset(); count.textContent = '0';
           document.getElementById('ts').value = String(Date.now());
           setStatus('Thank you. Your enquiry was sent and we will reply within one business day.', 'ok');

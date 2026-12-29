@@ -1,0 +1,18 @@
+{
+  // Deploy: cd worker && npx wrangler deploy
+  "name": "sequora-forms",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "www.sequorasecurity.com/api/*", "zone_name": "sequorasecurity.com" }
+  ],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    // EDIT: the verified destination address that info@ forwards to (Email Routing → Destination addresses)
+    "NOTIFY_TO": "sequora.css@gmail.com",
+    // An address on your domain; the domain must be enabled for sending in Cloudflare Email Service
+    "NOTIFY_FROM": "website@sequorasecurity.com",
+    "ALLOWED_ORIGINS": "https://www.sequorasecurity.com,https://sequorasecurity.com"
+  },
+  "observability": { "enabled": true }
+}
