@@ -1,0 +1,58 @@
+<!--meta {"title": "Free Cybersecurity Assessment", "description": "Take Sequora's free 3-minute cybersecurity self-assessment and get a preliminary risk score with practical next steps for your business."} -->
+<section class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">Free assessment</p>
+    <h1>How secure is your business?</h1>
+    <p class="lead">12 questions · about 3 minutes · instant preliminary score.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap narrow">
+    <p class="notice"><strong>This is a preliminary self-assessment, not a professional security assessment.</strong> Your score is based only on your answers and is calculated in your browser. Nothing is sent to us unless you choose to share your results. For an accurate picture, a professional assessment examines your actual systems.</p>
+    <noscript><p class="notice mt-1">The scoring needs JavaScript. You can still <a href="contact.html">request a professional assessment</a>.</p></noscript>
+    <form class="quiz mt-2" id="assessment" novalidate>
+      <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+      <div class="details">
+        <div class="field"><label for="a-company">Company <span class="muted">(optional)</span></label><input id="a-company" maxlength="100" autocomplete="organization"></div>
+        <div class="field"><label for="a-industry">Industry <span class="muted">(optional)</span></label><select id="a-industry"><option value="">Choose…</option><option>Healthcare / Medical</option><option>Finance / Accounting</option><option>Legal</option><option>Retail / Hospitality</option><option>Technology / Startup</option><option>Government / Public sector</option><option>Education</option><option>Manufacturing / Logistics</option><option>Other</option></select></div>
+        <div class="field"><label for="a-size">Employees <span class="muted">(optional)</span></label><select id="a-size"><option value="">Choose…</option><option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></div>
+      </div>
+      <p class="muted small" id="progress-text" aria-live="polite">0 of 12 answered</p>
+      <fieldset class="q"><legend>1. Is multi-factor authentication (MFA) turned on for email and key business accounts?</legend><div class="opts"><label><input type="radio" name="mfa" value="2" required><span>Yes, for everyone</span></label><label><input type="radio" name="mfa" value="1" required><span>For some accounts</span></label><label><input type="radio" name="mfa" value="0" required><span>No / not sure</span></label></div></fieldset>
+      <fieldset class="q"><legend>2. How are your business files backed up?</legend><div class="opts"><label><input type="radio" name="backup" value="2" required><span>Automatic backups, one copy offline, restore tested</span></label><label><input type="radio" name="backup" value="1" required><span>Backups exist but are never tested</span></label><label><input type="radio" name="backup" value="0" required><span>No regular backups / not sure</span></label></div></fieldset>
+      <fieldset class="q"><legend>3. If your main computer or server failed today, how quickly could you be working again?</legend><div class="opts"><label><input type="radio" name="restore" value="2" required><span>Same day</span></label><label><input type="radio" name="restore" value="1" required><span>Within a week</span></label><label><input type="radio" name="restore" value="0" required><span>Don't know</span></label></div></fieldset>
+      <fieldset class="q"><legend>4. Are computers and software kept up to date?</legend><div class="opts"><label><input type="radio" name="patch" value="2" required><span>Automatic updates, checked regularly</span></label><label><input type="radio" name="patch" value="1" required><span>When someone remembers</span></label><label><input type="radio" name="patch" value="0" required><span>Rarely / not sure</span></label></div></fieldset>
+      <fieldset class="q"><legend>5. Do all computers have endpoint protection (antivirus/EDR) that is monitored?</legend><div class="opts"><label><input type="radio" name="av" value="2" required><span>Yes, and alerts are reviewed</span></label><label><input type="radio" name="av" value="1" required><span>Installed but nobody checks it</span></label><label><input type="radio" name="av" value="0" required><span>No / not sure</span></label></div></fieldset>
+      <fieldset class="q"><legend>6. Is your office network protected by a properly configured business firewall?</legend><div class="opts"><label><input type="radio" name="firewall" value="2" required><span>Yes, with separate guest Wi-Fi</span></label><label><input type="radio" name="firewall" value="1" required><span>Just the ISP router</span></label><label><input type="radio" name="firewall" value="0" required><span>Not sure</span></label></div></fieldset>
+      <fieldset class="q"><legend>7. How are user accounts and passwords managed?</legend><div class="opts"><label><input type="radio" name="accounts" value="2" required><span>Individual accounts, password manager, removed when staff leave</span></label><label><input type="radio" name="accounts" value="1" required><span>Mostly individual, some shared passwords</span></label><label><input type="radio" name="accounts" value="0" required><span>Shared passwords are common</span></label></div></fieldset>
+      <fieldset class="q"><legend>8. Do staff use administrator accounts for everyday work?</legend><div class="opts"><label><input type="radio" name="admin" value="2" required><span>No, admin rights are restricted</span></label><label><input type="radio" name="admin" value="1" required><span>Some do</span></label><label><input type="radio" name="admin" value="0" required><span>Yes / not sure</span></label></div></fieldset>
+      <fieldset class="q"><legend>9. Have staff received security awareness training in the last 12 months?</legend><div class="opts"><label><input type="radio" name="training" value="2" required><span>Yes, including phishing and fraud</span></label><label><input type="radio" name="training" value="1" required><span>Informally</span></label><label><input type="radio" name="training" value="0" required><span>No</span></label></div></fieldset>
+      <fieldset class="q"><legend>10. How are changes to supplier bank details verified?</legend><div class="opts"><label><input type="radio" name="payments" value="2" required><span>Phone call to a known number + second approver</span></label><label><input type="radio" name="payments" value="1" required><span>Sometimes checked</span></label><label><input type="radio" name="payments" value="0" required><span>Accepted from email or WhatsApp</span></label></div></fieldset>
+      <fieldset class="q"><legend>11. Do you have a written plan for a cyber incident (who to call, what to do first)?</legend><div class="opts"><label><input type="radio" name="ir" value="2" required><span>Yes, and we've practised it</span></label><label><input type="radio" name="ir" value="1" required><span>Informal idea only</span></label><label><input type="radio" name="ir" value="0" required><span>No</span></label></div></fieldset>
+      <fieldset class="q"><legend>12. Do you know where your sensitive data (client, patient, financial) is stored and who can access it?</legend><div class="opts"><label><input type="radio" name="data" value="2" required><span>Yes, documented and access-limited</span></label><label><input type="radio" name="data" value="1" required><span>Roughly</span></label><label><input type="radio" name="data" value="0" required><span>No</span></label></div></fieldset>
+      <p class="form-status err" id="quiz-error" role="alert"></p>
+      <button class="btn btn-primary" type="submit">See my score</button>
+    </form>
+    <div class="quiz result mt-2" id="result" tabindex="-1" aria-live="polite">
+      <p class="eyebrow">Preliminary score</p>
+      <div class="score"><span id="score-num">0</span><span class="muted">/100</span></div>
+      <div class="meter"><i id="score-bar"></i></div>
+      <p id="score-level" class="mb-0"></p>
+      <h3 class="mt-2">Your top priorities</h3>
+      <ul class="list-check" id="priorities"></ul>
+      <p class="muted small mt-2">Remember: this score reflects your answers only. It is not a professional assessment.</p>
+      <div class="actions"><a class="btn btn-primary" href="contact.html?topic=assessment">Book a professional assessment</a><button class="btn btn-ghost" type="button" id="pdf">Download PDF report</button><button class="btn btn-ghost" type="button" id="retake">Retake</button></div>
+      <div class="share">
+        <h3>Want us to review your results?</h3>
+        <p class="muted small">Optional. We'll receive your score, priorities and the details above, and reply within one business day.</p>
+        <div class="grid g2">
+          <div class="field"><label for="s-name">Your name</label><input id="s-name" maxlength="100" autocomplete="name"></div>
+          <div class="field"><label for="s-email">Work email</label><input id="s-email" type="email" maxlength="160" autocomplete="email"></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="s-website">Leave this empty</label><input id="s-website" tabindex="-1" autocomplete="off"></div>
+        <div class="actions mt-1"><button class="btn btn-ghost" type="button" id="share">Send my results to Sequora</button></div>
+        <p class="form-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>

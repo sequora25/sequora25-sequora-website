@@ -1,0 +1,340 @@
+/* Sequora Security Solutions — site script
+   Progressive enhancement only: every page's content is readable without JavaScript.
+   Modules: nav · reveal · hero animation pausing · assessment · contact form */
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  // The previous site was one page with #routes (e.g. sequorasecurity.com/#services).
+  // Send old links and bookmarks to the matching new page.
+  var OLD_ROUTES = { about: 'about.html', services: 'services.html', solutions: 'solutions.html',
+    maturity: 'resources.html#maturity', contact: 'contact.html', check: 'assessment.html', privacy: 'privacy.html' };
+  var isHome = /(^\/$|\/index\.html$)/.test(location.pathname);
+  var oldRoute = (location.hash || '').replace(/^#\/?/, '');
+  if (isHome && OLD_ROUTES[oldRoute]) { location.replace(OLD_ROUTES[oldRoute]); return; }
+
+  // Form emails are delivered by FormSubmit (works on GitHub Pages; no server needed).
+  var NOTIFY_EMAILS = ['info@sequorasecurity.com', 'sequora.css@gmail.com'];
+  var lastSent = {};
+  // Resolves true if at least one inbox accepted the message.
+  function sendEmail(subject, fields) {
+    var now = Date.now();
+    if (now - (lastSent[subject] || 0) < 30000) return Promise.resolve(false);
+    var payload = Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields);
+    return Promise.all(NOTIFY_EMAILS.map(function (addr) {
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var t = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+      return fetch('https://formsubmit.co/ajax/' + addr, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) { if (t) clearTimeout(t); return r.ok ? r.json() : {}; })
+        .then(function (j) { return String(j.success) === 'true'; })
+        .catch(function () { return false; });
+    })).then(function (res) {
+      var ok = res.some(Boolean);
+      if (ok) lastSent[subject] = now;
+      return ok;
+    });
+  }
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initNav();
+    initReveal();
+    initHeroPause();
+    initAssessment();
+    initContact();
+  });
+
+  /* ---- Mobile navigation ------------------------------------------------ */
+  function initNav() {
+    var btn = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('site-nav');
+    if (!btn || !nav) return;
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('open', open);
+    }
+    btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); }
+    });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  }
+
+  /* ---- Subtle reveal on scroll ----------------------------------------- */
+  function initReveal() {
+    var items = document.querySelectorAll('.reveal');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- Pause hero animation when off-screen ---------------------------- */
+  function initHeroPause() {
+    var art = document.getElementById('hero-art');
+    if (!art || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      art.classList.toggle('paused', !entries[0].isIntersecting);
+    }).observe(art);
+  }
+
+  /* ---- Preliminary self-assessment (runs entirely in the browser) ------ */
+  var ADVICE = {
+    mfa: 'Turn on multi-factor authentication for email and all business accounts. It blocks most account takeovers.',
+    backup: 'Set up automatic backups with one copy kept offline, and test a restore.',
+    restore: 'Write down how you would recover your key systems, and test it once.',
+    patch: 'Turn on automatic updates for Windows, browsers and business software.',
+    av: 'Make sure every computer has endpoint protection, and that someone reviews its alerts.',
+    firewall: 'Replace the ISP router with a business firewall and separate guest Wi-Fi.',
+    accounts: 'Give every person their own account, use a password manager and remove leavers promptly.',
+    admin: 'Remove administrator rights from everyday accounts.',
+    training: 'Run a short phishing and payment-fraud awareness session for all staff.',
+    payments: 'Verify every bank-detail change by phone on a known number, and require a second approver.',
+    ir: 'Create a one-page incident plan: who to call, what to do first, and where backups are.',
+    data: 'Map where sensitive client, patient and financial data lives and limit who can access it.'
+  };
+
+  function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+
+  function initAssessment() {
+    var form = document.getElementById('assessment');
+    if (!form) return;
+    var last = null;
+    var groups = Array.prototype.map.call(form.querySelectorAll('fieldset.q'), function (fs) {
+      return fs.querySelector('input').name;
+    });
+    var bar = document.getElementById('progress-bar');
+    var txt = document.getElementById('progress-text');
+    var err = document.getElementById('quiz-error');
+    var result = document.getElementById('result');
+
+    function answered() {
+      return groups.filter(function (n) { return form.querySelector('input[name="' + n + '"]:checked'); });
+    }
+    form.addEventListener('change', function () {
+      var n = answered().length;
+      bar.style.width = (n / groups.length * 100) + '%';
+      txt.textContent = n + ' of ' + groups.length + ' answered';
+      err.textContent = '';
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var missing = groups.filter(function (n) { return !form.querySelector('input[name="' + n + '"]:checked'); });
+      if (missing.length) {
+        err.textContent = 'Please answer all questions (' + missing.length + ' left).';
+        var first = form.querySelector('input[name="' + missing[0] + '"]');
+        first.closest('fieldset').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        first.focus({ preventScroll: true });
+        return;
+      }
+      var total = 0, weak = [];
+      groups.forEach(function (n) {
+        var v = parseInt(form.querySelector('input[name="' + n + '"]:checked').value, 10);
+        total += v;
+        if (v < 2) weak.push({ key: n, v: v });
+      });
+      var score = Math.round(total / (groups.length * 2) * 100);
+      weak.sort(function (a, b) { return a.v - b.v; });
+
+      var level, cls;
+      if (score < 45) { level = 'High risk. Several basic protections are missing. Attackers commonly exploit exactly these gaps.'; cls = 'low'; }
+      else if (score < 75) { level = 'Moderate risk. You have some foundations, but important gaps remain.'; cls = 'mid'; }
+      else { level = 'Lower risk. Good foundations. Focus on testing and verifying what you have.'; cls = 'high'; }
+
+      document.getElementById('score-num').textContent = score;
+      var sb = document.getElementById('score-bar');
+      sb.className = 'bg-' + cls; sb.style.width = score + '%';
+      var lv = document.getElementById('score-level');
+      lv.className = 'mb-0 lvl-' + cls; lv.textContent = level;
+
+      var list = document.getElementById('priorities');
+      list.textContent = '';
+      var top = weak.slice(0, 5);
+      if (!top.length) {
+        var li0 = document.createElement('li'); li0.textContent = 'Keep testing backups and incident plans, and consider a professional assessment to verify your answers.'; list.appendChild(li0);
+      }
+      top.forEach(function (w) { var li = document.createElement('li'); li.textContent = ADVICE[w.key]; list.appendChild(li); });
+
+      last = {
+        score: score, level: level, cls: cls,
+        priorities: top.length ? top.map(function (w) { return ADVICE[w.key]; }) : ['Keep testing backups and incident plans, and consider a professional assessment to verify your answers.'],
+        company: val('a-company'), industry: val('a-industry'), size: val('a-size')
+      };
+
+      form.hidden = true;
+      result.classList.add('show');
+      result.focus();
+      result.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    document.getElementById('pdf').addEventListener('click', function () { if (last) generatePdf(last, this); });
+    document.getElementById('share').addEventListener('click', function () { if (last) shareResults(last, this); });
+
+    document.getElementById('retake').addEventListener('click', function () {
+      form.reset(); form.hidden = false; result.classList.remove('show');
+      bar.style.width = '0'; txt.textContent = '0 of ' + groups.length + ' answered';
+      form.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---- Share assessment results (opt-in) ------------------------------ */
+  function shareResults(r, btn) {
+    var st = document.getElementById('share-status');
+    var name = val('s-name'), email = val('s-email');
+    function say(t, k) { st.textContent = t; st.className = 'form-status' + (k ? ' ' + k : ''); }
+    if (val('s-website')) { say('Thank you. Your results were sent.', 'ok'); return; }
+    if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Please enter your name and a valid email so we can reply.', 'err'); return; }
+    btn.disabled = true; say('Sending…');
+    sendEmail('New Sequora security check submission', {
+      Name: name, Email: email, _replyto: email,
+      Company: r.company || 'Not provided', Industry: r.industry || 'Not provided', Employees: r.size || 'Not provided',
+      'Risk score': r.score + ' / 100', 'Risk level': r.level, Priorities: r.priorities.join(' | ')
+    }).then(function (ok) {
+      btn.disabled = false;
+      say(ok ? 'Thank you. We have your results and will reply within one business day.'
+             : 'We could not send your results. Please email info@sequorasecurity.com instead.', ok ? 'ok' : 'err');
+    });
+  }
+
+  /* ---- PDF report (jsPDF, self-hosted, loaded only when asked for) ------ */
+  var jspdfLoading = null;
+  function loadJsPdf() {
+    if (window.jspdf) return Promise.resolve();
+    if (!jspdfLoading) {
+      jspdfLoading = new Promise(function (resolve, reject) {
+        var sc = document.createElement('script');
+        sc.src = 'assets/js/vendor/jspdf-4.2.1.umd.min.js';
+        sc.onload = resolve; sc.onerror = function () { jspdfLoading = null; reject(); };
+        document.head.appendChild(sc);
+      });
+    }
+    return jspdfLoading;
+  }
+
+  function generatePdf(r, btn) {
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Preparing PDF…';
+    loadJsPdf().then(function () {
+      var doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+      var W = 595.28, M = 48, y;
+      var col = r.cls === 'low' ? [220, 70, 80] : r.cls === 'mid' ? [215, 150, 30] : [30, 160, 110];
+      doc.setFillColor(6, 12, 24); doc.rect(0, 0, W, 92, 'F');
+      doc.setFillColor(34, 211, 238); doc.circle(M + 8, 46, 6, 'F');
+      doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text('SEQUORA', M + 24, 44);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(163, 178, 200); doc.text('SECURITY SOLUTIONS', M + 24, 58);
+      doc.setFontSize(9); doc.text('Preliminary Cyber Risk Snapshot', W - M, 44, { align: 'right' });
+      doc.text(new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), W - M, 58, { align: 'right' });
+      y = 130;
+      doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.text(r.company || 'Your organisation', M, y); y += 18;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(100, 110, 125);
+      var meta = [r.industry, r.size ? r.size + ' employees' : ''].filter(Boolean).join('  •  ');
+      if (meta) doc.text(meta, M, y);
+      y += 24;
+      doc.setDrawColor(226, 232, 240); doc.setFillColor(248, 250, 252); doc.roundedRect(M, y, W - 2 * M, 92, 8, 8, 'FD');
+      doc.setTextColor(col[0], col[1], col[2]); doc.setFont('helvetica', 'bold'); doc.setFontSize(40); doc.text(String(r.score), M + 22, y + 58);
+      var sw = doc.getTextWidth(String(r.score));
+      doc.setFontSize(10); doc.setTextColor(100, 110, 125); doc.setFont('helvetica', 'normal');
+      doc.text('/ 100', M + 26 + sw, y + 58);
+      doc.setFillColor(226, 232, 240); doc.roundedRect(M + 150, y + 24, W - 2 * M - 172, 8, 4, 4, 'F');
+      doc.setFillColor(col[0], col[1], col[2]); doc.roundedRect(M + 150, y + 24, Math.max(8, (W - 2 * M - 172) * r.score / 100), 8, 4, 4, 'F');
+      doc.setTextColor(30, 41, 59); doc.setFontSize(10);
+      doc.text(doc.splitTextToSize(r.level, W - 2 * M - 172), M + 150, y + 52);
+      y += 120;
+      doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.text('Your top priorities', M, y); y += 20;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(51, 65, 85);
+      r.priorities.forEach(function (t, i) {
+        var lines = doc.splitTextToSize(t, W - 2 * M - 24);
+        doc.setTextColor(14, 116, 144); doc.text(String(i + 1) + '.', M, y);
+        doc.setTextColor(51, 65, 85); doc.text(lines, M + 20, y);
+        y += lines.length * 14 + 8;
+      });
+      y += 12;
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(15, 23, 42); doc.text('Next step', M, y); y += 18;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(51, 65, 85);
+      doc.text(doc.splitTextToSize('Book a professional security assessment to verify these results against your actual systems: www.sequorasecurity.com/contact.html · info@sequorasecurity.com · +1 (868) 686-0404', W - 2 * M), M, y);
+      doc.setDrawColor(226, 232, 240); doc.line(M, 790, W - M, 790);
+      doc.setFontSize(8); doc.setTextColor(120, 130, 145);
+      doc.text(doc.splitTextToSize('This preliminary self-assessment is based only on the answers provided and is not a professional security assessment. Sequora Security Solutions · Securing Tomorrow, Today!', W - 2 * M), M, 805);
+      doc.save('Sequora-Risk-Snapshot.pdf');
+    }).catch(function () {
+      var st = document.getElementById('share-status');
+      st.textContent = 'The PDF could not be created. Please try again.'; st.className = 'form-status err';
+    }).then(function () { btn.disabled = false; btn.textContent = label; });
+  }
+
+  /* ---- Contact form ----------------------------------------------------
+     Sends through FormSubmit (sendEmail above). If no inbox accepts it,
+     falls back to the visitor's email app with the message prefilled. */
+  function initContact() {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    var status = document.getElementById('form-status');
+    var msg = document.getElementById('message');
+    var count = document.getElementById('count');
+    var EMAIL = (document.querySelector('a[href^="mailto:"]') || {}).textContent || '';
+    document.getElementById('ts').value = String(Date.now());
+
+    var topic = new URLSearchParams(location.search).get('topic');
+    if (topic && form.elements.topic.querySelector('option[value="' + topic + '"]')) form.elements.topic.value = topic;
+
+    msg.addEventListener('input', function () { count.textContent = msg.value.length; });
+
+    // Basic checks before anything leaves the browser.
+    var SENSITIVE = /(password|passwd|pwd)\s*[:=]|\b\d{13,19}\b/i;
+
+    function setStatus(text, kind) { status.textContent = text; status.className = 'form-status' + (kind ? ' ' + kind : ''); }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      setStatus('');
+      if (!form.checkValidity()) {
+        var bad = form.querySelector(':invalid');
+        setStatus('Please complete the highlighted field: ' + (form.querySelector('label[for="' + bad.id + '"]') || {}).textContent, 'err');
+        bad.focus();
+        return;
+      }
+      if (SENSITIVE.test(msg.value)) {
+        setStatus('Your message looks like it may contain a password or card number. Please remove it before sending.', 'err');
+        msg.focus();
+        return;
+      }
+      // Bots fill the hidden field or submit instantly: pretend success, send nothing.
+      if (form.elements.website.value || Date.now() - Number(form.elements.ts.value) < 3000) {
+        form.reset(); setStatus('Thank you. Your enquiry was sent.', 'ok'); return;
+      }
+      var data = {
+        name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), company: form.elements.company.value.trim(),
+        topic: form.elements.topic.options[form.elements.topic.selectedIndex].text, message: msg.value.trim()
+      };
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; setStatus('Sending…');
+
+      sendEmail('New Sequora contact form submission', {
+        Name: data.name, Email: data.email, Company: data.company || 'Not provided', Topic: data.topic, Message: data.message, _replyto: data.email
+      }).then(function (ok) {
+        if (ok) {
+          form.reset(); count.textContent = '0';
+          document.getElementById('ts').value = String(Date.now());
+          setStatus('Thank you. Your enquiry was sent and we will reply within one business day.', 'ok');
+        } else mailtoFallback(data);
+        btn.disabled = false;
+      });
+    });
+
+    function mailtoFallback(d) {
+      if (!EMAIL) { setStatus('Please email us directly.', 'err'); return; }
+      var body = 'Name: ' + d.name + '\nCompany: ' + d.company + '\nTopic: ' + d.topic + '\n\n' + d.message;
+      location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Website enquiry: ' + d.topic) + '&body=' + encodeURIComponent(body);
+      setStatus('Your email app should open with your message ready to send.', 'ok');
+    }
+  }
+})();
